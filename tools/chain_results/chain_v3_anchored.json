@@ -1,0 +1,1674 @@
+{
+  "mode": "anchored",
+  "tag": "v3_anchored",
+  "prior": 0.01,
+  "chain_complete": false,
+  "stages_failed": [],
+  "stages_run": [
+    4,
+    5
+  ],
+  "stages_missing": [
+    1,
+    2,
+    3
+  ],
+  "stages_reused": [
+    4
+  ],
+  "confidence_chain_broken_at_links": [
+    "A4"
+  ],
+  "every_confidence_is_a_measurement": false,
+  "bridge_file_passed_to_kits": "common/bridge_real.json",
+  "anchor_overrides": {
+    "5": "consuming anchor file T1070_logchain/results/anchors_a4_realbound.jsonl supplied by --anchor-override instead of stage 4's own T1486_sessions/results/anchors_a4_links.jsonl; use this only for a file rebound into this consumer's namespace by tools/rebind_anchors.py, whose rebind_report records the provenance."
+  },
+  "generated_at": "2026-10-24T20:13:46Z",
+  "machine": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35, python 3.10.12",
+  "honesty_note": "NOT every confidence in this report is a measurement: at link(s) A4 the emitting stage is a REUSED run whose own anchor confidence was hand-set, so anchors descending from it are asserted, not measured. See links[*].emitter_reuse_warning. The ENTITY binding between neighbouring kits is declared, not real: see link_reality, and common/bridge_real.json for each binding's basis. 2 binding(s) there were chosen using the consuming kit's ground truth and are marked in their own basis text; results that depend on them are a ceiling, not a finding. Separately, stage 3's evaluation WINDOW was chosen for red-team density, which is a property of the labels: see T1021_anchor/data/auth_meta.json derived_from.why_this_window. That is a label-informed choice and is not counted among the bindings above.",
+  "reused_stages": {
+    "4": {
+      "tag": "links",
+      "reason": "T1486 cannot be re-run inside a 180 s shell at any honest setting"
+    }
+  },
+  "stages": [
+    {
+      "stage": 4,
+      "kit": "T1486_sessions",
+      "technique": "T1486",
+      "consumes": "A3",
+      "emits": "A4",
+      "mode": "reused",
+      "cwd": "T1486_sessions",
+      "reused": true,
+      "reuse_tag": "links",
+      "reuse_reason": "T1486 cannot be re-run inside a 180 s shell at any honest setting",
+      "argv": null,
+      "command": null,
+      "fresh_measurement": false,
+      "real_data": false,
+      "real_basis": "reused run's own config says source/payload = 'synthetic'  -- NOT real data: this stage's reused run used a synthetic or simulated source, so the stage's declared real basis ('RanSMAP ata_write traces (Hirano and Kobayashi 2025) drive the write-entropy model; the session workload around them is simulated') does NOT apply to it",
+      "link_notes": [
+        "stage 4 was NOT re-executed in this chain; its recorded run under tag 'links' supplies the hand-off. Reason: T1486 cannot be re-run inside a 180 s shell at any honest setting"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.0,
+      "result_file": "T1486_sessions/results/experiment_links.json",
+      "result_exists": true,
+      "result_provenance": {
+        "path": "T1486_sessions/results/experiment_links.json",
+        "bytes": 154706,
+        "mtime_utc": "2026-10-04T12:01:25Z",
+        "sha256": "4bd5ac89b6abe87b00ec48cf0bef5b6c194c6c891725879d60d87446602ad068"
+      },
+      "result_summary": {
+        "config": {
+          "seeds": 1,
+          "seed_base": 42,
+          "negative_runs": 20,
+          "duration": 20.0,
+          "concurrency": [
+            2
+          ],
+          "intermittent": false,
+          "content_agg": "mean",
+          "payload_model": "synthetic",
+          "tag": "links",
+          "anchor_mode": [
+            "none",
+            "true",
+            "wrong",
+            "loaded"
+          ],
+          "anchor_ttl": 600.0,
+          "anchor_confidence": 0.9,
+          "emitter_operating_point": null,
+          "prior": 0.01,
+          "anchor_min_confidence": 0.5,
+          "anchor_file": "../T1021_anchor/results/anchors_a3_links.jsonl",
+          "anchors_out": null,
+          "no_anchors_out": false,
+          "bridge": null,
+          "no_bridge": false
+        },
+        "anchor_source": "REAL stage-3 detections read from ../T1021_anchor/results/anchors_a3_links.jsonl",
+        "anchor_a3_consumed": {
+          "link": "A3",
+          "anchor_file": "../T1021_anchor/results/anchors_a3_links.jsonl",
+          "mode": "loaded",
+          "n_anchors": 17,
+          "note": "",
+          "n_malformed": 0,
+          "subjects": [
+            "WKS-100\\user0",
+            "WKS-101\\user1",
+            "WKS-102\\user2",
+            "WKS-199\\svc_backup"
+          ],
+          "confidences": [
+            0.604561
+          ],
+          "policy": {
+            "consumer_stage": 4,
+            "requires": "session",
+            "relax": "accept the behavioural flag without the content confirmation",
+            "max_drop": 1.0,
+            "why": "stage 3 has already established suspicion for this session"
+          },
+          "matched_on_subject_kind": "session",
+          "anchors_that_matched_a_window": 2,
+          "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+          "bridge_used": true,
+          "bridge_file": "common/bridge.json",
+          "bridge_link": "A3",
+          "bridge_bindings_for_link": [
+            {
+              "from_kit": "T1021",
+              "from_subject_kind": "session",
+              "from_subject": "WEB01\\u0116",
+              "to_kit": "T1486",
+              "to_subject_kind": "session",
+              "to_subject": "WKS-199\\svc_backup",
+              "basis": "SYNTHETIC and ground_truth_derived: T1021's subject is a host plus an account and T1486's is a client session on an unrelated file server, so nothing identifies them. u0116 is the account T1021's red-team path actually used, and WKS-199\\svc_backup is T1486's encrypting session, so this entry is what lets link A3 carry a true anchor. Chosen using both kits' labels.",
+              "link": "A3",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 600,
+              "to_time_basis": "declared: T1486's run clock restarts at 0 every run and is unrelated to the LANL-derived timeline, so the window is declared to be the whole consuming run. The window is therefore NOT a test in this link.",
+              "note": "composite host+account subject; tried before the bare host, so a binding written for one account does not apply to every account on that host."
+            },
+            {
+              "from_kit": "T1021",
+              "from_subject_kind": "host",
+              "from_subject": "WEB01",
+              "to_kit": "T1486",
+              "to_subject_kind": "session",
+              "to_subject": "WKS-100\\user0",
+              "basis": "SYNTHETIC: the host-level fallback for WEB01, used when T1021 alerts on a path from WEB01 under some other account. Bound to a BENIGN office session, not to the encrypting one, so an alert that is right about the host but says nothing about the account cannot inherit the encrypting session for free.",
+              "link": "A3",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 600,
+              "to_time_basis": "declared: the whole consuming run, as above.",
+              "note": "exists only when T1486 runs with at least one benign session."
+            },
+            {
+              "from_kit": "T1021",
+              "from_subject_kind": "host",
+              "from_subject": "SRV018",
+              "to_kit": "T1486",
+              "to_subject_kind": "session",
+              "to_subject": "WKS-101\\user1",
+              "basis": "SYNTHETIC: SRV018 is the first host the red-team path reached after the foothold, bound to the second benign session. An A3 anchor landing here is a wrong-session anchor and measures the cost of relaxing the content test on a client that is not encrypting.",
+              "link": "A3",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 600,
+              "to_time_basis": "declared: the whole consuming run, as above.",
+              "note": "the honest cost control for link A3."
+            },
+            {
+              "from_kit": "T1021",
+              "from_subject_kind": "host",
+              "from_subject": "SRV000",
+              "to_kit": "T1486",
+              "to_subject_kind": "session",
+              "to_subject": "WKS-102\\user2",
+              "basis": "SYNTHETIC: an ordinary server bound to a third benign session, so a stage-3 false positive has somewhere to arrive.",
+              "link": "A3",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 600,
+              "to_time_basis": "declared: the whole consuming run, as above.",
+              "note": "exists only when T1486 runs with at least three benign sessions."
+            }
+          ],
+          "bridge_n_bindings": 14,
+          "anchors_matched": 2,
+          "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+        },
+        "anchor_a4_emitted": {
+          "link": "A4",
+          "emitted": 1,
+          "alerting_sessions": 1,
+          "unbound": 0,
+          "refused": null,
+          "anchors_file": "anchors_a4_links.jsonl",
+          "by_subject": {
+            "SRV-APP02": 1
+          },
+          "unbound_hosts": [],
+          "note": "",
+          "subject_kind_note": "emitted as subject_kind 'host' by splitting the host out of this kit's HOST\\account session key, because link A4's policy requires a host and stage 5 has no session to match on. The session key is in the evidence.",
+          "loaded_anchor_summary": {
+            "n": 1,
+            "by_link": {
+              "A4": 1
+            },
+            "subjects": [
+              [
+                "host",
+                "SRV-APP02"
+              ]
+            ],
+            "confidence_min": 0.698170731707317,
+            "confidence_max": 0.698170731707317,
+            "malformed_lines": 0
+          },
+          "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+          "bridge_used": true,
+          "bridge_file": "common/bridge.json",
+          "bridge_link": "A4",
+          "bridge_bindings_for_link": [
+            {
+              "from_kit": "T1486",
+              "from_subject_kind": "host",
+              "from_subject": "WKS-199",
+              "to_kit": "T1070",
+              "to_subject_kind": "host",
+              "to_subject": "SRV-APP02",
+              "basis": "SYNTHETIC: T1486 alerts on a session key of the form HOST\\account and splits the host out of it, because T1070 has no notion of a session - its unit of analysis is one host's event log. WKS-199 is a client workstation in the file-server simulation and SRV-APP02 is the host whose log T1070 checks, so identifying them is an assumption. It is the smallest one available: both really are hosts in their own datasets.",
+              "link": "A4",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 3600,
+              "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero. The window is declared to cover the whole consuming run, so the window is NOT a test in this link.",
+              "note": "see the A4 note in common/anchors.py: the policy's requires stays 'host' and the EMITTER projects its session key onto the host namespace it shares with stage 5."
+            },
+            {
+              "from_kit": "T1486",
+              "from_subject_kind": "host",
+              "from_subject": "WKS-100",
+              "to_kit": "T1070",
+              "to_subject_kind": "host",
+              "to_subject": "SRV-APP02",
+              "basis": "SYNTHETIC: the same identification for the first benign workstation, so an A4 anchor built from a stage-4 FALSE POSITIVE reaches stage 5 as well. Without it only correct impact detections could ever lower T1070's threshold, which would make the cost of a wrong anchor unmeasurable.",
+              "link": "A4",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 3600,
+              "to_time_basis": "declared: the whole consuming run, as above.",
+              "note": "the honest cost control for link A4."
+            },
+            {
+              "from_kit": "T1486",
+              "from_subject_kind": "host",
+              "from_subject": "WKS-101",
+              "to_kit": "T1070",
+              "to_subject_kind": "host",
+              "to_subject": "SRV-APP02",
+              "basis": "SYNTHETIC: the same identification for the second benign workstation.",
+              "link": "A4",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 3600,
+              "to_time_basis": "declared: the whole consuming run, as above.",
+              "note": "the honest cost control for link A4."
+            }
+          ],
+          "bridge_n_bindings": 14,
+          "anchor_file": "anchors_a4_links.jsonl",
+          "anchors_matched": 0,
+          "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+        },
+        "operating_point_emitted": {
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "effective_fpr": 0.004366812227074236,
+          "lr_plus": 229.0,
+          "lr_plus_refused": null,
+          "fpr_is_floored": true,
+          "confidence_is_lower_bound": true,
+          "n_pos": 11,
+          "n_neg": 687,
+          "threshold": null,
+          "detector": "T1486 session-keyed (payload_model=synthetic)",
+          "payload_model": "synthetic"
+        },
+        "operating_point_refused": null,
+        "operating_point_note": "Measured session-keyed with no anchor, pooled over every concurrency level, at the window level. The next kit turns this into its anchor confidence, so stage 5 never has to assert a number.",
+        "summary": {
+          "2": {
+            "none": {
+              "server": {
+                "run_level_detection_rate": 0.0,
+                "run_level_false_alarm_rate": 0.0,
+                "run_level_detection_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.793451,
+                  "k": 0,
+                  "n": 1
+                },
+                "run_level_false_alarm_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.161125,
+                  "k": 0,
+                  "n": 20
+                },
+                "n_positive_runs": 1,
+                "n_negative_runs": 20
+              },
+              "session": {
+                "run_level_detection_rate": 1.0,
+                "run_level_false_alarm_rate": 0.0,
+                "run_level_detection_rate_ci": {
+                  "rate": 1.0,
+                  "lo": 0.206549,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 1
+                },
+                "run_level_false_alarm_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.161125,
+                  "k": 0,
+                  "n": 20
+                },
+                "n_positive_runs": 1,
+                "n_negative_runs": 20
+              },
+              "detection_latency_s": {
+                "mean": 0.44,
+                "sd": 0.0,
+                "n": 1,
+                "measured_from": "the onset of the malicious session, to the close of the window that alerted"
+              },
+              "window_level": {
+                "server": {
+                  "n_runs": 21,
+                  "n_windows": 397,
+                  "n_positive_windows": 10,
+                  "n_negative_windows": 387,
+                  "tpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.277533,
+                    "k": 0,
+                    "n": 10
+                  },
+                  "fpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.009829,
+                    "k": 0,
+                    "n": 387
+                  },
+                  "precision": {
+                    "rate": null,
+                    "lo": null,
+                    "hi": null,
+                    "k": 0,
+                    "n": 0
+                  },
+                  "alerts_per_hour": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 32.61,
+                    "alerts": 0,
+                    "observed_hours": 0.1167
+                  }
+                },
+                "session": {
+                  "n_runs": 21,
+                  "n_windows": 698,
+                  "n_positive_windows": 11,
+                  "n_negative_windows": 687,
+                  "tpr": {
+                    "rate": 1.0,
+                    "lo": 0.741167,
+                    "hi": 1.0,
+                    "k": 11,
+                    "n": 11
+                  },
+                  "fpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.005561,
+                    "k": 0,
+                    "n": 687
+                  },
+                  "precision": {
+                    "rate": 1.0,
+                    "lo": 0.741167,
+                    "hi": 1.0,
+                    "k": 11,
+                    "n": 11
+                  },
+                  "alerts_per_hour": {
+                    "rate": 94.284,
+                    "lo": 52.781,
+                    "hi": 167.502,
+                    "alerts": 11,
+                    "observed_hours": 0.1167
+                  }
+                }
+              },
+              "anchors_inapplicable_on_server": false
+            },
+            "true": {
+              "server": {
+                "run_level_detection_rate": 0.0,
+                "run_level_false_alarm_rate": 0.0,
+                "run_level_detection_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.793451,
+                  "k": 0,
+                  "n": 1
+                },
+                "run_level_false_alarm_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.161125,
+                  "k": 0,
+                  "n": 20
+                },
+                "n_positive_runs": 1,
+                "n_negative_runs": 20
+              },
+              "session": {
+                "run_level_detection_rate": 1.0,
+                "run_level_false_alarm_rate": 0.0,
+                "run_level_detection_rate_ci": {
+                  "rate": 1.0,
+                  "lo": 0.206549,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 1
+                },
+                "run_level_false_alarm_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.161125,
+                  "k": 0,
+                  "n": 20
+                },
+                "n_positive_runs": 1,
+                "n_negative_runs": 20
+              },
+              "detection_latency_s": {
+                "mean": 0.44,
+                "sd": 0.0,
+                "n": 1,
+                "measured_from": "the onset of the malicious session, to the close of the window that alerted"
+              },
+              "window_level": {
+                "server": {
+                  "n_runs": 21,
+                  "n_windows": 397,
+                  "n_positive_windows": 10,
+                  "n_negative_windows": 387,
+                  "tpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.277533,
+                    "k": 0,
+                    "n": 10
+                  },
+                  "fpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.009829,
+                    "k": 0,
+                    "n": 387
+                  },
+                  "precision": {
+                    "rate": null,
+                    "lo": null,
+                    "hi": null,
+                    "k": 0,
+                    "n": 0
+                  },
+                  "alerts_per_hour": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 32.61,
+                    "alerts": 0,
+                    "observed_hours": 0.1167
+                  }
+                },
+                "session": {
+                  "n_runs": 21,
+                  "n_windows": 698,
+                  "n_positive_windows": 11,
+                  "n_negative_windows": 687,
+                  "tpr": {
+                    "rate": 1.0,
+                    "lo": 0.741167,
+                    "hi": 1.0,
+                    "k": 11,
+                    "n": 11
+                  },
+                  "fpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.005561,
+                    "k": 0,
+                    "n": 687
+                  },
+                  "precision": {
+                    "rate": 1.0,
+                    "lo": 0.741167,
+                    "hi": 1.0,
+                    "k": 11,
+                    "n": 11
+                  },
+                  "alerts_per_hour": {
+                    "rate": 94.284,
+                    "lo": 52.781,
+                    "hi": 167.502,
+                    "alerts": 11,
+                    "observed_hours": 0.1167
+                  }
+                }
+              },
+              "anchors_inapplicable_on_server": true
+            },
+            "wrong": {
+              "server": {
+                "run_level_detection_rate": 0.0,
+                "run_level_false_alarm_rate": 0.0,
+                "run_level_detection_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.793451,
+                  "k": 0,
+                  "n": 1
+                },
+                "run_level_false_alarm_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.161125,
+                  "k": 0,
+                  "n": 20
+                },
+                "n_positive_runs": 1,
+                "n_negative_runs": 20
+              },
+              "session": {
+                "run_level_detection_rate": 1.0,
+                "run_level_false_alarm_rate": 0.0,
+                "run_level_detection_rate_ci": {
+                  "rate": 1.0,
+                  "lo": 0.206549,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 1
+                },
+                "run_level_false_alarm_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.161125,
+                  "k": 0,
+                  "n": 20
+                },
+                "n_positive_runs": 1,
+                "n_negative_runs": 20
+              },
+              "detection_latency_s": {
+                "mean": 0.44,
+                "sd": 0.0,
+                "n": 1,
+                "measured_from": "the onset of the malicious session, to the close of the window that alerted"
+              },
+              "window_level": {
+                "server": {
+                  "n_runs": 21,
+                  "n_windows": 397,
+                  "n_positive_windows": 10,
+                  "n_negative_windows": 387,
+                  "tpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.277533,
+                    "k": 0,
+                    "n": 10
+                  },
+                  "fpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.009829,
+                    "k": 0,
+                    "n": 387
+                  },
+                  "precision": {
+                    "rate": null,
+                    "lo": null,
+                    "hi": null,
+                    "k": 0,
+                    "n": 0
+                  },
+                  "alerts_per_hour": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 32.61,
+                    "alerts": 0,
+                    "observed_hours": 0.1167
+                  }
+                },
+                "session": {
+                  "n_runs": 21,
+                  "n_windows": 698,
+                  "n_positive_windows": 11,
+                  "n_negative_windows": 687,
+                  "tpr": {
+                    "rate": 1.0,
+                    "lo": 0.741167,
+                    "hi": 1.0,
+                    "k": 11,
+                    "n": 11
+                  },
+                  "fpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.005561,
+                    "k": 0,
+                    "n": 687
+                  },
+                  "precision": {
+                    "rate": 1.0,
+                    "lo": 0.741167,
+                    "hi": 1.0,
+                    "k": 11,
+                    "n": 11
+                  },
+                  "alerts_per_hour": {
+                    "rate": 94.284,
+                    "lo": 52.781,
+                    "hi": 167.502,
+                    "alerts": 11,
+                    "observed_hours": 0.1167
+                  }
+                }
+              },
+              "anchors_inapplicable_on_server": true
+            },
+            "loaded": {
+              "server": {
+                "run_level_detection_rate": 0.0,
+                "run_level_false_alarm_rate": 0.0,
+                "run_level_detection_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.793451,
+                  "k": 0,
+                  "n": 1
+                },
+                "run_level_false_alarm_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.161125,
+                  "k": 0,
+                  "n": 20
+                },
+                "n_positive_runs": 1,
+                "n_negative_runs": 20
+              },
+              "session": {
+                "run_level_detection_rate": 1.0,
+                "run_level_false_alarm_rate": 0.0,
+                "run_level_detection_rate_ci": {
+                  "rate": 1.0,
+                  "lo": 0.206549,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 1
+                },
+                "run_level_false_alarm_rate_ci": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.161125,
+                  "k": 0,
+                  "n": 20
+                },
+                "n_positive_runs": 1,
+                "n_negative_runs": 20
+              },
+              "detection_latency_s": {
+                "mean": 0.44,
+                "sd": 0.0,
+                "n": 1,
+                "measured_from": "the onset of the malicious session, to the close of the window that alerted"
+              },
+              "window_level": {
+                "server": {
+                  "n_runs": 21,
+                  "n_windows": 397,
+                  "n_positive_windows": 10,
+                  "n_negative_windows": 387,
+                  "tpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.277533,
+                    "k": 0,
+                    "n": 10
+                  },
+                  "fpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.009829,
+                    "k": 0,
+                    "n": 387
+                  },
+                  "precision": {
+                    "rate": null,
+                    "lo": null,
+                    "hi": null,
+                    "k": 0,
+                    "n": 0
+                  },
+                  "alerts_per_hour": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 32.61,
+                    "alerts": 0,
+                    "observed_hours": 0.1167
+                  }
+                },
+                "session": {
+                  "n_runs": 21,
+                  "n_windows": 698,
+                  "n_positive_windows": 11,
+                  "n_negative_windows": 687,
+                  "tpr": {
+                    "rate": 1.0,
+                    "lo": 0.741167,
+                    "hi": 1.0,
+                    "k": 11,
+                    "n": 11
+                  },
+                  "fpr": {
+                    "rate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.005561,
+                    "k": 0,
+                    "n": 687
+                  },
+                  "precision": {
+                    "rate": 1.0,
+                    "lo": 0.741167,
+                    "hi": 1.0,
+                    "k": 11,
+                    "n": 11
+                  },
+                  "alerts_per_hour": {
+                    "rate": 94.284,
+                    "lo": 52.781,
+                    "hi": 167.502,
+                    "alerts": 11,
+                    "observed_hours": 0.1167
+                  }
+                }
+              },
+              "anchors_inapplicable_on_server": true
+            }
+          }
+        },
+        "_all_keys": [
+          "anchor_a3_consumed",
+          "anchor_a4_emitted",
+          "anchor_confidence_source",
+          "anchor_grid",
+          "anchor_prior",
+          "anchor_source",
+          "anchors",
+          "confidence_sweep",
+          "config",
+          "emitter_operating_point",
+          "emitter_operating_point_path",
+          "make_store_synthesised_modes",
+          "operating_point_emitted",
+          "operating_point_file",
+          "operating_point_note",
+          "operating_point_refused",
+          "payload_model",
+          "payload_model_detail",
+          "relaxation_note",
+          "runs",
+          "summary",
+          "window_rows"
+        ]
+      },
+      "reused_config": {
+        "payload_model": "synthetic",
+        "source": null,
+        "seeds": 1,
+        "seed_base": 42,
+        "concurrency": [
+          2
+        ],
+        "duration": 20.0,
+        "negative_runs": 20,
+        "records": null,
+        "budget": null,
+        "scorer": null,
+        "anchor_confidence": 0.9,
+        "emitter_operating_point": null,
+        "tag": "links"
+      },
+      "reuse_warning": "the reused run was given a HAND-SET anchor_confidence of 0.9 and no --emitter-operating-point, so its own input anchor was asserted, not measured. Any anchor it emitted inherits that. This stage cannot support an 'every confidence is measured' claim.",
+      "confidence_chain_broken_here": true,
+      "op_exists": true,
+      "op_abs": "T1486_sessions/results/operating_point_links.json",
+      "op_provenance": {
+        "path": "T1486_sessions/results/operating_point_links.json",
+        "bytes": 732,
+        "mtime_utc": "2026-10-04T12:01:25Z",
+        "sha256": "c5f12563a780686b3552a73912c5d346d6f6ef8f46f78c319e244edcb83866c1"
+      },
+      "operating_point": {
+        "confidence_is_lower_bound": true,
+        "detector": "T1486 session-keyed (payload_model=synthetic)",
+        "effective_fpr": 0.004366812227074236,
+        "fpr": 0.0,
+        "fpr_is_floored": true,
+        "lr_plus": 229.0,
+        "lr_plus_refused": null,
+        "n_neg": 687,
+        "n_pos": 11,
+        "payload_model": "synthetic",
+        "payload_model_detail": {
+          "note": "invented payloads: zlib.compress() of eleven repeated English words for the benign archive, rng.randbytes() for the ransomware. Kept for comparison; not a credible content model.",
+          "payload_model": "synthetic"
+        },
+        "payload_model_note": "the tpr/fpr above were measured with this payload model. They are not comparable with a run that used the other one.",
+        "threshold": null,
+        "tpr": 1.0
+      },
+      "emit_abs": "T1486_sessions/results/anchors_a4_links.jsonl",
+      "emit_provenance": {
+        "path": "T1486_sessions/results/anchors_a4_links.jsonl",
+        "bytes": 2385,
+        "mtime_utc": "2026-10-04T12:01:25Z",
+        "sha256": "b3d3c4558b6e4f4fb6555e2a34e8a216a25b5a61d3f5c6e4642b3b9ab37915b7"
+      },
+      "emitted": {
+        "n": 1,
+        "by_link": {
+          "A4": 1
+        },
+        "subjects": [
+          [
+            "host",
+            "SRV-APP02"
+          ]
+        ],
+        "confidence_min": 0.698170731707317,
+        "confidence_max": 0.698170731707317,
+        "malformed_lines": 0
+      },
+      "emitted_confidences": [
+        0.698171
+      ],
+      "emitted_derived_from_measurement": true,
+      "emitted_window": {
+        "valid_from_min": 0.0,
+        "valid_until_max": 3600.0
+      }
+    },
+    {
+      "stage": 5,
+      "kit": "T1070_logchain",
+      "technique": "T1070",
+      "consumes": "A4",
+      "emits": null,
+      "mode": "anchored",
+      "cwd": "T1070_logchain",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/01_run_scenarios.py",
+        "--tag",
+        "v3_anchored",
+        "--prior",
+        "0.01",
+        "--source",
+        "real",
+        "--bridge",
+        "common/bridge_real.json",
+        "--anchor-file",
+        "T1070_logchain/results/anchors_a4_realbound.jsonl"
+      ],
+      "command": "/usr/bin/python3 -u scripts/01_run_scenarios.py --tag v3_anchored --prior 0.01 --source real --bridge common/bridge_real.json --anchor-file T1070_logchain/results/anchors_a4_realbound.jsonl",
+      "real_data": true,
+      "real_basis": "EVTX-to-MITRE-Attack Windows Security records (CC0) supply the event bodies; the removal and the collector loss are injected",
+      "fresh_measurement": true,
+      "link_notes": [
+        "consuming anchor file T1070_logchain/results/anchors_a4_realbound.jsonl supplied by --anchor-override instead of stage 4's own T1486_sessions/results/anchors_a4_links.jsonl; use this only for a file rebound into this consumer's namespace by tools/rebind_anchors.py, whose rebind_report records the provenance."
+      ],
+      "consumed_anchor_file": "T1070_logchain/results/anchors_a4_realbound.jsonl",
+      "returncode": 0,
+      "stdout_tail": " losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert True -> True, removal flags 5951 -> 5951  [UNCHANGED, as the policy requires]\n    seed 43: busy seconds 5 -> 5, losses excused as load 0 -> 0, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert True -> True, removal flags 5960 -> 5960  [UNCHANGED, as the policy requires]\n    seed 44: busy seconds 4 -> 4, losses excused as load 0 -> 0, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert True -> True, removal flags 5949 -> 5949  [UNCHANGED, as the policy requires]\n    seed 45: busy seconds 5 -> 4, losses excused as load 0 -> 0, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert True -> True, removal flags 5945 -> 5945  [UNCHANGED, as the policy requires]\n    seed 46: busy seconds 5 -> 4, losses excused as load 0 -> 0, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert True -> True, removal flags 5940 -> 5940  [UNCHANGED, as the policy requires]\n  selective_renumbered\n    seed 42: busy seconds 4 -> 4, losses excused as load 49 -> 49, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert True -> True, removal flags 12 -> 12  [UNCHANGED, as the policy requires]\n    seed 43: busy seconds 5 -> 5, losses excused as load 41 -> 41, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert True -> True, removal flags 12 -> 12  [UNCHANGED, as the policy requires]\n    seed 44: busy seconds 4 -> 4, losses excused as load 56 -> 56, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert True -> True, removal flags 12 -> 12  [UNCHANGED, as the policy requires]\n    seed 45: busy seconds 5 -> 4, losses excused as load 59 -> 56, losses left unexplained 0 -> 3 (+3), removal called at 1 -> 1 surplus, alert True -> True, removal flags 12 -> 12  [UNCHANGED, as the policy requires]\n    seed 46: busy seconds 5 -> 4, losses excused as load 60 -> 56, losses left unexplained 0 -> 4 (+4), removal called at 1 -> 1 surplus, alert True -> True, removal flags 12 -> 12  [UNCHANGED, as the policy requires]\n  removed_before_forward\n    seed 42: busy seconds 4 -> 4, losses excused as load 37 -> 37, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert False -> False, removal flags 0 -> 0  [UNCHANGED, as the policy requires]\n    seed 43: busy seconds 5 -> 5, losses excused as load 29 -> 29, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert False -> False, removal flags 0 -> 0  [UNCHANGED, as the policy requires]\n    seed 44: busy seconds 4 -> 4, losses excused as load 44 -> 44, losses left unexplained 0 -> 0 (+0), removal called at 1 -> 1 surplus, alert False -> False, removal flags 0 -> 0  [UNCHANGED, as the policy requires]\n    seed 45: busy seconds 5 -> 4, losses excused as load 47 -> 45, losses left unexplained 0 -> 2 (+2), removal called at 1 -> 1 surplus, alert False -> False, removal flags 0 -> 0  [UNCHANGED, as the policy requires]\n    seed 46: busy seconds 5 -> 4, losses excused as load 48 -> 44, losses left unexplained 0 -> 4 (+4), removal called at 1 -> 1 surplus, alert False -> False, removal flags 0 -> 0  [UNCHANGED, as the policy requires]\n  the removal count is unchanged by construction: A4 may lower the bar for treating a loss as removal,\n  and in this detector that bar is the load threshold, not the surplus-count test.\n\nNOTE: content_compare's precision is 1.0 BY CONSTRUCTION, not as a result. Its positive set is defined as 'content the collector holds in greater multiplicity than the local log', and the ground truth 'removed' is defined the same way, so a false positive is not expressible. Precision, F1 and AUC are therefore not derivable for it from this experiment; only recall and the alert behaviour are. The two comparison detectors name no records at all, so the column does not apply to them.\n\nnext: python3 scripts/02_bundle_results.py --tag v3_anchored\n",
+      "stderr_tail": "",
+      "wall_seconds": 15.8,
+      "result_file": "T1070_logchain/results/experiment_v3_anchored.json",
+      "result_exists": true,
+      "result_summary": {
+        "config": {
+          "source": "real",
+          "records": 6000,
+          "remove": 12,
+          "seeds": 5,
+          "seed_base": 42,
+          "drop_prob": 0.06,
+          "collision_rate": 0.02,
+          "load_multiplier": 3.0,
+          "tag": "v3_anchored",
+          "max_record_rows": 20000,
+          "keep_work": false,
+          "prior": 0.01,
+          "anchor_file": "T1070_logchain/results/anchors_a4_realbound.jsonl",
+          "anchor_min_confidence": 0.0,
+          "removal_min_surplus": 1,
+          "anchor_host": null,
+          "bridge": "common/bridge_real.json",
+          "no_bridge": false
+        },
+        "source": "real",
+        "source_note": "the log is sampled by loggen.build_log() from real Windows Security records in the EVTX-to-MITRE-Attack corpus (CC0). Same-millisecond groups are emitted whole on one synthetic timestamp, so the corpus's natural duplicates survive; --collision-rate is unused and the collision rate is measured. clear_whole_log uses the corpus's real 1102.",
+        "corpus": {
+          "corpus": "_shared_data/EVTX-to-MITRE-Attack",
+          "parser": "vendored copy at _shared_data/python-evtx",
+          "source_files": [
+            "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx",
+            "ID4688-4648 Lateral movement with net use.evtx",
+            "ID4688-Network share manipulation via commandline.evtx",
+            "ID5140-ADMIN$ share connection with Golden ticket.evtx",
+            "ID5142- New file share created.evtx",
+            "ID5142-5143-Mimispool print share created and modified.evtx",
+            "ID5145-remote shell execution via SMB admin share.evtx",
+            "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx",
+            "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx",
+            "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx",
+            "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx",
+            "ID5145-4624-DonPAPI full extraction.evtx",
+            "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx",
+            "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx",
+            "ID4674,5142-Mimikatz print spool privileges requested.evtx",
+            "ID4674,6416 New external device connected (PrintNightmare).evtx",
+            "ID4720,4698-Fortinet APT group abuse on Windows.evtx"
+          ],
+          "records_per_source_file": {
+            "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx": 30,
+            "ID4688-4648 Lateral movement with net use.evtx": 2,
+            "ID4688-Network share manipulation via commandline.evtx": 2,
+            "ID5140-ADMIN$ share connection with Golden ticket.evtx": 2,
+            "ID5142- New file share created.evtx": 4,
+            "ID5142-5143-Mimispool print share created and modified.evtx": 2,
+            "ID5145-remote shell execution via SMB admin share.evtx": 2,
+            "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx": 45,
+            "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx": 12,
+            "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx": 96,
+            "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx": 64,
+            "ID5145-4624-DonPAPI full extraction.evtx": 749,
+            "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx": 40,
+            "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx": 17,
+            "ID4674,5142-Mimikatz print spool privileges requested.evtx": 4,
+            "ID4674,6416 New external device connected (PrintNightmare).evtx": 6,
+            "ID4720,4698-Fortinet APT group abuse on Windows.evtx": 3
+          },
+          "pooled_security_records": 1080,
+          "same_instant_groups": 456,
+          "excluded_event_ids": [
+            104,
+            1102
+          ],
+          "population_collisions": {
+            "records": 1080,
+            "distinct_content_hashes": 807,
+            "colliding_content_groups": 161,
+            "surplus_colliding_records": 273,
+            "collision_rate": 0.252778,
+            "largest_group": 5
+          },
+          "clear_record_source": "ID104-1102-Event log cleared.evtx",
+          "clear_record": {
+            "seq": null,
+            "ts": "2021-10-25T18:09:51.875+00:00",
+            "host": "FS03.offsec.lan",
+            "channel": "Security",
+            "event_id": 1102,
+            "user": "OFFSEC\\admmig",
+            "src_host": "-",
+            "msg": "The audit log was cleared",
+            "_source_file": "ID104-1102-Event log cleared.evtx",
+            "_record_id": "109054",
+            "_record_num": 2,
+            "_ts_real": "2021-10-25T18:09:51.875656+00:00",
+            "_provider": "Microsoft-Windows-Eventlog"
+          },
+          "channel": "Security"
+        },
+        "anchor_a4_consumed": {
+          "link": "A4",
+          "anchor_file": "T1070_logchain/results/anchors_a4_realbound.jsonl",
+          "n_anchors": 1,
+          "n_matched": 1,
+          "subject_kind_matched_on": "host",
+          "host": "fs03vuln.offsec.lan",
+          "relaxation": 0.349085,
+          "anchor_id": "6575c8c380c44d4595404b19ad5594a9",
+          "note": "",
+          "policy": {
+            "consumer_stage": 5,
+            "requires": "host",
+            "relax": "lower the threshold for treating a missing record as removal",
+            "max_drop": 0.5,
+            "why": "impact gives a time window, not proof the log was touched",
+            "emitter_projection": "T1486 keys on HOST\\account sessions; it splits the host out and emits subject_kind 'host', because stage 5's unit of analysis is a host's log and it has no session to match on. The full session key travels in the anchor's evidence."
+          },
+          "relax_target": "the load multiplier: a missing record is excused as collector load only while the collector was busy, and 'busy' is a multiple of the median second's rate. Lowering that multiple is what 'lower the threshold for treating a missing record as removal' means in this detector, which has no other threshold.",
+          "n_malformed": 0,
+          "subjects": [
+            "fs03vuln.offsec.lan"
+          ],
+          "confidences": [
+            0.698171
+          ],
+          "removal_min_surplus": 1,
+          "anchor_confidence": 0.698170731707317,
+          "anchor_link": "A4",
+          "anchor_technique": "T1486",
+          "anchor_evidence": {
+            "as_false_positive": 0,
+            "as_true_positive": 1,
+            "bridge_binding": {
+              "basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+              "from_kit": "T1486",
+              "from_subject": "WKS-199",
+              "from_subject_kind": "host",
+              "link": "A4",
+              "to_kit": "T1070",
+              "to_subject": "fs03vuln.offsec.lan",
+              "to_subject_kind": "host",
+              "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here",
+              "to_ttl_seconds": 3600,
+              "to_valid_from": 0
+            },
+            "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+            "confidence_rule": "posterior from LR+ and prior",
+            "detection": "the unanchored session-keyed detector alerted on this session",
+            "emitting_stage": "stage 4 impact (T1486)",
+            "operating_point": {
+              "confidence_is_lower_bound": true,
+              "detector": "T1486 session-keyed (payload_model=synthetic)",
+              "effective_fpr": 0.004366812227074236,
+              "fpr": 0.0,
+              "fpr_is_floored": true,
+              "lr_plus": 229.0,
+              "lr_plus_refused": null,
+              "n_neg": 687,
+              "n_pos": 11,
+              "threshold": null,
+              "tpr": 1.0
+            },
+            "payload_model": "synthetic",
+            "prior": 0.01,
+            "projection": "subject_kind is 'host': the host was split out of the session key above",
+            "rebound_from": {
+              "confidence_caveat": "the emitter observed NO false positive, so its FPR is floored by the rule of three (3/n_neg) and was not measured. This confidence is therefore an UPPER BOUND -- read it as 'at most' -- and it moves with how long the emitting experiment ran, not with how good the detector is.",
+              "confidence_is_lower_bound": true,
+              "emitting_subject": "WKS-199",
+              "new_binding_basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+              "new_binding_note": "the ground-truth-derived A4 entry.",
+              "new_bridge_file": "common/bridge_real.json",
+              "new_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here",
+              "old_anchor_id": "6f16d66669e24b9793e241a3f250d784",
+              "old_subject": "SRV-APP02",
+              "old_subject_kind": "host",
+              "old_valid_from": 0.0,
+              "old_valid_until": 3600.0,
+              "reason_emitter_not_rerun": "WARNING: the only T1486 run that emitted an A4 anchor is tag 'links', whose own config is payload_model=synthetic, seeds=1, concurrency=[2], duration=20s, negative_runs=20, and -- critically -- anchor_confidence=0.9 HAND-SET with emitter_operating_point=null. So this anchor's confidence descends from an asserted input, not a measured one, and it is NOT from the real RanSMAP traces. Under --payload-model ransmap the same detector computes LR+=1.16e-08 and anchors.py REFUSES to build an anchor at all. Re-run stage 4 with --payload-model ransmap --emitter-operating-point before any claim that the chain's confidences are all measured.",
+              "what_changed": "the subject and the declared validity window ONLY. The operating point, the confidence computed from it, the flagged group and the flagged file path are unchanged, so the detection is the original measurement.",
+              "what_this_does_not_mean": "the identification of this detection with the named host is a declared assumption, not an observation; see new_binding_basis."
+            },
+            "runs_alerted_in": 1,
+            "session_host": "WKS-199",
+            "session_key": "WKS-199\\svc_backup",
+            "window_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero. The window is declared to cover the whole consuming run, so the window is NOT a test in this link."
+          },
+          "bridge_bindings_back": [
+            {
+              "from_kit": "T1486",
+              "from_subject_kind": "host",
+              "from_subject": "WKS-199",
+              "to_kit": "T1070",
+              "to_subject_kind": "host",
+              "to_subject": "fs03vuln.offsec.lan",
+              "basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+              "link": "A4",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 3600,
+              "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here",
+              "note": "the ground-truth-derived A4 entry."
+            }
+          ],
+          "load_multiplier_before": 3.0,
+          "load_multiplier_after": 4.047256,
+          "load_multiplier_direction": "RAISED: excusing fewer losses as load means demanding a higher rate before a second counts as busy",
+          "window_note": "evaluated at second 0 of this kit's own clock; the window came from the binding, not from an observation",
+          "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+          "bridge_used": true,
+          "bridge_file": "common/bridge_real.json",
+          "bridge_link": "A4",
+          "bridge_bindings_for_link": [
+            {
+              "from_kit": "T1486",
+              "from_subject_kind": "host",
+              "from_subject": "WKS-199",
+              "to_kit": "T1070",
+              "to_subject_kind": "host",
+              "to_subject": "fs03vuln.offsec.lan",
+              "basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+              "link": "A4",
+              "to_valid_from": 0,
+              "to_ttl_seconds": 3600,
+              "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here",
+              "note": "the ground-truth-derived A4 entry."
+            }
+          ],
+          "bridge_n_bindings": 5,
+          "anchors_matched": 1,
+          "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+        },
+        "operating_point_emitted": {
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "effective_fpr": 0.00010085728693898134,
+          "lr_plus": 9915.0,
+          "lr_plus_refused": null,
+          "fpr_is_floored": true,
+          "confidence_is_lower_bound": true,
+          "n_pos": 60,
+          "n_neg": 29745,
+          "threshold": null,
+          "detector": "T1070 content compare"
+        },
+        "operating_point_note": "content_compare on selective_renumbered for recall; the untampered `none` scenario for the false-positive rate, where every forwarded record is a negative. The two rates come from different scenarios on purpose: a false positive is not expressible in the first one.",
+        "structural_note": "content_compare's precision is 1.0 BY CONSTRUCTION, not as a result. Its positive set is defined as 'content the collector holds in greater multiplicity than the local log', and the ground truth 'removed' is defined the same way, so a false positive is not expressible. Precision, F1 and AUC are therefore not derivable for it from this experiment; only recall and the alert behaviour are. The two comparison detectors name no records at all, so the column does not apply to them.",
+        "summary": {
+          "none": {
+            "exercised_in_runs": "5/5",
+            "not_exercised": false,
+            "skip_reasons": [],
+            "detectors": {
+              "clearing_rules": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "gap_check": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "content_compare": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              }
+            }
+          },
+          "clear_whole_log": {
+            "exercised_in_runs": "5/5",
+            "not_exercised": false,
+            "skip_reasons": [],
+            "detectors": {
+              "clearing_rules": {
+                "alerted_in_runs": "5/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "gap_check": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "content_compare": {
+                "alerted_in_runs": "5/5",
+                "recall_mean": 0.9912,
+                "recall_sd": 0.0013,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              }
+            }
+          },
+          "selective_renumbered": {
+            "exercised_in_runs": "5/5",
+            "not_exercised": false,
+            "skip_reasons": [],
+            "detectors": {
+              "clearing_rules": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "gap_check": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "content_compare": {
+                "alerted_in_runs": "5/5",
+                "recall_mean": 1.0,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              }
+            }
+          },
+          "removed_before_forward": {
+            "exercised_in_runs": "5/5",
+            "not_exercised": false,
+            "skip_reasons": [],
+            "detectors": {
+              "clearing_rules": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "gap_check": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "content_compare": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": 0.0,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              }
+            }
+          }
+        },
+        "_all_keys": [
+          "anchor_a4_consumed",
+          "anchor_a4_note",
+          "collision_summary",
+          "config",
+          "corpus",
+          "load_note",
+          "operating_point_emitted",
+          "operating_point_file",
+          "operating_point_note",
+          "operating_point_prior_for_report",
+          "per_record_files",
+          "runs",
+          "set_vs_multiset",
+          "set_vs_multiset_note",
+          "source",
+          "source_note",
+          "structural_note",
+          "summary"
+        ]
+      },
+      "op_file": "T1070_logchain/results/operating_point_v3_anchored.json",
+      "op_exists": true,
+      "op_abs": "T1070_logchain/results/operating_point_v3_anchored.json",
+      "operating_point": {
+        "confidence_is_lower_bound": true,
+        "detector": "T1070 content compare",
+        "effective_fpr": 0.00010085728693898134,
+        "fpr": 0.0,
+        "fpr_is_floored": true,
+        "lr_plus": 9915.0,
+        "lr_plus_refused": null,
+        "n_neg": 29745,
+        "n_pos": 60,
+        "provenance": {
+          "clear_record_source": "ID104-1102-Event log cleared.evtx",
+          "collision_rate_requested": null,
+          "observed_collision_rate_per_run": [
+            0.252833,
+            0.247959,
+            0.257785,
+            0.264157,
+            0.242167
+          ],
+          "observed_surplus_colliding_records_per_run": [
+            1517,
+            1488,
+            1548,
+            1586,
+            1453
+          ],
+          "pooled_population_records": 1080,
+          "records_per_run": 6000,
+          "records_per_source_file": {
+            "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx": 45,
+            "ID4674,5142-Mimikatz print spool privileges requested.evtx": 4,
+            "ID4674,6416 New external device connected (PrintNightmare).evtx": 6,
+            "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx": 30,
+            "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx": 12,
+            "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx": 96,
+            "ID4688-4648 Lateral movement with net use.evtx": 2,
+            "ID4688-Network share manipulation via commandline.evtx": 2,
+            "ID4720,4698-Fortinet APT group abuse on Windows.evtx": 3,
+            "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx": 17,
+            "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx": 40,
+            "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx": 64,
+            "ID5140-ADMIN$ share connection with Golden ticket.evtx": 2,
+            "ID5142- New file share created.evtx": 4,
+            "ID5142-5143-Mimispool print share created and modified.evtx": 2,
+            "ID5145-4624-DonPAPI full extraction.evtx": 749,
+            "ID5145-remote shell execution via SMB admin share.evtx": 2
+          },
+          "seeds": 5,
+          "set_vs_multiset_on_selective_renumbered": {
+            "multiset_recall": 1.0,
+            "multiset_true_positives": 60,
+            "not_exercised": false,
+            "records_removed": 60,
+            "removals_invisible_to_set_comparison": 24,
+            "removals_no_comparison_can_see": 0,
+            "runs": 5,
+            "set_alerted_in_runs": "5/5",
+            "set_recall": 0.6,
+            "set_true_positives": 36
+          },
+          "source": "real",
+          "source_files": [
+            "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx",
+            "ID4688-4648 Lateral movement with net use.evtx",
+            "ID4688-Network share manipulation via commandline.evtx",
+            "ID5140-ADMIN$ share connection with Golden ticket.evtx",
+            "ID5142- New file share created.evtx",
+            "ID5142-5143-Mimispool print share created and modified.evtx",
+            "ID5145-remote shell execution via SMB admin share.evtx",
+            "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx",
+            "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx",
+            "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx",
+            "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx",
+            "ID5145-4624-DonPAPI full extraction.evtx",
+            "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx",
+            "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx",
+            "ID4674,5142-Mimikatz print spool privileges requested.evtx",
+            "ID4674,6416 New external device connected (PrintNightmare).evtx",
+            "ID4720,4698-Fortinet APT group abuse on Windows.evtx"
+          ],
+          "source_note": "the log is sampled by loggen.build_log() from real Windows Security records in the EVTX-to-MITRE-Attack corpus (CC0). Same-millisecond groups are emitted whole on one synthetic timestamp, so the corpus's natural duplicates survive; --collision-rate is unused and the collision rate is measured. clear_whole_log uses the corpus's real 1102."
+        },
+        "threshold": null,
+        "tpr": 1.0
+      }
+    }
+  ],
+  "links": {
+    "A4": {
+      "emitting_stage": 4,
+      "consuming_stage": 5,
+      "emitter_technique": "T1486",
+      "consumer_technique": "T1070",
+      "emitter_operating_point": {
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "effective_fpr": 0.004366812227074236,
+        "lr_plus": 229.0,
+        "lr_plus_refused": null,
+        "fpr_is_floored": true,
+        "n_pos": 11,
+        "n_neg": 687
+      },
+      "prior": 0.01,
+      "anchors_emitted": 1,
+      "emitted_confidences": [
+        0.698171
+      ],
+      "confidence_derived_from_measurement": true,
+      "consumer_report": {
+        "link": "A4",
+        "anchor_file": "T1070_logchain/results/anchors_a4_realbound.jsonl",
+        "n_anchors": 1,
+        "n_matched": 1,
+        "subject_kind_matched_on": "host",
+        "host": "fs03vuln.offsec.lan",
+        "relaxation": 0.349085,
+        "anchor_id": "6575c8c380c44d4595404b19ad5594a9",
+        "note": "",
+        "policy": {
+          "consumer_stage": 5,
+          "requires": "host",
+          "relax": "lower the threshold for treating a missing record as removal",
+          "max_drop": 0.5,
+          "why": "impact gives a time window, not proof the log was touched",
+          "emitter_projection": "T1486 keys on HOST\\account sessions; it splits the host out and emits subject_kind 'host', because stage 5's unit of analysis is a host's log and it has no session to match on. The full session key travels in the anchor's evidence."
+        },
+        "relax_target": "the load multiplier: a missing record is excused as collector load only while the collector was busy, and 'busy' is a multiple of the median second's rate. Lowering that multiple is what 'lower the threshold for treating a missing record as removal' means in this detector, which has no other threshold.",
+        "n_malformed": 0,
+        "subjects": [
+          "fs03vuln.offsec.lan"
+        ],
+        "confidences": [
+          0.698171
+        ],
+        "removal_min_surplus": 1,
+        "anchor_confidence": 0.698170731707317,
+        "anchor_link": "A4",
+        "anchor_technique": "T1486",
+        "anchor_evidence": {
+          "as_false_positive": 0,
+          "as_true_positive": 1,
+          "bridge_binding": {
+            "basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+            "from_kit": "T1486",
+            "from_subject": "WKS-199",
+            "from_subject_kind": "host",
+            "link": "A4",
+            "to_kit": "T1070",
+            "to_subject": "fs03vuln.offsec.lan",
+            "to_subject_kind": "host",
+            "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here",
+            "to_ttl_seconds": 3600,
+            "to_valid_from": 0
+          },
+          "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+          "confidence_rule": "posterior from LR+ and prior",
+          "detection": "the unanchored session-keyed detector alerted on this session",
+          "emitting_stage": "stage 4 impact (T1486)",
+          "operating_point": {
+            "confidence_is_lower_bound": true,
+            "detector": "T1486 session-keyed (payload_model=synthetic)",
+            "effective_fpr": 0.004366812227074236,
+            "fpr": 0.0,
+            "fpr_is_floored": true,
+            "lr_plus": 229.0,
+            "lr_plus_refused": null,
+            "n_neg": 687,
+            "n_pos": 11,
+            "threshold": null,
+            "tpr": 1.0
+          },
+          "payload_model": "synthetic",
+          "prior": 0.01,
+          "projection": "subject_kind is 'host': the host was split out of the session key above",
+          "rebound_from": {
+            "confidence_caveat": "the emitter observed NO false positive, so its FPR is floored by the rule of three (3/n_neg) and was not measured. This confidence is therefore an UPPER BOUND -- read it as 'at most' -- and it moves with how long the emitting experiment ran, not with how good the detector is.",
+            "confidence_is_lower_bound": true,
+            "emitting_subject": "WKS-199",
+            "new_binding_basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+            "new_binding_note": "the ground-truth-derived A4 entry.",
+            "new_bridge_file": "common/bridge_real.json",
+            "new_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here",
+            "old_anchor_id": "6f16d66669e24b9793e241a3f250d784",
+            "old_subject": "SRV-APP02",
+            "old_subject_kind": "host",
+            "old_valid_from": 0.0,
+            "old_valid_until": 3600.0,
+            "reason_emitter_not_rerun": "WARNING: the only T1486 run that emitted an A4 anchor is tag 'links', whose own config is payload_model=synthetic, seeds=1, concurrency=[2], duration=20s, negative_runs=20, and -- critically -- anchor_confidence=0.9 HAND-SET with emitter_operating_point=null. So this anchor's confidence descends from an asserted input, not a measured one, and it is NOT from the real RanSMAP traces. Under --payload-model ransmap the same detector computes LR+=1.16e-08 and anchors.py REFUSES to build an anchor at all. Re-run stage 4 with --payload-model ransmap --emitter-operating-point before any claim that the chain's confidences are all measured.",
+            "what_changed": "the subject and the declared validity window ONLY. The operating point, the confidence computed from it, the flagged group and the flagged file path are unchanged, so the detection is the original measurement.",
+            "what_this_does_not_mean": "the identification of this detection with the named host is a declared assumption, not an observation; see new_binding_basis."
+          },
+          "runs_alerted_in": 1,
+          "session_host": "WKS-199",
+          "session_key": "WKS-199\\svc_backup",
+          "window_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero. The window is declared to cover the whole consuming run, so the window is NOT a test in this link."
+        },
+        "bridge_bindings_back": [
+          {
+            "from_kit": "T1486",
+            "from_subject_kind": "host",
+            "from_subject": "WKS-199",
+            "to_kit": "T1070",
+            "to_subject_kind": "host",
+            "to_subject": "fs03vuln.offsec.lan",
+            "basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+            "link": "A4",
+            "to_valid_from": 0,
+            "to_ttl_seconds": 3600,
+            "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here",
+            "note": "the ground-truth-derived A4 entry."
+          }
+        ],
+        "load_multiplier_before": 3.0,
+        "load_multiplier_after": 4.047256,
+        "load_multiplier_direction": "RAISED: excusing fewer losses as load means demanding a higher rate before a second counts as busy",
+        "window_note": "evaluated at second 0 of this kit's own clock; the window came from the binding, not from an observation",
+        "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+        "bridge_used": true,
+        "bridge_file": "common/bridge_real.json",
+        "bridge_link": "A4",
+        "bridge_bindings_for_link": [
+          {
+            "from_kit": "T1486",
+            "from_subject_kind": "host",
+            "from_subject": "WKS-199",
+            "to_kit": "T1070",
+            "to_subject_kind": "host",
+            "to_subject": "fs03vuln.offsec.lan",
+            "basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+            "link": "A4",
+            "to_valid_from": 0,
+            "to_ttl_seconds": 3600,
+            "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here",
+            "note": "the ground-truth-derived A4 entry."
+          }
+        ],
+        "bridge_n_bindings": 5,
+        "anchors_matched": 1,
+        "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+      },
+      "policy": {
+        "consumer_stage": 5,
+        "requires": "host",
+        "relax": "lower the threshold for treating a missing record as removal",
+        "max_drop": 0.5,
+        "why": "impact gives a time window, not proof the log was touched",
+        "emitter_projection": "T1486 keys on HOST\\account sessions; it splits the host out and emits subject_kind 'host', because stage 5's unit of analysis is a host's log and it has no session to match on. The full session key travels in the anchor's evidence."
+      },
+      "entity_real": false,
+      "n_ground_truth_derived_bindings": 1,
+      "emitter_was_reused": true,
+      "emitter_fresh_measurement": false,
+      "emitter_real_data": false,
+      "emitter_reuse_warning": "the reused run was given a HAND-SET anchor_confidence of 0.9 and no --emitter-operating-point, so its own input anchor was asserted, not measured. Any anchor it emitted inherits that. This stage cannot support an 'every confidence is measured' claim.",
+      "confidence_chain_broken_here": true
+    }
+  },
+  "link_reality": {
+    "A1": {
+      "from_stage": 1,
+      "to_stage": 2,
+      "from_kit": "T1593_decoys",
+      "to_kit": "T1190_aggregation",
+      "from_dataset": "live decoy deployment, real wall-clock, real internet sources",
+      "to_dataset": "real PHP corpus: WordPress/Joomla/Drupal core and the tennc + JohnTroony webshell collections",
+      "same_dataset": false,
+      "entity_real": false,
+      "why": "the emitting and consuming kits read different datasets, so no subject string means the same thing on both sides; the identification is the declared binding below",
+      "n_bindings": 0,
+      "n_ground_truth_derived": 0,
+      "bindings": []
+    },
+    "A2": {
+      "from_stage": 2,
+      "to_stage": 3,
+      "from_kit": "T1190_aggregation",
+      "to_kit": "T1021_anchor",
+      "from_dataset": "real PHP corpus: WordPress/Joomla/Drupal core and the tennc + JohnTroony webshell collections",
+      "to_dataset": "LANL auth.txt.gz window with the published redteam.txt labels; data/auth_meta.json records which window. NOTE: if that metadata's derived_from says the window was chosen for red-team density, the window itself is a LABEL-INFORMED choice and every figure from it inherits that.",
+      "same_dataset": false,
+      "entity_real": false,
+      "why": "the emitting and consuming kits read different datasets, so no subject string means the same thing on both sides; the identification is the declared binding below",
+      "n_bindings": 4,
+      "n_ground_truth_derived": 1,
+      "bindings": [
+        {
+          "link": "A2",
+          "from_kit": "T1190",
+          "from_subject_kind": "path",
+          "from_subject": "shell_johntroony",
+          "to_kit": "T1021",
+          "to_subject_kind": "host",
+          "to_subject": "C17693",
+          "basis": "SYNTHETIC and ground_truth_derived: the corpus has no host, so one provenance group is treated as one web server. C17693 is the host redteam.txt says the red team really operated from in this window (261 of its 523 logons here are labelled red-team), so this binding is the one that lets link A2 carry a TRUE-origin anchor. Choosing it used the consuming dataset's labels. It is the ceiling, not a finding. shell_johntroony is the group T1190's detector flagged most often (50 of its 70 real anchors) and its files are real web shells.",
+          "note": "the single ground-truth leak in this file.",
+          "to_valid_from": 725488,
+          "to_ttl_seconds": 70626,
+          "to_time_basis": "declared from the consuming window's own boundary, not from any red-team timestamp; the window is vacuous in this link"
+        },
+        {
+          "link": "A2",
+          "from_kit": "T1190",
+          "from_subject_kind": "path",
+          "from_subject": "shell_tennc/Godzilla",
+          "to_kit": "T1021",
+          "to_subject_kind": "host",
+          "to_subject": "C1619",
+          "basis": "SYNTHETIC: one provenance group, one web server. C1619 is the busiest source host in this window and was never a red-team source, so an anchor arriving here is a WRONG-ORIGIN anchor: it measures what it costs to act on a foothold detection that names the wrong machine. Picked for logon volume, which is a property of the benign traffic, not of the labels.",
+          "note": "cost control for link A2; not ground_truth_derived.",
+          "to_valid_from": 725488,
+          "to_ttl_seconds": 70626,
+          "to_time_basis": "declared from the window boundary, as above"
+        },
+        {
+          "link": "A2",
+          "from_kit": "T1190",
+          "from_subject_kind": "path",
+          "from_subject": "shell_tennc/Behinder",
+          "to_kit": "T1021",
+          "to_subject_kind": "host",
+          "to_subject": "C1115",
+          "basis": "SYNTHETIC: second busiest source host in this window, never a red-team source. A second wrong-origin anchor, so the cost control does not rest on one host.",
+          "note": "cost control for link A2; not ground_truth_derived.",
+          "to_valid_from": 725488,
+          "to_ttl_seconds": 70626,
+          "to_time_basis": "declared from the window boundary, as above"
+        },
+        {
+          "link": "A2",
+          "from_kit": "T1190",
+          "from_subject_kind": "path",
+          "from_subject": "benign_drupal",
+          "to_kit": "T1021",
+          "to_subject_kind": "host",
+          "to_subject": "C1798",
+          "basis": "SYNTHETIC: benign_drupal is Drupal core, so every file T1190 flagged there is a FALSE POSITIVE of the stage-2 detector - 6 of its 70 real anchors. Binding it to C1798, an ordinary busy host that was never a red-team source, is what carries a genuine stage-2 false positive into stage 3. Without this entry only correct foothold detections could ever reach the next stage, which would make the cost of the real error rate unmeasurable.",
+          "note": "carries a real stage-2 false positive; not ground_truth_derived.",
+          "to_valid_from": 725488,
+          "to_ttl_seconds": 70626,
+          "to_time_basis": "declared from the window boundary, as above"
+        }
+      ]
+    },
+    "A3": {
+      "from_stage": 3,
+      "to_stage": 4,
+      "from_kit": "T1021_anchor",
+      "to_kit": "T1486_sessions",
+      "from_dataset": "LANL auth.txt.gz window with the published redteam.txt labels; data/auth_meta.json records which window. NOTE: if that metadata's derived_from says the window was chosen for red-team density, the window itself is a LABEL-INFORMED choice and every figure from it inherits that.",
+      "to_dataset": "RanSMAP ata_write traces (Hirano and Kobayashi 2025) drive the write-entropy model; the session workload around them is simulated",
+      "same_dataset": false,
+      "entity_real": false,
+      "why": "the emitting and consuming kits read different datasets, so no subject string means the same thing on both sides; the identification is the declared binding below",
+      "n_bindings": 0,
+      "n_ground_truth_derived": 0,
+      "bindings": []
+    },
+    "A4": {
+      "from_stage": 4,
+      "to_stage": 5,
+      "from_kit": "T1486_sessions",
+      "to_kit": "T1070_logchain",
+      "from_dataset": "RanSMAP ata_write traces (Hirano and Kobayashi 2025) drive the write-entropy model; the session workload around them is simulated",
+      "to_dataset": "EVTX-to-MITRE-Attack Windows Security records (CC0) supply the event bodies; the removal and the collector loss are injected",
+      "same_dataset": false,
+      "entity_real": false,
+      "why": "the emitting and consuming kits read different datasets, so no subject string means the same thing on both sides; the identification is the declared binding below",
+      "n_bindings": 1,
+      "n_ground_truth_derived": 1,
+      "bindings": [
+        {
+          "link": "A4",
+          "from_kit": "T1486",
+          "from_subject_kind": "host",
+          "from_subject": "WKS-199",
+          "to_kit": "T1070",
+          "to_subject_kind": "host",
+          "to_subject": "fs03vuln.offsec.lan",
+          "basis": "SYNTHETIC and ground_truth_derived: WKS-199 is the workstation whose session T1486 identifies as the encrypting one, so an A4 anchor built from it is the TRUE-origin case. The generated log mixes six hosts from the corpus (FS03.offsec.lan, fs01/fs02/fs03vuln/rootdc1/srvdefender01.offsec.lan) and the kit anchors on the MODAL host of the sampled population, which is fs03vuln.offsec.lan; note the injected 1102 clear record's own host string is FS03.offsec.lan, a different host. Identifying a client workstation in a file-server simulation with the host of a Windows Security log recorded during an unrelated attack simulation is an assumption; it is the smallest one available, since both really are hosts in their own datasets. Any gain attributed here is a ceiling, not a finding.",
+          "note": "the ground-truth-derived A4 entry.",
+          "to_valid_from": 0,
+          "to_ttl_seconds": 3600,
+          "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero, so the window is declared to cover the whole consuming run and is NOT a test here"
+        }
+      ]
+    }
+  }
+}

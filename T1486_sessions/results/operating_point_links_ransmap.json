@@ -1,0 +1,68 @@
+{
+  "confidence_is_lower_bound": false,
+  "detector": "T1486 session-keyed (payload_model=ransmap)",
+  "effective_fpr": 0.0858806404657933,
+  "fpr": 0.0858806404657933,
+  "fpr_is_floored": false,
+  "lr_plus": null,
+  "lr_plus_refused": "this detector has LR+ = 1.164e-08, at or below 1: firing is no more likely when the subject IS compromised than when it is not, so it is not evidence and must not become an anchor (tpr=0.0, fpr=0.0858806404657933, n_pos=11, n_neg=687).",
+  "n_neg": 687,
+  "n_pos": 11,
+  "payload_model": "ransmap",
+  "payload_model_detail": {
+    "block_bytes": 4096,
+    "caveat": "entropy is drawn from measured RanSMAP blocks; chi-square is NOT measured data - see provenance.chi_square_caveat",
+    "content_seed": 5919145,
+    "is_ground_truth": true,
+    "label_source": "original_runs",
+    "payload_model": "ransmap",
+    "pool_seed": 20240229,
+    "pool_size": 256,
+    "pool_stats": {
+      "bulk_copy": {
+        "blocks_needing_exact_construction": 0,
+        "chi_square_max": 1044480.0,
+        "chi_square_mean": 83657.35107421875,
+        "chi_square_min": 233.0,
+        "max_abs_entropy_error": 0.00499711704851713,
+        "mean_abs_entropy_error": 0.0018921880804562783,
+        "pool": 256,
+        "profile": "benign",
+        "realised_entropy_mean": 0.8722095825497965
+      },
+      "office": {
+        "blocks_needing_exact_construction": 0,
+        "chi_square_max": 1044480.0,
+        "chi_square_mean": 294034.19580078125,
+        "chi_square_min": 234.125,
+        "max_abs_entropy_error": 0.004969913581916008,
+        "mean_abs_entropy_error": 0.001956906581021968,
+        "pool": 256,
+        "profile": "Office",
+        "realised_entropy_mean": 0.4184196393956058
+      },
+      "ransomware": {
+        "blocks_needing_exact_construction": 0,
+        "chi_square_max": 1044480.0,
+        "chi_square_mean": 98847.73828125,
+        "chi_square_min": 239.375,
+        "max_abs_entropy_error": 0.004996557503249677,
+        "mean_abs_entropy_error": 0.0020619721926845636,
+        "pool": 256,
+        "profile": "ransomware",
+        "realised_entropy_mean": 0.7471137970005755
+      }
+    },
+    "profiles_file": "T1486_sessions/data/entropy_profiles.json",
+    "session_class_map": {
+      "archive": "Zip",
+      "bulk_copy": "benign",
+      "office": "Office",
+      "ransomware": "ransomware"
+    },
+    "stream_equivalence": "the run rng is consumed exactly as the synthetic model consumes it, so both payload models produce the same operation stream for a given seed and differ only in the bytes written"
+  },
+  "payload_model_note": "the tpr/fpr above were measured with this payload model. They are not comparable with a run that used the other one.",
+  "threshold": null,
+  "tpr": 0.0
+}

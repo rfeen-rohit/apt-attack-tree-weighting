@@ -1,0 +1,22 @@
+# systemd unit for the decoy server. Adjust User and paths, then:
+#   sudo cp deploy/decoy.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now decoy
+[Unit]
+Description=T1593 decoy web server
+After=network.target
+
+[Service]
+Type=simple
+User=decoy
+WorkingDirectory=/opt/T1593_decoys
+ExecStart=/usr/bin/python3 /opt/T1593_decoys/scripts/decoy_server.py --port 8080 --bind 127.0.0.1
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/T1593_decoys/logs
+
+[Install]
+WantedBy=multi-user.target

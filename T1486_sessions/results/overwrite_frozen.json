@@ -1,0 +1,22 @@
+{
+ "frozen_at": "2026-10-27 20:37:58 +0000",
+ "fitted_on": "all of dataset/original (no mix data present at freeze time)",
+ "features_sha256": "ec615182d562e1c2fbf1d2fd89736ca555e8abda9f4b15e67015155f268088de",
+ "R_share": {
+  "t": 0.4984932062743522
+ },
+ "R_win": {
+  "t": 2216.291158670268
+ },
+ "R_winshare": {
+  "t": 0.5118661040353162
+ },
+ "constants": {
+  "H_ENTROPY": 0.9375,
+  "READ_WINDOW_S": 10.0,
+  "ALARM_WINDOW_S": 10,
+  "MIN_HIGH_PER_WINDOW": 256,
+  "fixed": "2026-10-28"
+ },
+ "note": "R_win failed on original before freezing; R_winshare is post hoc, so mix is its only untainted test"
+}

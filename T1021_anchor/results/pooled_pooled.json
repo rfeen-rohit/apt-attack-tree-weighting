@@ -1,0 +1,41 @@
+{
+  "windows": [
+    {
+      "tag": "lanl_d8_b1000",
+      "budget": 1000,
+      "window": 120688,
+      "to": 796114,
+      "days": 7.8174,
+      "redteam_total_paths": 10,
+      "redteam_detected_paths": 1,
+      "non_redteam_logons": 61630401,
+      "alerts_not_redteam": 7997,
+      "logons": 61630712
+    },
+    {
+      "tag": "lanl_d26_b1000",
+      "budget": 1000,
+      "window": 1691375,
+      "to": 2405584,
+      "days": 8.2663,
+      "redteam_total_paths": 5,
+      "redteam_detected_paths": 1,
+      "non_redteam_logons": 65101683,
+      "alerts_not_redteam": 8998,
+      "logons": 65101724
+    }
+  ],
+  "n_pos": 15,
+  "detected": 2,
+  "n_neg": 126732084,
+  "false_alerts": 16995,
+  "tpr": 0.13333333333333333,
+  "tpr_wilson95": [
+    0.0373604698913593,
+    0.3788249920651624
+  ],
+  "fpr": 0.00013410179540644182,
+  "lr_plus": 994.2695616357753,
+  "prior": 0.01,
+  "note": "counts pooled, rate recomputed - the per-window tpr values were NOT averaged. Windows were checked for budget equality and non-overlap."
+}

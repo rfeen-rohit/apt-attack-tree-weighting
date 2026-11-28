@@ -1,0 +1,2594 @@
+{
+  "mode": "no-bridge",
+  "tag": "real28b_nobridge",
+  "prior": 0.01,
+  "chain_complete": true,
+  "stages_failed": [],
+  "stages_run": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "stages_missing": [],
+  "stages_reused": [],
+  "confidence_chain_broken_at_links": [],
+  "every_confidence_is_a_measurement": true,
+  "bridge_file_passed_to_kits": "common/bridge_chain_real.json",
+  "anchor_overrides": {},
+  "generated_at": "2026-10-28T05:01:10Z",
+  "machine": "Linux-7.2.3-arch1-3-x86_64-with-glibc2.44, python 3.14.7",
+  "honesty_note": "Every confidence in this report is derived from the emitting stage's own measured operating point by the rule in common/anchors.py. The ENTITY binding between neighbouring kits is declared, not real: see link_reality, and common/bridge_chain_real.json for each binding's basis. 2 binding(s) there were chosen using the consuming kit's ground truth and are marked in their own basis text; results that depend on them are a ceiling, not a finding. Separately, stage 3's evaluation WINDOW was chosen for red-team density, which is a property of the labels: see T1021_anchor/data/auth_meta.json derived_from.why_this_window. That is a label-informed choice and is not counted among the bindings above.",
+  "reused_stages": {},
+  "stages": [
+    {
+      "stage": 1,
+      "kit": "T1593_decoys",
+      "technique": "T1593",
+      "consumes": null,
+      "emits": "A1",
+      "mode": "no-bridge",
+      "cwd": "T1593_decoys",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/02_grade_events.py",
+        "--tag",
+        "real28b_nobridge",
+        "--prior",
+        "0.01",
+        "--bridge",
+        "common/bridge_chain_real.json",
+        "--out",
+        "results/graded_real28b_nobridge.json",
+        "--anchors-out",
+        "results/anchors_a1_real28b_nobridge.jsonl"
+      ],
+      "command": "/usr/bin/python3 -u scripts/02_grade_events.py --tag real28b_nobridge --prior 0.01 --bridge common/bridge_chain_real.json --out results/graded_real28b_nobridge.json --anchors-out results/anchors_a1_real28b_nobridge.jsonl",
+      "real_data": true,
+      "real_basis": "live decoy deployment, real wall-clock, real internet sources",
+      "fresh_measurement": true,
+      "link_notes": [],
+      "consumed_anchor_file": null,
+      "returncode": 0,
+      "stdout_tail": "\nno graded use in this log: link A1 emits nothing\nwrote results/graded_real28b_nobridge.json\nwrote T1593_decoys/results/graded_events.jsonl (1455 graded rows)\n\n--- the operating point this kit hands to stage 2 (link A1) ---\n  wrote operating_point_real28b_nobridge.json: tpr 1.0 over 0 use(s) [1.0 BY CONSTRUCTION, not a measurement], fpr 0 (0/1455 non-use events), effective fpr 0.00206186, LR+ 485\n  at prior 0.01 an A1 anchor built from it would carry confidence 0.8305 (A1 may only reprioritise: its policy max_drop is 0.25)\n\nevents 1455 (1421 inside the exposure window) from 99 networks in 99 campaigns\n  exposure window : 497.46 h net (525.68 h gross less 28.22 h downtime; traffic observed over 156.3 h)\n  WARNING: 34 event(s) are timestamped inside a recorded outage, so an outage interval is wrong. First: 2026-10-06T09:54:33.150+00:00. Fix it in decoys.json and re-grade.\n  touch  996 (in window 982)\n  probe  459 (in window 439)\n  use    0 (in window 0)\n  suppressed probes: 124 (from 16 campaigns that look untargeted)\n  alerts: 0  (0.0/day of exposure)\n\nnext: python3 scripts/03_bundle_results.py\n",
+      "stderr_tail": "",
+      "wall_seconds": 0.1,
+      "result_file": "T1593_decoys/results/graded_real28b_nobridge.json",
+      "result_exists": true,
+      "result_summary": {
+        "operating_point_refused": null,
+        "operating_point_note": "tpr is 1.0 by construction (a use is defined as a use), so it is not a result. fpr is graded uses attributable to a suppressed, scanner-looking campaign over every non-use event. With no use observed the file is still written, at fpr 0 over the real denominator, so the rule-of-three floor in common/anchors.py decides what the anchor is worth rather than an unbounded likelihood ratio.",
+        "alerts": [],
+        "_all_keys": [
+          "alerts",
+          "alerts_per_day",
+          "anchor_emission",
+          "campaigns",
+          "campaigns_total",
+          "campaigns_truncated_to",
+          "client_granularity",
+          "counts",
+          "counts_in_exposure_window",
+          "events_inside_outages_note",
+          "exposure_definition",
+          "exposure_hours",
+          "exposure_hours_by_channel",
+          "exposure_hours_gross",
+          "exposure_start",
+          "exposure_until",
+          "generated",
+          "graded_events_file",
+          "log",
+          "n_events",
+          "n_events_in_exposure_window",
+          "n_events_inside_outages",
+          "observation_hours",
+          "observed_span_hours",
+          "operating_point",
+          "operating_point_file",
+          "operating_point_implied_confidence",
+          "operating_point_note",
+          "operating_point_prior_for_report",
+          "operating_point_refused",
+          "outage_hours",
+          "outages",
+          "outages_recorded",
+          "rate_basis",
+          "rate_note",
+          "suppressed_campaigns",
+          "suppressed_probes",
+          "timing_by_channel",
+          "touches_per_day",
+          "unique_campaigns",
+          "unique_clients"
+        ]
+      },
+      "emit_file_path": "T1593_decoys/results/anchors_a1_real28b_nobridge.jsonl",
+      "emit_exists": false
+    },
+    {
+      "stage": 2,
+      "kit": "T1190_aggregation",
+      "technique": "T1190",
+      "consumes": "A1",
+      "emits": "A2",
+      "mode": "no-bridge",
+      "cwd": "T1190_aggregation",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/04_run_experiment.py",
+        "--tag",
+        "real28b_nobridge",
+        "--prior",
+        "0.01",
+        "--bridge",
+        "common/bridge_chain_real.json",
+        "--anchors-out",
+        "results/anchors_a2_real28b_nobridge.jsonl"
+      ],
+      "command": "/usr/bin/python3 -u scripts/04_run_experiment.py --tag real28b_nobridge --prior 0.01 --bridge common/bridge_chain_real.json --anchors-out results/anchors_a2_real28b_nobridge.jsonl",
+      "real_data": true,
+      "real_basis": "real PHP corpus: WordPress/Joomla/Drupal core and the tennc + JohnTroony webshell collections",
+      "fresh_measurement": true,
+      "link_notes": [
+        "link A1 carried nothing: stage 1 (T1593) emitted 0 anchors, so there was no evidence to pass. Running this stage unanchored. This is an absence of upstream detection, NOT the ablation."
+      ],
+      "consumed_anchor_file": null,
+      "returncode": 0,
+      "stdout_tail": "tion/results/experiment_real28b_nobridge_runs.json\n  done in 98.4s\nseed 46: 1782 train files -> 115803 chunks (42399 malicious)\nappended 10202 rows to T1190_aggregation/results/scores_real28b_nobridge.jsonl\nwrote T1190_aggregation/results/experiment_real28b_nobridge_runs.json\n  done in 99.2s\nwrote T1190_aggregation/results/experiment_real28b_nobridge.json\n\n--- the operating point this kit hands to stage 3 (link A2) ---\n  wrote operating_point_real28b_nobridge.json: max rule at the tightest budget with a defined recall (0.005); tpr 0.4172 over 534 malicious test file(s), fpr 0.0009006 over 5996 benign, effective fpr 0.0009006, t_max 0.958603, LR+ 463.278\n  at prior 0.01 the A2 anchor T1021 builds from it carries confidence 0.8239  (run T1021 with --emitter-operating-point T1190_aggregation/results/operating_point_real28b_nobridge.json --prior 0.01)\n\n--- link A2: anchors emitted for stage 3 (T1021) ---\n  232 test file(s) flagged by the max rule at budget 0.005 (max chunk score >= that seed's own t_max at budget 0.005, in at least 2 of 5 seed(s))\n  wrote anchors_a2_real28b_nobridge.jsonl: 70 anchor(s), subject_kind 'host', confidence 0.8239 at prior 0.01\n    host C1115         6 anchor(s)\n    host C1619         8 anchor(s)\n    host C17693       50 anchor(s)\n    host C1798         6 anchor(s)\n  48 further flagged file(s) named a host that already had 50 anchors and were not emitted (--max-anchors-per-subject)\n  114 flagged file(s) are in groups with no host binding, so they cannot reach stage 3: ['shell_tennc/antSword-shells', 'shell_tennc/caidao-shell', 'shell_tennc/www-7jyewu-cn', 'shell_tennc/net-friend', 'shell_tennc/b4tm4n-toolz']\n  next: python3 ../T1021_anchor/scripts/02_run_experiment.py --anchor-file results/anchors_a2_real28b_nobridge.jsonl --tag real28b_nobridge\nwrote T1190_aggregation/results/experiment_real28b_nobridge.json\nwrote T1190_aggregation/results/summary_real28b_nobridge.csv\n\n--- test split, mean over seeds ---\ncalibration FPR budget 0.02\n  mean         fpr=0.0156  diluted recall=0.0428  plain-shell recall=0.9862\n  max          fpr=0.0070  diluted recall=0.2294  plain-shell recall=0.9747\n  mean_or_max  fpr=0.0084  diluted recall=0.2289  plain-shell recall=0.9793\n  mean_or_max - max on diluted recall: -0.0006 (sd 0.0012)\ncalibration FPR budget 0.01\n  mean         fpr=0.0087  diluted recall=0.0389  plain-shell recall=0.9816\n  max          fpr=0.0039  diluted recall=0.1989  plain-shell recall=0.9701\n  mean_or_max  fpr=0.0042  diluted recall=0.1989  plain-shell recall=0.9770\n  mean_or_max - max on diluted recall: +0.0000 (sd 0.0000)\ncalibration FPR budget 0.005\n  mean         fpr=0.0049  diluted recall=0.0344  plain-shell recall=0.9793\n  max          fpr=0.0009  diluted recall=0.1622  plain-shell recall=0.9448\n  mean_or_max  fpr=0.0014  diluted recall=0.1622  plain-shell recall=0.9759\n  mean_or_max - max on diluted recall: +0.0000 (sd 0.0000)\n\n--- ranking quality on the test split, mean over seeds (threshold-free) ---\n  all_positives      mean_score roc_auc=0.7242  average_precision=0.4514\n  all_positives      max_score  roc_auc=0.8894  average_precision=0.6566\n  plain_positives    mean_score roc_auc=0.9992  average_precision=0.9886\n  plain_positives    max_score  roc_auc=0.9967  average_precision=0.9795\n  diluted_positives  mean_score roc_auc=0.5922  average_precision=0.0990\n  diluted_positives  max_score  roc_auc=0.8464  average_precision=0.4161\n  diluted_positives_with_hosts mean_score roc_auc=0.5912  average_precision=0.0960\n  diluted_positives_with_hosts max_score  roc_auc=0.8376  average_precision=0.3958\n\nnext: python3 scripts/05_bundle_results.py\n",
+      "stderr_tail": "",
+      "wall_seconds": 496.8,
+      "result_file": "T1190_aggregation/results/experiment_real28b_nobridge.json",
+      "result_exists": true,
+      "result_summary": {
+        "config": {
+          "seeds": 5,
+          "seed_base": 42,
+          "budgets": [
+            0.02,
+            0.01,
+            0.005
+          ],
+          "chunk_bytes": 512,
+          "stride": 256,
+          "max_chunks": 2048,
+          "features": 18,
+          "ngram": [
+            3,
+            5
+          ],
+          "train_fraction": 0.85,
+          "max_train_chunks": 120000,
+          "tag": "real28b_nobridge",
+          "prior": 0.01,
+          "limit": 0,
+          "fast": false,
+          "anchor_file": null,
+          "anchor_min_confidence": 0.0,
+          "anchors_out": "results/anchors_a2_real28b_nobridge.jsonl",
+          "no_anchors": false,
+          "max_anchors_per_subject": 50,
+          "flag_seed_majority": 0.5,
+          "scorer": "sklearn",
+          "bridge": "common/bridge_chain_real.json",
+          "no_bridge": false,
+          "sklearn_version": "1.9.1",
+          "sklearn_import_error": null,
+          "scorer_is_a_stand_in": false,
+          "scorer_description": "scikit-learn HashingVectorizer + liblinear",
+          "numpy_version": "2.5.3",
+          "platform": "Linux-7.2.3-arch1-3-x86_64-with-glibc2.44"
+        },
+        "anchor_a1_consumed": null,
+        "anchor_a2_emitted": {
+          "link": "A2",
+          "emitted": 70,
+          "flagged_files": 232,
+          "unbound_files": 114,
+          "capped": 48,
+          "refused": null,
+          "anchors_file": "anchors_a2_real28b_nobridge.jsonl",
+          "by_subject": {
+            "C1115": 6,
+            "C1619": 8,
+            "C17693": 50,
+            "C1798": 6
+          },
+          "unbound_groups": [
+            "shell_tennc/antSword-shells",
+            "shell_tennc/caidao-shell",
+            "shell_tennc/www-7jyewu-cn",
+            "shell_tennc/net-friend",
+            "shell_tennc/b4tm4n-toolz"
+          ],
+          "note": "",
+          "smoke_run": false,
+          "flag_rule": "max chunk score >= that seed's own t_max at budget 0.005, in at least 2 of 5 seed(s)",
+          "loaded_anchor_summary": {
+            "n": 70,
+            "by_link": {
+              "A2": 70
+            },
+            "subjects": [
+              [
+                "host",
+                "C1115"
+              ],
+              [
+                "host",
+                "C1619"
+              ],
+              [
+                "host",
+                "C17693"
+              ],
+              [
+                "host",
+                "C1798"
+              ]
+            ],
+            "confidence_min": 0.8239305502480224,
+            "confidence_max": 0.8239305502480224,
+            "malformed_lines": 0
+          },
+          "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+          "bridge_used": true,
+          "bridge_file": "common/bridge_chain_real.json",
+          "bridge_link": "A2",
+          "bridge_bindings_for_link": [
+            {
+              "from_kit": "T1190",
+              "from_subject_kind": "path",
+              "from_subject": "shell_johntroony",
+              "to_kit": "T1021",
+              "to_subject_kind": "host",
+              "to_subject": "C17693",
+              "basis": "SYNTHETIC and ground_truth_derived: the corpus has no host, so one provenance group is treated as one web server. C17693 is the host redteam.txt says the red team really operated from in this window (261 of its 523 logons here are labelled red-team), so this binding is the one that lets link A2 carry a TRUE-origin anchor. Choosing it used the consuming dataset's labels. It is the ceiling, not a finding. shell_johntroony is the group T1190's detector flagged most often (50 of its 70 real anchors) and its files are real web shells.",
+              "link": "A2",
+              "to_valid_from": 725488,
+              "to_ttl_seconds": 70626,
+              "to_time_basis": "declared from the consuming window's own boundary, not from any red-team timestamp; the window is vacuous in this link",
+              "note": "the single ground-truth leak in this file."
+            },
+            {
+              "from_kit": "T1190",
+              "from_subject_kind": "path",
+              "from_subject": "shell_tennc/Godzilla",
+              "to_kit": "T1021",
+              "to_subject_kind": "host",
+              "to_subject": "C1619",
+              "basis": "SYNTHETIC: one provenance group, one web server. C1619 is the busiest source host in this window and was never a red-team source, so an anchor arriving here is a WRONG-ORIGIN anchor: it measures what it costs to act on a foothold detection that names the wrong machine. Picked for logon volume, which is a property of the benign traffic, not of the labels.",
+              "link": "A2",
+              "to_valid_from": 725488,
+              "to_ttl_seconds": 70626,
+              "to_time_basis": "declared from the window boundary, as above",
+              "note": "cost control for link A2; not ground_truth_derived."
+            },
+            {
+              "from_kit": "T1190",
+              "from_subject_kind": "path",
+              "from_subject": "shell_tennc/Behinder",
+              "to_kit": "T1021",
+              "to_subject_kind": "host",
+              "to_subject": "C1115",
+              "basis": "SYNTHETIC: second busiest source host in this window, never a red-team source. A second wrong-origin anchor, so the cost control does not rest on one host.",
+              "link": "A2",
+              "to_valid_from": 725488,
+              "to_ttl_seconds": 70626,
+              "to_time_basis": "declared from the window boundary, as above",
+              "note": "cost control for link A2; not ground_truth_derived."
+            },
+            {
+              "from_kit": "T1190",
+              "from_subject_kind": "path",
+              "from_subject": "benign_drupal",
+              "to_kit": "T1021",
+              "to_subject_kind": "host",
+              "to_subject": "C1798",
+              "basis": "SYNTHETIC: benign_drupal is Drupal core, so every file T1190 flagged there is a FALSE POSITIVE of the stage-2 detector - 6 of its 70 real anchors. Binding it to C1798, an ordinary busy host that was never a red-team source, is what carries a genuine stage-2 false positive into stage 3. Without this entry only correct foothold detections could ever reach the next stage, which would make the cost of the real error rate unmeasurable.",
+              "link": "A2",
+              "to_valid_from": 725488,
+              "to_ttl_seconds": 70626,
+              "to_time_basis": "declared from the window boundary, as above",
+              "note": "carries a real stage-2 false positive; not ground_truth_derived."
+            }
+          ],
+          "bridge_n_bindings": 5,
+          "anchor_file": "anchors_a2_real28b_nobridge.jsonl",
+          "anchors_matched": 0,
+          "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+        },
+        "operating_point_emitted": {
+          "tpr": 0.41722846441947564,
+          "fpr": 0.0009006004002668445,
+          "effective_fpr": 0.0009006004002668445,
+          "lr_plus": 463.27812456651407,
+          "lr_plus_refused": null,
+          "fpr_is_floored": false,
+          "confidence_is_lower_bound": false,
+          "n_pos": 534,
+          "n_neg": 5996,
+          "threshold": 0.9586026700298541,
+          "detector": "T1190 max-rule @ budget 0.005"
+        },
+        "operating_point_refused": null,
+        "operating_point_note": "The max rule (Kwon 2026) at the tightest false-positive budget whose test recall is defined. tpr and fpr are the measured test figures, averaged over seeds; n_pos and n_neg are the test counts. T1021 reads this file and derives its A2 anchor confidence from it, so stage 3 never asserts one.",
+        "summary": {
+          "0.02": {
+            "mean": {
+              "fpr": {
+                "mean": 0.015577051367578388,
+                "sd": 0.0031058317136717227,
+                "values": [
+                  0.013675783855903937,
+                  0.018345563709139426,
+                  0.014342895263509006,
+                  0.012174783188792528,
+                  0.019346230820547032
+                ]
+              },
+              "recall_all": {
+                "mean": 0.350187265917603,
+                "sd": 0.0013241700022220023,
+                "values": [
+                  0.34831460674157305,
+                  0.350187265917603,
+                  0.352059925093633,
+                  0.350187265917603,
+                  0.350187265917603
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.9862068965517242,
+                "sd": 0.003147830790259602,
+                "values": [
+                  0.9827586206896551,
+                  0.9885057471264368,
+                  0.9827586206896551,
+                  0.9885057471264368,
+                  0.9885057471264368
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.04277777777777777,
+                "sd": 0.0024845199749997664,
+                "values": [
+                  0.041666666666666664,
+                  0.041666666666666664,
+                  0.04722222222222222,
+                  0.041666666666666664,
+                  0.041666666666666664
+                ]
+              },
+              "precision": {
+                "mean": 0.6692366705279198,
+                "sd": 0.04381798058550125,
+                "values": [
+                  0.6940298507462687,
+                  0.6296296296296297,
+                  0.6861313868613139,
+                  0.7192307692307692,
+                  0.6171617161716172
+                ]
+              },
+              "f1": {
+                "mean": 0.45942275568490354,
+                "sd": 0.010434739444434573,
+                "values": [
+                  0.46384039900249374,
+                  0.4500601684717208,
+                  0.46534653465346537,
+                  0.47103274559193953,
+                  0.44683393070489846
+                ]
+              }
+            },
+            "max": {
+              "fpr": {
+                "mean": 0.006971314209472982,
+                "sd": 0.0006173033863683037,
+                "values": [
+                  0.007171447631754503,
+                  0.00733822548365577,
+                  0.007671781187458306,
+                  0.006170780520346898,
+                  0.006504336224149433
+                ]
+              },
+              "recall_all": {
+                "mean": 0.4722846441947565,
+                "sd": 0.00502487185955008,
+                "values": [
+                  0.4756554307116105,
+                  0.47191011235955055,
+                  0.47752808988764045,
+                  0.46441947565543074,
+                  0.47191011235955055
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.974712643678161,
+                "sd": 0.003147830790259602,
+                "values": [
+                  0.9712643678160919,
+                  0.9770114942528736,
+                  0.9770114942528736,
+                  0.9712643678160919,
+                  0.9770114942528736
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.22944444444444442,
+                "sd": 0.006972166887783962,
+                "values": [
+                  0.2361111111111111,
+                  0.22777777777777777,
+                  0.2361111111111111,
+                  0.21944444444444444,
+                  0.22777777777777777
+                ]
+              },
+              "precision": {
+                "mean": 0.8579802212688431,
+                "sd": 0.00975969290385728,
+                "values": [
+                  0.8552188552188552,
+                  0.8513513513513513,
+                  0.8471760797342193,
+                  0.8701754385964913,
+                  0.865979381443299
+                ]
+              },
+              "f1": {
+                "mean": 0.6091689455971266,
+                "sd": 0.0025784056514370213,
+                "values": [
+                  0.6113116726835138,
+                  0.6072289156626506,
+                  0.6107784431137725,
+                  0.6056166056166056,
+                  0.610909090909091
+                ]
+              }
+            },
+            "mean_or_max": {
+              "fpr": {
+                "mean": 0.008438959306204136,
+                "sd": 0.0027822424911463322,
+                "values": [
+                  0.00733822548365577,
+                  0.0133422281521014,
+                  0.007838559039359573,
+                  0.006504336224149433,
+                  0.007171447631754503
+                ]
+              },
+              "recall_all": {
+                "mean": 0.47340823970037454,
+                "sd": 0.004662883744565079,
+                "values": [
+                  0.47752808988764045,
+                  0.4737827715355805,
+                  0.47752808988764045,
+                  0.46629213483146065,
+                  0.47191011235955055
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.9793103448275862,
+                "sd": 0.005140386155171924,
+                "values": [
+                  0.9770114942528736,
+                  0.9885057471264368,
+                  0.9770114942528736,
+                  0.9770114942528736,
+                  0.9770114942528736
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.22888888888888886,
+                "sd": 0.00724355822800294,
+                "values": [
+                  0.2361111111111111,
+                  0.225,
+                  0.2361111111111111,
+                  0.21944444444444444,
+                  0.22777777777777777
+                ]
+              },
+              "precision": {
+                "mean": 0.8351588103040776,
+                "sd": 0.04275626677548059,
+                "values": [
+                  0.8528428093645485,
+                  0.7597597597597597,
+                  0.8443708609271523,
+                  0.8645833333333334,
+                  0.8542372881355932
+                ]
+              },
+              "f1": {
+                "mean": 0.6039430488302943,
+                "sd": 0.011607007335622168,
+                "values": [
+                  0.6122448979591837,
+                  0.5836216839677048,
+                  0.6100478468899522,
+                  0.6058394160583942,
+                  0.6079613992762364
+                ]
+              }
+            },
+            "diluted_recall_gain_over_max": {
+              "mean": -0.0005555555555555536,
+              "sd": 0.0012422599874998786,
+              "values": [
+                0.0,
+                -0.002777777777777768,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "paired_t_test_vs_max": {
+              "t": -1.0,
+              "p": 0.37390096630005887,
+              "n": 5
+            },
+            "degenerate_seeds": []
+          },
+          "0.01": {
+            "mean": {
+              "fpr": {
+                "mean": 0.008672448298865912,
+                "sd": 0.002681443494131675,
+                "values": [
+                  0.008005336891260841,
+                  0.01000667111407605,
+                  0.00733822548365577,
+                  0.005503669112741828,
+                  0.012508338892595063
+                ]
+              },
+              "recall_all": {
+                "mean": 0.34606741573033706,
+                "sd": 0.0008374786432583502,
+                "values": [
+                  0.3464419475655431,
+                  0.3464419475655431,
+                  0.3464419475655431,
+                  0.3445692883895131,
+                  0.3464419475655431
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.9816091954022987,
+                "sd": 0.0025701930775859374,
+                "values": [
+                  0.9827586206896551,
+                  0.9827586206896551,
+                  0.9827586206896551,
+                  0.9770114942528736,
+                  0.9827586206896551
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.03888888888888889,
+                "sd": 0.0,
+                "values": [
+                  0.03888888888888889,
+                  0.03888888888888889,
+                  0.03888888888888889,
+                  0.03888888888888889,
+                  0.03888888888888889
+                ]
+              },
+              "precision": {
+                "mean": 0.7832836895907281,
+                "sd": 0.05205504118157756,
+                "values": [
+                  0.7939914163090128,
+                  0.7551020408163265,
+                  0.8078602620087336,
+                  0.847926267281106,
+                  0.7115384615384616
+                ]
+              },
+              "f1": {
+                "mean": 0.47966061169309393,
+                "sd": 0.009370071452966346,
+                "values": [
+                  0.48239895697522817,
+                  0.4749679075738126,
+                  0.4849279161205767,
+                  0.49001331557922767,
+                  0.4659949622166247
+                ]
+              }
+            },
+            "max": {
+              "fpr": {
+                "mean": 0.0038692461641094064,
+                "sd": 0.0005194266678584871,
+                "values": [
+                  0.004669779853235491,
+                  0.00333555703802535,
+                  0.004002668445630421,
+                  0.003502334889926618,
+                  0.003835890593729153
+                ]
+              },
+              "recall_all": {
+                "mean": 0.450187265917603,
+                "sd": 0.00450996051640162,
+                "values": [
+                  0.4550561797752809,
+                  0.45131086142322097,
+                  0.45318352059925093,
+                  0.4438202247191011,
+                  0.44756554307116103
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.9701149425287356,
+                "sd": 0.0025701930775859374,
+                "values": [
+                  0.9712643678160919,
+                  0.9712643678160919,
+                  0.9712643678160919,
+                  0.9655172413793104,
+                  0.9712643678160919
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.1988888888888889,
+                "sd": 0.005760122598146583,
+                "values": [
+                  0.20555555555555555,
+                  0.2,
+                  0.20277777777777778,
+                  0.19166666666666668,
+                  0.19444444444444445
+                ]
+              },
+              "precision": {
+                "mean": 0.9121286884020556,
+                "sd": 0.010156104800465112,
+                "values": [
+                  0.8966789667896679,
+                  0.9233716475095786,
+                  0.9097744360902256,
+                  0.9186046511627907,
+                  0.9122137404580153
+                ]
+              },
+              "f1": {
+                "mean": 0.6028006754596594,
+                "sd": 0.0032316032493455173,
+                "values": [
+                  0.6037267080745342,
+                  0.6062893081761006,
+                  0.605,
+                  0.5984848484848485,
+                  0.6005025125628141
+                ]
+              }
+            },
+            "mean_or_max": {
+              "fpr": {
+                "mean": 0.004202801867911941,
+                "sd": 0.00047757908816799044,
+                "values": [
+                  0.004836557705136758,
+                  0.003669112741827885,
+                  0.004169446297531688,
+                  0.003835890593729153,
+                  0.0045030020013342225
+                ]
+              },
+              "recall_all": {
+                "mean": 0.452434456928839,
+                "sd": 0.0038832287178516426,
+                "values": [
+                  0.45692883895131087,
+                  0.45318352059925093,
+                  0.4550561797752809,
+                  0.44756554307116103,
+                  0.449438202247191
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.9770114942528736,
+                "sd": 0.0,
+                "values": [
+                  0.9770114942528736,
+                  0.9770114942528736,
+                  0.9770114942528736,
+                  0.9770114942528736,
+                  0.9770114942528736
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.1988888888888889,
+                "sd": 0.005760122598146583,
+                "values": [
+                  0.20555555555555555,
+                  0.2,
+                  0.20277777777777778,
+                  0.19166666666666668,
+                  0.19444444444444445
+                ]
+              },
+              "precision": {
+                "mean": 0.9056492246604811,
+                "sd": 0.009387946071988939,
+                "values": [
+                  0.8937728937728938,
+                  0.9166666666666666,
+                  0.9067164179104478,
+                  0.9122137404580153,
+                  0.898876404494382
+                ]
+              },
+              "f1": {
+                "mean": 0.6033927150086102,
+                "sd": 0.003305924075484258,
+                "values": [
+                  0.6047087980173482,
+                  0.606516290726817,
+                  0.6059850374064838,
+                  0.6005025125628141,
+                  0.599250936329588
+                ]
+              }
+            },
+            "diluted_recall_gain_over_max": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "paired_t_test_vs_max": {
+              "note": "no variation across seeds",
+              "n": 5
+            },
+            "degenerate_seeds": []
+          },
+          "0.005": {
+            "mean": {
+              "fpr": {
+                "mean": 0.004936624416277518,
+                "sd": 0.0008793479870889971,
+                "values": [
+                  0.005837224816544363,
+                  0.005170113408939293,
+                  0.004836557705136758,
+                  0.003502334889926618,
+                  0.00533689126084056
+                ]
+              },
+              "recall_all": {
+                "mean": 0.3423220973782771,
+                "sd": 0.0008374786432583502,
+                "values": [
+                  0.34269662921348315,
+                  0.34269662921348315,
+                  0.34269662921348315,
+                  0.34269662921348315,
+                  0.3408239700374532
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.9793103448275862,
+                "sd": 0.0031478307902595413,
+                "values": [
+                  0.9827586206896551,
+                  0.9827586206896551,
+                  0.9770114942528736,
+                  0.9770114942528736,
+                  0.9770114942528736
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.034444444444444444,
+                "sd": 0.0015214515486254598,
+                "values": [
+                  0.03333333333333333,
+                  0.03333333333333333,
+                  0.03611111111111111,
+                  0.03611111111111111,
+                  0.03333333333333333
+                ]
+              },
+              "precision": {
+                "mean": 0.861064677723828,
+                "sd": 0.021879149714260228,
+                "values": [
+                  0.8394495412844036,
+                  0.8551401869158879,
+                  0.8632075471698113,
+                  0.8970588235294118,
+                  0.8504672897196262
+                ]
+              },
+              "f1": {
+                "mean": 0.4898379075740175,
+                "sd": 0.0038138528895584035,
+                "values": [
+                  0.4867021276595745,
+                  0.4893048128342246,
+                  0.4906166219839142,
+                  0.4959349593495935,
+                  0.48663101604278075
+                ]
+              }
+            },
+            "max": {
+              "fpr": {
+                "mean": 0.0009006004002668445,
+                "sd": 0.0002529311355587575,
+                "values": [
+                  0.0008338892595063375,
+                  0.0008338892595063375,
+                  0.00133422281521014,
+                  0.00066711140760507,
+                  0.0008338892595063375
+                ]
+              },
+              "recall_all": {
+                "mean": 0.41722846441947564,
+                "sd": 0.00640547991628729,
+                "values": [
+                  0.41947565543071164,
+                  0.41385767790262173,
+                  0.4250936329588015,
+                  0.40823970037453183,
+                  0.41947565543071164
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.9448275862068964,
+                "sd": 0.00871594878626615,
+                "values": [
+                  0.9482758620689655,
+                  0.9425287356321839,
+                  0.9540229885057471,
+                  0.9310344827586207,
+                  0.9482758620689655
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.1622222222222222,
+                "sd": 0.005414885747116095,
+                "values": [
+                  0.1638888888888889,
+                  0.15833333333333333,
+                  0.16944444444444445,
+                  0.15555555555555556,
+                  0.1638888888888889
+                ]
+              },
+              "precision": {
+                "mean": 0.9764294825428881,
+                "sd": 0.0060954299181394216,
+                "values": [
+                  0.9781659388646288,
+                  0.9778761061946902,
+                  0.9659574468085106,
+                  0.9819819819819819,
+                  0.9781659388646288
+                ]
+              },
+              "f1": {
+                "mean": 0.5845975127654885,
+                "sd": 0.005423760967311015,
+                "values": [
+                  0.5871559633027523,
+                  0.5815789473684211,
+                  0.5903771131339401,
+                  0.5767195767195767,
+                  0.5871559633027523
+                ]
+              }
+            },
+            "mean_or_max": {
+              "fpr": {
+                "mean": 0.0013675783855903935,
+                "sd": 0.0002983412911941013,
+                "values": [
+                  0.0011674449633088727,
+                  0.00133422281521014,
+                  0.001667778519012675,
+                  0.0010006671114076052,
+                  0.001667778519012675
+                ]
+              },
+              "recall_all": {
+                "mean": 0.4273408239700374,
+                "sd": 0.004270319944191539,
+                "values": [
+                  0.4288389513108614,
+                  0.4250936329588015,
+                  0.43258426966292135,
+                  0.42134831460674155,
+                  0.4288389513108614
+                ]
+              },
+              "recall_normal_shell": {
+                "mean": 0.9758620689655173,
+                "sd": 0.002570193077585987,
+                "values": [
+                  0.9770114942528736,
+                  0.9770114942528736,
+                  0.9770114942528736,
+                  0.9712643678160919,
+                  0.9770114942528736
+                ]
+              },
+              "recall_diluted": {
+                "mean": 0.1622222222222222,
+                "sd": 0.005414885747116095,
+                "values": [
+                  0.1638888888888889,
+                  0.15833333333333333,
+                  0.16944444444444445,
+                  0.15555555555555556,
+                  0.1638888888888889
+                ]
+              },
+              "precision": {
+                "mean": 0.9653975247535242,
+                "sd": 0.007054572736892162,
+                "values": [
+                  0.9703389830508474,
+                  0.9659574468085106,
+                  0.9585062240663901,
+                  0.974025974025974,
+                  0.9581589958158996
+                ]
+              },
+              "f1": {
+                "mean": 0.5924086800324389,
+                "sd": 0.0032068862197777246,
+                "values": [
+                  0.5948051948051948,
+                  0.5903771131339401,
+                  0.5961290322580645,
+                  0.5882352941176471,
+                  0.592496765847348
+                ]
+              }
+            },
+            "diluted_recall_gain_over_max": {
+              "mean": 0.0,
+              "sd": 0.0,
+              "values": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "paired_t_test_vs_max": {
+              "note": "no variation across seeds",
+              "n": 5
+            },
+            "degenerate_seeds": []
+          }
+        },
+        "_all_keys": [
+          "anchor_a1_consumed",
+          "anchor_a2_emitted",
+          "auc_summary",
+          "config",
+          "n_diluted",
+          "operating_point_emitted",
+          "operating_point_file",
+          "operating_point_note",
+          "operating_point_prior_for_report",
+          "operating_point_refused",
+          "runs",
+          "scorer",
+          "scorer_is_a_stand_in",
+          "scorer_note",
+          "smoke_run",
+          "smoke_run_note",
+          "splits",
+          "summarised",
+          "summary",
+          "unreadable"
+        ]
+      },
+      "op_file": "T1190_aggregation/results/operating_point_real28b_nobridge.json",
+      "op_exists": true,
+      "op_abs": "T1190_aggregation/results/operating_point_real28b_nobridge.json",
+      "operating_point": {
+        "confidence_is_lower_bound": false,
+        "detector": "T1190 max-rule @ budget 0.005",
+        "effective_fpr": 0.0009006004002668445,
+        "fpr": 0.0009006004002668445,
+        "fpr_is_floored": false,
+        "lr_plus": 463.27812456651407,
+        "lr_plus_refused": null,
+        "n_neg": 5996,
+        "n_pos": 534,
+        "threshold": 0.9586026700298541,
+        "tpr": 0.41722846441947564
+      },
+      "emit_file_path": "T1190_aggregation/results/anchors_a2_real28b_nobridge.jsonl",
+      "emit_exists": true,
+      "emit_abs": "T1190_aggregation/results/anchors_a2_real28b_nobridge.jsonl",
+      "emitted": {
+        "n": 70,
+        "by_link": {
+          "A2": 70
+        },
+        "subjects": [
+          [
+            "host",
+            "C1115"
+          ],
+          [
+            "host",
+            "C1619"
+          ],
+          [
+            "host",
+            "C17693"
+          ],
+          [
+            "host",
+            "C1798"
+          ]
+        ],
+        "confidence_min": 0.8239305502480224,
+        "confidence_max": 0.8239305502480224,
+        "malformed_lines": 0
+      },
+      "emitted_confidences": [
+        0.823931
+      ],
+      "emitted_derived_from_measurement": true
+    },
+    {
+      "stage": 3,
+      "kit": "T1021_anchor",
+      "technique": "T1021",
+      "consumes": "A2",
+      "emits": "A3",
+      "mode": "no-bridge",
+      "cwd": "T1021_anchor",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/02_run_experiment.py",
+        "--tag",
+        "real28b_nobridge",
+        "--prior",
+        "0.01",
+        "--logons-file",
+        "none",
+        "--budget",
+        "1000",
+        "--bridge",
+        "common/bridge_chain_real.json",
+        "--anchor-file",
+        "T1190_aggregation/results/anchors_a2_real28b_nobridge.jsonl",
+        "--emitter-operating-point",
+        "T1190_aggregation/results/operating_point_real28b_nobridge.json",
+        "--no-bridge",
+        "--anchors-out",
+        "results/anchors_a3_real28b_nobridge.jsonl"
+      ],
+      "command": "/usr/bin/python3 -u scripts/02_run_experiment.py --tag real28b_nobridge --prior 0.01 --logons-file none --budget 1000 --bridge common/bridge_chain_real.json --anchor-file T1190_aggregation/results/anchors_a2_real28b_nobridge.jsonl --emitter-operating-point T1190_aggregation/results/operating_point_real28b_nobridge.json --no-bridge --anchors-out results/anchors_a3_real28b_nobridge.jsonl",
+      "real_data": true,
+      "real_basis": "LANL auth.txt.gz window with the published redteam.txt labels; data/auth_meta.json records which window. NOTE: if that metadata's derived_from says the window was chosen for red-team density, the window itself is a LABEL-INFORMED choice and every figure from it inherits that.",
+      "fresh_measurement": true,
+      "link_notes": [],
+      "consumed_anchor_file": "T1190_aggregation/results/anchors_a2_real28b_nobridge.jsonl",
+      "returncode": 0,
+      "stdout_tail": "3.5=10,376,076, 3.0=9,093, 2.0=578,552, 1.5=285,186, 1.0=567,863, 0.5=19,735,208, 0.0=29,914,358  (8 distinct value(s))\n\npass 1/18: none (61,630,712 logons)\n  [  3m01s] pass 1/18 none: routing 54,500,000/61,630,712 rows (88.4%)  ETA 58m40s  [partial: 1000.0 alerts/day over 7 finished day(s), red team 0/52 events]\n\npass 2/18: wrong_origin_0 (61,630,712 logons)\n  [  3m38s] pass 2/18 wrong_origin_0: routing 250,000/61,630,712 rows (0.4%)  ETA 1h01m\n\npass 3/18: wrong_origin_1 (61,630,712 logons)\n  [  4m17s] pass 3/18 wrong_origin_1: routing 250,000/61,630,712 rows (0.4%)  ETA 34m20s\n\npass 4/18: wrong_origin_2 (61,630,712 logons)\n\npass 5/18: wrong_origin_3 (61,630,712 logons)\n  [  4m48s] pass 5/18 wrong_origin_3: routing 5,250,000/61,630,712 rows (8.5%)  ETA 16m20s\n\npass 6/18: wrong_origin_4 (61,630,712 logons)\n\npass 7/18: wrong_origin_n1 (61,630,712 logons)\n  [  5m18s] pass 7/18 wrong_origin_n1: routing 29,500,000/61,630,712 rows (47.9%)  ETA 9m25s\n\npass 8/18: sweep_wrong_origin_0.0 (61,630,712 logons)\n\npass 9/18: sweep_wrong_origin_0.1 (61,630,712 logons)\n  [  5m48s] pass 9/18 sweep_wrong_origin_0.1: routing 35,000,000/61,630,712 rows (56.8%)  ETA 6m23s\n\npass 10/18: sweep_wrong_origin_0.2 (61,630,712 logons)\n\npass 11/18: sweep_wrong_origin_0.3 (61,630,712 logons)\n  [  6m18s] pass 11/18 sweep_wrong_origin_0.3: routing 49,250,000/61,630,712 rows (79.9%)  ETA 4m12s\n\npass 12/18: sweep_wrong_origin_0.4 (61,630,712 logons)\n\npass 13/18: sweep_wrong_origin_0.5 (61,630,712 logons)\n\npass 14/18: sweep_wrong_origin_0.6 (61,630,712 logons)\n  [  6m55s] pass 14/18 sweep_wrong_origin_0.6: routing 250,000/61,630,712 rows (0.4%)  ETA 2m39s\n\npass 15/18: sweep_wrong_origin_0.7 (61,630,712 logons)\n\npass 16/18: sweep_wrong_origin_0.8 (61,630,712 logons)\n  [  7m25s] pass 16/18 sweep_wrong_origin_0.8: routing 21,500,000/61,630,712 rows (34.9%)  ETA 1m16s\n\npass 17/18: sweep_wrong_origin_0.9 (61,630,712 logons)\n\npass 18/18: sweep_wrong_origin_1.0 (61,630,712 logons)\n  [  7m55s] pass 18/18 sweep_wrong_origin_1.0: routing 24,250,000/61,630,712 rows (39.3%)  ETA 16s\n\n--- the operating point this kit hands to stage 4 (link A3) ---\n  wrote operating_point_real28b_nobridge.json: tpr 0.1 over 10 attack path(s), fpr 0.00013 over 61630401 benign logon(s) (effective fpr 0.00013), LR+ 769.231\n  at prior 0.01 an A3 anchor built from it would carry confidence 0.8860; that is what this kit's detection is worth to the next stage\n\nlink A3: --no-bridge, so nothing is emitted\nwrote T1021_anchor/results/experiment_real28b_nobridge.json\n\n--- alerts a day, and what was caught ---\n  recall is reported BOTH over logon events and over attack paths (10 path(s) in this log); Hopper reports paths\n  baseline (budget only)      1023.35/day   events 3/311   paths 1/10   stealthy 0/0\n  anchored at a wrong origin  1023.35/day (sd 0.0)   event recall 0.0096   path recall 0.1\n\n--- cost as a function of how many hosts are anchored (wrong_origin) ---\n  n=  1  1023.35/day  (+0.0 over baseline)     0 anchored logons   event recall 0.0096   path recall 0.1\n\n--- cost at each confidence threshold (wrong origin; anchors carry 0.8239305502480224) ---\n  >= 0.0  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.1  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.2  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.3  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.4  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.5  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.6  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.7  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.8  1023.35/day  (+0.0)  0 anchored logons\n  >= 0.9  1023.35/day  (+0.0)  0 anchored logons\n  >= 1.0  1023.35/day  (+0.0)  0 anchored logons\n\nwrote anchors_real28b_nobridge.jsonl (6 anchors) (per-logon file not written: --logons-file none)\n\nnext: python3 scripts/03_bundle_results.py --tag real28b_nobridge\nprogress files left for the record: PROGRESS_real28b_nobridge.json, PROGRESS_real28b_nobridge.md\n",
+      "stderr_tail": "",
+      "wall_seconds": 487.8,
+      "result_file": "T1021_anchor/results/experiment_real28b_nobridge.json",
+      "result_exists": true,
+      "result_summary": {
+        "config": {
+          "budget": 1000,
+          "activity_window": 3600,
+          "seeds": 5,
+          "seed_base": 42,
+          "n_anchors": 1,
+          "anchor_ttl": 86400,
+          "anchor_confidence": 0.8239305502480224,
+          "emitter_operating_point": "T1190_aggregation/results/operating_point_real28b_nobridge.json",
+          "prior": 0.01,
+          "route_at": 0.5,
+          "path_gap": 86400,
+          "allow_cold_window": false,
+          "tag": "real28b_nobridge",
+          "anchor_file": "T1190_aggregation/results/anchors_a2_real28b_nobridge.jsonl",
+          "synthesise_anchors": false,
+          "anchors_out": "results/anchors_a3_real28b_nobridge.jsonl",
+          "no_anchors_out": false,
+          "progress_seconds": 180,
+          "progress_rows": 250000,
+          "heartbeat": 30,
+          "logons_file": "none",
+          "no_progress_file": false,
+          "bridge": "common/bridge_chain_real.json",
+          "no_bridge": true,
+          "from_time": null,
+          "to_time": null
+        },
+        "data": {
+          "source": "lanl",
+          "path": "../_shared_data/lanl/auth.txt.gz",
+          "n_rows": 61630712,
+          "redteam_events": 311,
+          "redteam_first_time": 150885,
+          "redteam_label_rows_in_file": 749,
+          "redteam_label_rows_matched": 311,
+          "redteam_label_rows_unmatched": 438,
+          "first_time": 120688,
+          "last_time": 796114,
+          "days_covered": 8,
+          "streamed": true,
+          "checkpointed": true,
+          "resumes": 4,
+          "checkpoint_file": ".lanl_progress.json",
+          "compressed_bytes_consumed": 1100469299,
+          "compressed_bytes_total": 7626505167,
+          "wall_clock_seconds": 634.3,
+          "lines_read": 155748683,
+          "malformed": 0,
+          "self_logons_dropped": 72000244,
+          "redteam_rows_dropped_self_logon": 0,
+          "failed_logons": 240066,
+          "successful_logons": 61390646,
+          "rows_before_window": 22117726,
+          "rows_after_window": 1,
+          "last_time_seen": 796115,
+          "window_applied": true,
+          "window_from_time": 120688,
+          "window_to_time": 796114,
+          "window_days": 7.8174,
+          "window_rows_before": 22117726,
+          "window_stopped_at_to_time": true,
+          "window_note": "every figure computed from this file is a figure FOR THIS WINDOW, not for the 58-day corpus"
+        },
+        "anchor_setup": {
+          "module": "common/anchors.py",
+          "link": "A2",
+          "emitted_at": 150885,
+          "emitted_at_basis": "the first red-team event in the log",
+          "ttl_seconds": 86400,
+          "confidence": 0.8239305502480224,
+          "confidence_source": "derived from T1190_aggregation/results/operating_point_real28b_nobridge.json at prior 0.01",
+          "emitter_operating_point_path": "T1190_aggregation/results/operating_point_real28b_nobridge.json",
+          "emitter_operating_point": {
+            "tpr": 0.41722846441947564,
+            "fpr": 0.0009006004002668445,
+            "effective_fpr": 0.0009006004002668445,
+            "lr_plus": 463.27812456651407,
+            "lr_plus_refused": null,
+            "fpr_is_floored": false,
+            "confidence_is_lower_bound": false,
+            "n_pos": 534,
+            "n_neg": 5996,
+            "threshold": 0.9586026700298541,
+            "detector": "T1190 max-rule @ budget 0.005"
+          },
+          "prior": 0.01,
+          "route_at": 0.5,
+          "routing_note": "A matched anchor no longer routes a path by itself. The graded relaxation from common/anchors.py (the link's max_drop times the confidence decayed to the logon's own time) is compared against --route-at, so an anchor that has aged out of usefulness stops diverting traffic even while it is still inside its validity window.",
+          "anchors_file": "anchors_real28b_nobridge.jsonl",
+          "window_note": "The validity window is now enforced at match time (at=logon time). The earlier code applied the anchor to the entire log, including logons before the foothold, which inflated the measured cost.",
+          "wrong_origin_note": "The wrong-origin control is emitted at the same moment with the same TTL, so the two settings differ only in which host is named."
+        },
+        "anchor_source": "FABRICATED in this kit from meta['entry_host']",
+        "results": {
+          "none": {
+            "setting": "none",
+            "alerts": 8000,
+            "alerts_per_day": 1023.35,
+            "days": 7.8174,
+            "days_buckets": 8,
+            "days_denominator": "the window's length in days",
+            "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+            "anchor_hosts": [],
+            "anchor_hosts_n": 0,
+            "anchor_hosts_server_like": {},
+            "anchor_hosts_all_server_like": null,
+            "anchor_min_confidence": 0.0,
+            "anchor_route_at": 0.5,
+            "anchor_matched_logons": 0,
+            "anchor_relaxation_mean_over_matched": null,
+            "anchor_relaxation_max": null,
+            "anchored_paths": 0,
+            "anchored_alerts": 0,
+            "alerts_not_redteam": 7997,
+            "non_redteam_logons": 61630401,
+            "alert_fpr_over_logons": 0.00013,
+            "redteam_total_events": 311,
+            "redteam_detected_events": 3,
+            "redteam_recall_over_events": 0.0096,
+            "redteam_total_paths": 10,
+            "redteam_detected_paths": 1,
+            "redteam_recall_over_paths": 0.1,
+            "redteam_path_sizes": [
+              10,
+              3,
+              12,
+              8,
+              2,
+              11,
+              1,
+              1,
+              2,
+              261
+            ],
+            "stealthy_total": 0,
+            "stealthy_detected": 0,
+            "stealthy_recall": null,
+            "server_like_hosts": 828,
+            "redteam_recall": 0.0096,
+            "redteam_total": 311,
+            "redteam_detected": 3
+          },
+          "wrong_origin": {
+            "runs": [
+              {
+                "setting": "wrong_origin_0",
+                "alerts": 8000,
+                "alerts_per_day": 1023.35,
+                "days": 7.8174,
+                "days_buckets": 8,
+                "days_denominator": "the window's length in days",
+                "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+                "anchor_hosts": [
+                  "C5769"
+                ],
+                "anchor_hosts_n": 1,
+                "anchor_hosts_server_like": {
+                  "C5769": true
+                },
+                "anchor_hosts_all_server_like": true,
+                "anchor_min_confidence": 0.0,
+                "anchor_route_at": 0.5,
+                "anchor_matched_logons": 0,
+                "anchor_relaxation_mean_over_matched": null,
+                "anchor_relaxation_max": null,
+                "anchored_paths": 0,
+                "anchored_alerts": 0,
+                "alerts_not_redteam": 7997,
+                "non_redteam_logons": 61630401,
+                "alert_fpr_over_logons": 0.00013,
+                "redteam_total_events": 311,
+                "redteam_detected_events": 3,
+                "redteam_recall_over_events": 0.0096,
+                "redteam_total_paths": 10,
+                "redteam_detected_paths": 1,
+                "redteam_recall_over_paths": 0.1,
+                "redteam_path_sizes": [
+                  10,
+                  3,
+                  12,
+                  8,
+                  2,
+                  11,
+                  1,
+                  1,
+                  2,
+                  261
+                ],
+                "stealthy_total": 0,
+                "stealthy_detected": 0,
+                "stealthy_recall": null,
+                "server_like_hosts": 828,
+                "redteam_recall": 0.0096,
+                "redteam_total": 311,
+                "redteam_detected": 3
+              },
+              {
+                "setting": "wrong_origin_1",
+                "alerts": 8000,
+                "alerts_per_day": 1023.35,
+                "days": 7.8174,
+                "days_buckets": 8,
+                "days_denominator": "the window's length in days",
+                "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+                "anchor_hosts": [
+                  "C14932"
+                ],
+                "anchor_hosts_n": 1,
+                "anchor_hosts_server_like": {
+                  "C14932": true
+                },
+                "anchor_hosts_all_server_like": true,
+                "anchor_min_confidence": 0.0,
+                "anchor_route_at": 0.5,
+                "anchor_matched_logons": 0,
+                "anchor_relaxation_mean_over_matched": null,
+                "anchor_relaxation_max": null,
+                "anchored_paths": 0,
+                "anchored_alerts": 0,
+                "alerts_not_redteam": 7997,
+                "non_redteam_logons": 61630401,
+                "alert_fpr_over_logons": 0.00013,
+                "redteam_total_events": 311,
+                "redteam_detected_events": 3,
+                "redteam_recall_over_events": 0.0096,
+                "redteam_total_paths": 10,
+                "redteam_detected_paths": 1,
+                "redteam_recall_over_paths": 0.1,
+                "redteam_path_sizes": [
+                  10,
+                  3,
+                  12,
+                  8,
+                  2,
+                  11,
+                  1,
+                  1,
+                  2,
+                  261
+                ],
+                "stealthy_total": 0,
+                "stealthy_detected": 0,
+                "stealthy_recall": null,
+                "server_like_hosts": 828,
+                "redteam_recall": 0.0096,
+                "redteam_total": 311,
+                "redteam_detected": 3
+              },
+              {
+                "setting": "wrong_origin_2",
+                "alerts": 8000,
+                "alerts_per_day": 1023.35,
+                "days": 7.8174,
+                "days_buckets": 8,
+                "days_denominator": "the window's length in days",
+                "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+                "anchor_hosts": [
+                  "C10734"
+                ],
+                "anchor_hosts_n": 1,
+                "anchor_hosts_server_like": {
+                  "C10734": true
+                },
+                "anchor_hosts_all_server_like": true,
+                "anchor_min_confidence": 0.0,
+                "anchor_route_at": 0.5,
+                "anchor_matched_logons": 0,
+                "anchor_relaxation_mean_over_matched": null,
+                "anchor_relaxation_max": null,
+                "anchored_paths": 0,
+                "anchored_alerts": 0,
+                "alerts_not_redteam": 7997,
+                "non_redteam_logons": 61630401,
+                "alert_fpr_over_logons": 0.00013,
+                "redteam_total_events": 311,
+                "redteam_detected_events": 3,
+                "redteam_recall_over_events": 0.0096,
+                "redteam_total_paths": 10,
+                "redteam_detected_paths": 1,
+                "redteam_recall_over_paths": 0.1,
+                "redteam_path_sizes": [
+                  10,
+                  3,
+                  12,
+                  8,
+                  2,
+                  11,
+                  1,
+                  1,
+                  2,
+                  261
+                ],
+                "stealthy_total": 0,
+                "stealthy_detected": 0,
+                "stealthy_recall": null,
+                "server_like_hosts": 828,
+                "redteam_recall": 0.0096,
+                "redteam_total": 311,
+                "redteam_detected": 3
+              },
+              {
+                "setting": "wrong_origin_3",
+                "alerts": 8000,
+                "alerts_per_day": 1023.35,
+                "days": 7.8174,
+                "days_buckets": 8,
+                "days_denominator": "the window's length in days",
+                "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+                "anchor_hosts": [
+                  "C9485"
+                ],
+                "anchor_hosts_n": 1,
+                "anchor_hosts_server_like": {
+                  "C9485": true
+                },
+                "anchor_hosts_all_server_like": true,
+                "anchor_min_confidence": 0.0,
+                "anchor_route_at": 0.5,
+                "anchor_matched_logons": 0,
+                "anchor_relaxation_mean_over_matched": null,
+                "anchor_relaxation_max": null,
+                "anchored_paths": 0,
+                "anchored_alerts": 0,
+                "alerts_not_redteam": 7997,
+                "non_redteam_logons": 61630401,
+                "alert_fpr_over_logons": 0.00013,
+                "redteam_total_events": 311,
+                "redteam_detected_events": 3,
+                "redteam_recall_over_events": 0.0096,
+                "redteam_total_paths": 10,
+                "redteam_detected_paths": 1,
+                "redteam_recall_over_paths": 0.1,
+                "redteam_path_sizes": [
+                  10,
+                  3,
+                  12,
+                  8,
+                  2,
+                  11,
+                  1,
+                  1,
+                  2,
+                  261
+                ],
+                "stealthy_total": 0,
+                "stealthy_detected": 0,
+                "stealthy_recall": null,
+                "server_like_hosts": 828,
+                "redteam_recall": 0.0096,
+                "redteam_total": 311,
+                "redteam_detected": 3
+              },
+              {
+                "setting": "wrong_origin_4",
+                "alerts": 8000,
+                "alerts_per_day": 1023.35,
+                "days": 7.8174,
+                "days_buckets": 8,
+                "days_denominator": "the window's length in days",
+                "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+                "anchor_hosts": [
+                  "C18452"
+                ],
+                "anchor_hosts_n": 1,
+                "anchor_hosts_server_like": {
+                  "C18452": true
+                },
+                "anchor_hosts_all_server_like": true,
+                "anchor_min_confidence": 0.0,
+                "anchor_route_at": 0.5,
+                "anchor_matched_logons": 0,
+                "anchor_relaxation_mean_over_matched": null,
+                "anchor_relaxation_max": null,
+                "anchored_paths": 0,
+                "anchored_alerts": 0,
+                "alerts_not_redteam": 7997,
+                "non_redteam_logons": 61630401,
+                "alert_fpr_over_logons": 0.00013,
+                "redteam_total_events": 311,
+                "redteam_detected_events": 3,
+                "redteam_recall_over_events": 0.0096,
+                "redteam_total_paths": 10,
+                "redteam_detected_paths": 1,
+                "redteam_recall_over_paths": 0.1,
+                "redteam_path_sizes": [
+                  10,
+                  3,
+                  12,
+                  8,
+                  2,
+                  11,
+                  1,
+                  1,
+                  2,
+                  261
+                ],
+                "stealthy_total": 0,
+                "stealthy_detected": 0,
+                "stealthy_recall": null,
+                "server_like_hosts": 828,
+                "redteam_recall": 0.0096,
+                "redteam_total": 311,
+                "redteam_detected": 3
+              }
+            ],
+            "alerts_per_day_mean": 1023.35,
+            "alerts_per_day_sd": 0.0,
+            "redteam_recall_over_events_mean": 0.0096,
+            "redteam_recall_over_paths_mean": 0.1,
+            "redteam_recall_mean": 0.0096
+          }
+        },
+        "anchor_a2_consumed": {
+          "link": "A2",
+          "anchor_file": "T1190_aggregation/results/anchors_a2_real28b_nobridge.jsonl",
+          "mode": "ignored_no_bridge",
+          "hosts": [
+            "C1115",
+            "C1619",
+            "C17693",
+            "C1798"
+          ],
+          "n_anchors": 70,
+          "n_malformed": 0,
+          "note": "--no-bridge: every host named in this file exists only because of a binding, so the file is discarded and this run is unanchored. That is the ablation.",
+          "matched_logons": null,
+          "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides [DISABLED by --no-bridge: no subject is bound, so no anchor can match and every kit falls back to unanchored]",
+          "bridge_used": false,
+          "bridge_file": null,
+          "bridge_link": "A2",
+          "bridge_bindings_for_link": [],
+          "bridge_n_bindings": 0,
+          "anchors_matched": null,
+          "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+        },
+        "anchor_a3_emitted": {
+          "link": "A3",
+          "emitted": 0,
+          "alerting_logons": 8000,
+          "unbound": 0,
+          "capped": 0,
+          "refused": null,
+          "anchors_file": null,
+          "by_subject": {},
+          "unbound_subjects": [],
+          "note": "--no-bridge: no host or account is bound to a session, so no alerting path can be given a session subject. This is the ablation.",
+          "candidate_order": [
+            "session dst\\user",
+            "session src\\user",
+            "host dst",
+            "host src"
+          ],
+          "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides [DISABLED by --no-bridge: no subject is bound, so no anchor can match and every kit falls back to unanchored]",
+          "bridge_used": false,
+          "bridge_file": null,
+          "bridge_link": "A3",
+          "bridge_bindings_for_link": [],
+          "bridge_n_bindings": 0,
+          "anchor_file": null,
+          "anchors_matched": 0,
+          "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+        },
+        "operating_point_emitted": {
+          "tpr": 0.1,
+          "fpr": 0.00013,
+          "effective_fpr": 0.00013,
+          "lr_plus": 769.2307692307694,
+          "lr_plus_refused": null,
+          "fpr_is_floored": false,
+          "confidence_is_lower_bound": false,
+          "n_pos": 10,
+          "n_neg": 61630401,
+          "threshold": 1000.0,
+          "detector": "T1021 budgeted anomaly @ 1000/day"
+        },
+        "operating_point_refused": null,
+        "operating_point_note": "Measured on the BASELINE setting (budget only). tpr is path-level red-team recall; fpr is alerts that were not red team over all non-red-team logons. The next kit turns this into its anchor confidence, so stage 4 never has to assert a number.",
+        "assumption_check": {
+          "server_like_hosts": 828,
+          "logons_initiated_by_them": 1026518,
+          "share_of_all_logons": 0.01666,
+          "per_day": 131311.43,
+          "by_class": {
+            "other": {
+              "hosts": 13861,
+              "in_server_like_class": 828,
+              "logons_initiated": 61630712,
+              "logons_received": 61630712,
+              "share_of_all_logons": 1.0,
+              "per_day": 7883755.61
+            }
+          },
+          "note": "This is the volume the anchor rule diverts from the budget to the rules. It does not depend on any attack label. Read the per-class split: the anchored host is a WEB host, and the pooled figure is dominated by SRV."
+        },
+        "_all_keys": [
+          "anchor_a2_consumed",
+          "anchor_a3_emitted",
+          "anchor_cost_curve",
+          "anchor_setup",
+          "anchor_source",
+          "assumption_check",
+          "build_store_called",
+          "confidence_sweep",
+          "config",
+          "data",
+          "operating_point_emitted",
+          "operating_point_file",
+          "operating_point_note",
+          "operating_point_prior_for_report",
+          "operating_point_refused",
+          "per_logon_file",
+          "per_logon_file_note",
+          "per_logon_rows_written",
+          "per_logon_settings",
+          "results",
+          "window"
+        ]
+      },
+      "op_file": "T1021_anchor/results/operating_point_real28b_nobridge.json",
+      "op_exists": true,
+      "op_abs": "T1021_anchor/results/operating_point_real28b_nobridge.json",
+      "operating_point": {
+        "confidence_is_lower_bound": false,
+        "detector": "T1021 budgeted anomaly @ 1000/day",
+        "effective_fpr": 0.00013,
+        "fpr": 0.00013,
+        "fpr_is_floored": false,
+        "lr_plus": 769.2307692307694,
+        "lr_plus_refused": null,
+        "n_neg": 61630401,
+        "n_pos": 10,
+        "threshold": 1000.0,
+        "tpr": 0.1
+      },
+      "emit_file_path": "T1021_anchor/results/anchors_a3_real28b_nobridge.jsonl",
+      "emit_exists": false
+    },
+    {
+      "stage": 4,
+      "kit": "T1486_sessions",
+      "technique": "T1486",
+      "consumes": "A3",
+      "emits": "A4",
+      "mode": "no-bridge",
+      "cwd": "T1486_sessions",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/06_chain_stage4.py",
+        "--tag",
+        "real28b_nobridge",
+        "--prior",
+        "0.01",
+        "--rule",
+        "R_winshare",
+        "--bridge",
+        "common/bridge_chain_real.json",
+        "--anchors-out",
+        "results/anchors_a4_real28b_nobridge.jsonl"
+      ],
+      "command": "/usr/bin/python3 -u scripts/06_chain_stage4.py --tag real28b_nobridge --prior 0.01 --rule R_winshare --bridge common/bridge_chain_real.json --anchors-out results/anchors_a4_real28b_nobridge.jsonl",
+      "real_data": true,
+      "real_basis": "RanSMAP dataset/original ata_write + ata_read traces (Hirano and Kobayashi 2025), 1,439 real runs, held out by application; signal after SSD-Insider (Baek et al. 2018). No simulated sessions.",
+      "fresh_measurement": true,
+      "link_notes": [
+        "link A3 carried nothing: stage 3 (T1021) emitted 0 anchors, so there was no evidence to pass. Running this stage unanchored. This is an absence of upstream detection, NOT the ablation."
+      ],
+      "consumed_anchor_file": null,
+      "returncode": 0,
+      "stdout_tail": "original: 1439 runs (719 ransomware, 720 other)\nR_share  LOAO   TP 717/719  FP 0/720  LR+ <=239.3  conf <=0.707\n         per app {'AESCrypt': '0/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '0/120', 'LockBit': '119/119', 'Office': '0/120', 'REvil': '120/120', 'Ryuk': '119/120', 'SDelete': '0/120', 'WannaCry': '119/120', 'Zip': '0/120'}\nR_share  LOCO   TP 717/719  FP 0/720  LR+ <=239.3  conf <=0.707\n         per app {'AESCrypt': '0/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '0/120', 'LockBit': '119/119', 'Office': '0/120', 'REvil': '120/120', 'Ryuk': '119/120', 'SDelete': '0/120', 'WannaCry': '119/120', 'Zip': '0/120'}\nR_share  STRICT TP 717/719  FP 0/720  LR+ <=239.3  conf <=0.707\n         per app {'AESCrypt': '0/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '0/120', 'LockBit': '119/119', 'Office': '0/120', 'REvil': '120/120', 'Ryuk': '119/120', 'SDelete': '0/120', 'WannaCry': '119/120', 'Zip': '0/120'}\nR_win    LOAO   TP 558/719  FP 330/720  LR+ 1.7  conf 0.017  latency from first overwrite median 7.0 s, MiB before alarm median 13.3\n         per app {'AESCrypt': '92/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '0/120', 'LockBit': '49/119', 'Office': '0/120', 'REvil': '119/120', 'Ryuk': '31/120', 'SDelete': '120/120', 'WannaCry': '119/120', 'Zip': '118/120'}\nR_win    LOCO   TP 562/719  FP 134/720  LR+ 4.2  conf 0.041  latency from first overwrite median 7.0 s, MiB before alarm median 13.8\n         per app {'AESCrypt': '24/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '1/120', 'LockBit': '52/119', 'Office': '0/120', 'REvil': '119/120', 'Ryuk': '32/120', 'SDelete': '42/120', 'WannaCry': '119/120', 'Zip': '67/120'}\nR_win    STRICT TP 558/719  FP 334/720  LR+ 1.7  conf 0.017  latency from first overwrite median 7.0 s, MiB before alarm median 13.2\n         per app {'AESCrypt': '96/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '0/120', 'LockBit': '49/119', 'Office': '0/120', 'REvil': '119/120', 'Ryuk': '31/120', 'SDelete': '120/120', 'WannaCry': '119/120', 'Zip': '118/120'}\nR_winshare LOAO   TP 586/719  FP 7/720  LR+ 83.8  conf 0.459  latency from first overwrite median 3.0 s, MiB before alarm median 1.9\n         per app {'AESCrypt': '1/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '2/120', 'LockBit': '117/119', 'Office': '0/120', 'REvil': '119/120', 'Ryuk': '24/120', 'SDelete': '0/120', 'WannaCry': '86/120', 'Zip': '4/120'}\nR_winshare LOCO   TP 601/719  FP 6/720  LR+ 100.3  conf 0.503  latency from first overwrite median 4 s, MiB before alarm median 2.0\n         per app {'AESCrypt': '1/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '2/120', 'LockBit': '118/119', 'Office': '0/120', 'REvil': '119/120', 'Ryuk': '24/120', 'SDelete': '0/120', 'WannaCry': '100/120', 'Zip': '3/120'}\nR_winshare STRICT TP 588/719  FP 6/720  LR+ 98.1  conf 0.498  latency from first overwrite median 3.0 s, MiB before alarm median 1.9\n         per app {'AESCrypt': '1/120', 'Conti': '120/120', 'Darkside': '120/120', 'Firefox': '0/120', 'Idle': '2/120', 'LockBit': '118/119', 'Office': '0/120', 'REvil': '119/120', 'Ryuk': '24/120', 'SDelete': '0/120', 'WannaCry': '87/120', 'Zip': '3/120'}\nwrote results/overwrite_eval_original.json\noperating point: tpr 0.8150 fpr 0.009722222222222222 (effective 0.00972) LR+ 83.83 -> confidence 0.458515 at prior 0.01\nwrote 593 A4 anchors (7 on non-ransomware runs) to T1486_sessions/results/anchors_a4_overwrite.jsonl\nstage 4: 593 anchors emitted, 1 passed on to stage 5 (bound via common/bridge_chain_real.json)\n",
+      "stderr_tail": "",
+      "wall_seconds": 2.2,
+      "result_file": "T1486_sessions/results/experiment_real28b_nobridge.json",
+      "result_exists": true,
+      "result_summary": {
+        "source": "real",
+        "source_note": "RanSMAP dataset/original (1,439 runs) for the operating point; dataset/mix for recall under concurrent benign load",
+        "anchor_a3_consumed": {
+          "file": null,
+          "n_in_file": 0,
+          "used": false,
+          "why": "recorded, not consumed: no content gate for A3 to relax, and RanSMAP guests share no host or session with the LANL log. Stage 4 is identical in every ablation mode by construction."
+        },
+        "anchor_a4_emitted": {
+          "raw_file": "T1486_sessions/results/anchors_a4_overwrite.jsonl",
+          "n_raw": 593,
+          "file": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+          "n_passed_on": 1,
+          "bridge": "common/bridge_chain_real.json",
+          "no_bridge": false,
+          "rebind_returncode": 0,
+          "rebind_stdout_tail": "ct\": {\n    \"fs03vuln.offsec.lan <- ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-00-53\": 1\n  }\n}\nwrote T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl\nwrote T1486_sessions/results/anchors_a4_real28b_nobridge.rebind_report.json\nskipped 592: [('9722579fc86b4bdf9b0218479bdaad94', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-08-27' has no binding in common/bridge_chain_real.json\"), ('ef8c74093ef84be4ab1ad78ccdefba00', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-15-29' has no binding in common/bridge_chain_real.json\"), ('7590298a1b5d4db9aa0654678c04c8a9', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-33-26' has no binding in common/bridge_chain_real.json\"), ('3ce21bc4dd5f48d689c26c2e3619b00d', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-22-10' has no binding in common/bridge_chain_real.json\"), ('b6a9b2821a944407a75998518d70fbd9', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-42-34' has no binding in common/bridge_chain_real.json\")]\n",
+          "rebind_report": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl.rebind_report.json"
+        },
+        "operating_point_emitted": {
+          "caveats": [
+            "SSD-Insider's signal (Baek et al. 2018), not a new detector",
+            "out-of-place ransomware (new file + delete original) evades it by construction",
+            "RanSMAP has no benign in-place encryptor or database workload; SSD-Insider's own false alarms came from wiping and database updates",
+            "run level on one guest; no sessions, so per-session keying is untested",
+            "unit of generalisation: 6 ransomware families, 6 other applications",
+            "FPR measured (7/720 false alarms), not floored: LR+ and confidence are point estimates, not bounds"
+          ],
+          "confidence_is_lower_bound": false,
+          "detector": "T1486 high-entropy in-place overwrite R_winshare (SSD-Insider signal), LOAO held-out, real RanSMAP dataset/original",
+          "effective_fpr": 0.009722222222222222,
+          "eval_file": "results/overwrite_eval_original.json",
+          "features_sha256": "ec615182d562e1c2fbf1d2fd89736ca555e8abda9f4b15e67015155f268088de",
+          "fpr": 0.009722222222222222,
+          "fpr_is_floored": false,
+          "lr_plus": 83.8307172660441,
+          "lr_plus_refused": null,
+          "n_neg": 720,
+          "n_pos": 719,
+          "source": "measured on real RanSMAP traces, held-out by application",
+          "threshold": null,
+          "tpr": 0.8150208623087621
+        },
+        "summary": {
+          "original_held_out": {
+            "tp": 586,
+            "fn": 133,
+            "fp": 7,
+            "tn": 713,
+            "tpr": 0.8150208623087621,
+            "fpr": 0.009722222222222222,
+            "lr_plus": 83.8307172660441,
+            "per_app_flagged": {
+              "AESCrypt": "1/120",
+              "Conti": "120/120",
+              "Darkside": "120/120",
+              "Firefox": "0/120",
+              "Idle": "2/120",
+              "LockBit": "117/119",
+              "Office": "0/120",
+              "REvil": "119/120",
+              "Ryuk": "24/120",
+              "SDelete": "0/120",
+              "WannaCry": "86/120",
+              "Zip": "4/120"
+            }
+          },
+          "mix_frozen_threshold": {
+            "recall": 0.53,
+            "hits": 53,
+            "n": 100,
+            "recall_ci95": [
+              0.4328868313724773,
+              0.6248934801789626
+            ],
+            "by_combo": {
+              "AESCrypt_Conti": "2/10",
+              "AESCrypt_REvil": "0/10",
+              "Firefox_Conti": "10/10",
+              "Firefox_Office_REvil": "10/10",
+              "Firefox_REvil": "10/10",
+              "Office_REvil": "10/10",
+              "SDelete_Conti": "5/10",
+              "SDelete_REvil": "2/10",
+              "Zip_Conti": "3/10",
+              "Zip_REvil": "1/10"
+            },
+            "by_benign_app": {
+              "AESCrypt": "2/20",
+              "Firefox": "20/20",
+              "Firefox_Office": "10/10",
+              "Office": "10/10",
+              "SDelete": "7/20",
+              "Zip": "4/20"
+            },
+            "by_ransomware": {
+              "Conti": "20/40",
+              "REvil": "33/60"
+            },
+            "latency_s_from_first_overwrite": {
+              "median": 69,
+              "max": 172
+            }
+          }
+        },
+        "_all_keys": [
+          "anchor_a3_consumed",
+          "anchor_a4_emitted",
+          "caveats",
+          "detector",
+          "operating_point_emitted",
+          "source",
+          "source_note",
+          "summary",
+          "upstream_operating_point_received"
+        ]
+      },
+      "op_file": "T1486_sessions/results/operating_point_real28b_nobridge.json",
+      "op_exists": true,
+      "op_abs": "T1486_sessions/results/operating_point_real28b_nobridge.json",
+      "operating_point": {
+        "caveats": [
+          "SSD-Insider's signal (Baek et al. 2018), not a new detector",
+          "out-of-place ransomware (new file + delete original) evades it by construction",
+          "RanSMAP has no benign in-place encryptor or database workload; SSD-Insider's own false alarms came from wiping and database updates",
+          "run level on one guest; no sessions, so per-session keying is untested",
+          "unit of generalisation: 6 ransomware families, 6 other applications",
+          "FPR measured (7/720 false alarms), not floored: LR+ and confidence are point estimates, not bounds"
+        ],
+        "confidence_is_lower_bound": false,
+        "detector": "T1486 high-entropy in-place overwrite R_winshare (SSD-Insider signal), LOAO held-out, real RanSMAP dataset/original",
+        "effective_fpr": 0.009722222222222222,
+        "eval_file": "results/overwrite_eval_original.json",
+        "features_sha256": "ec615182d562e1c2fbf1d2fd89736ca555e8abda9f4b15e67015155f268088de",
+        "fpr": 0.009722222222222222,
+        "fpr_is_floored": false,
+        "lr_plus": 83.8307172660441,
+        "lr_plus_refused": null,
+        "n_neg": 720,
+        "n_pos": 719,
+        "source": "measured on real RanSMAP traces, held-out by application",
+        "threshold": null,
+        "tpr": 0.8150208623087621
+      },
+      "emit_file_path": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+      "emit_exists": true,
+      "emit_abs": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+      "emitted": {
+        "n": 1,
+        "by_link": {
+          "A4": 1
+        },
+        "subjects": [
+          [
+            "host",
+            "fs03vuln.offsec.lan"
+          ]
+        ],
+        "confidence_min": 0.4585154973934646,
+        "confidence_max": 0.4585154973934646,
+        "malformed_lines": 0
+      },
+      "emitted_confidences": [
+        0.458515
+      ],
+      "emitted_derived_from_measurement": true
+    },
+    {
+      "stage": 5,
+      "kit": "T1070_logchain",
+      "technique": "T1070",
+      "consumes": "A4",
+      "emits": null,
+      "mode": "no-bridge",
+      "cwd": "T1070_logchain",
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "scripts/01_run_scenarios.py",
+        "--tag",
+        "real28b_nobridge",
+        "--prior",
+        "0.01",
+        "--source",
+        "real",
+        "--bridge",
+        "common/bridge_chain_real.json",
+        "--anchor-file",
+        "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+        "--no-bridge"
+      ],
+      "command": "/usr/bin/python3 -u scripts/01_run_scenarios.py --tag real28b_nobridge --prior 0.01 --source real --bridge common/bridge_chain_real.json --anchor-file T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl --no-bridge",
+      "real_data": true,
+      "real_basis": "EVTX-to-MITRE-Attack Windows Security records (CC0) supply the event bodies; the removal and the collector loss are injected",
+      "fresh_measurement": true,
+      "link_notes": [],
+      "consumed_anchor_file": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+      "returncode": 0,
+      "stdout_tail": "onl (13446 rows)\nseed 44: 6005 local, 5949 forwarded, 56 dropped in transit, 1548 surplus colliding records in 899 groups\n  wrote T1070_logchain/results/records_real28b_nobridge_45.jsonl (13329 rows)\nseed 45: 6004 local, 5945 forwarded, 59 dropped in transit, 1586 surplus colliding records in 900 groups\n  wrote T1070_logchain/results/records_real28b_nobridge_46.jsonl (13716 rows)\nseed 46: 6000 local, 5940 forwarded, 60 dropped in transit, 1453 surplus colliding records in 866 groups\n\n--- the operating point this kit measured for itself ---\n  wrote operating_point_real28b_nobridge.json: tpr 1.0000 (60/60 removed records on selective_renumbered), fpr 0 (0/29745 forwarded records on the untampered scenario), effective fpr 0.000100857, LR+ 9915\n  at prior 0.01 an anchor built from it would carry confidence 0.9900. Stage 5 is the last stage in the chain, so nothing consumes this yet; it is written so the chain is complete and the number is on the same scale as every other stage's.\nwrote T1070_logchain/results/experiment_real28b_nobridge.json\n\n--- detection by scenario (alerted in N of M runs; recall over removed records) ---\n\nnone  (exercised in 5/5 runs)\n  clearing_rules   alerted   0/5   recall     n/a   false positives 0\n  gap_check        alerted   0/5   recall     n/a   false positives 0\n  content_compare  alerted   0/5   recall       -   false positives 0\n\nclear_whole_log  (exercised in 5/5 runs)\n  clearing_rules   alerted   5/5   recall     n/a   false positives 0\n  gap_check        alerted   0/5   recall     n/a   false positives 0\n  content_compare  alerted   5/5   recall   99.1%   false positives 0\n\nselective_renumbered  (exercised in 5/5 runs)\n  clearing_rules   alerted   0/5   recall     n/a   false positives 0\n  gap_check        alerted   0/5   recall     n/a   false positives 0\n  content_compare  alerted   5/5   recall  100.0%   false positives 0\n\nremoved_before_forward  (exercised in 5/5 runs)\n  clearing_rules   alerted   0/5   recall     n/a   false positives 0\n  gap_check        alerted   0/5   recall     n/a   false positives 0\n  content_compare  alerted   0/5   recall    0.0%   false positives 0\n\n--- the same tampered logs, compared as MULTISETS and as SETS ---\n  scenario                  removed  multiset TP   set TP  invisible to set\n  none                            0            0        0                 0\n  clear_whole_log             30010        29745    22249              7496\n  selective_renumbered           60           60       36                24\n  removed_before_forward         60            0        0                 0\n  `invisible to set` is removed records whose content hash was still present locally\n  on a surviving duplicate. A set comparison reports those as nothing missing.\n  clear_whole_log: 265 of 30010 removed records are invisible to BOTH comparisons, because\n    the collector held fewer copies of that content than the local log did - it had dropped\n    them in transit - so the surviving local copies still account for everything the\n    collector holds. That is removed_before_forward leaking in through tamper.py's\n    set-membership candidate filter, and it is why recall is below 1.0 here rather\n    than any detector failing.\n\n--- link A4: no anchor applied () ---\n\nNOTE: content_compare's precision is 1.0 BY CONSTRUCTION, not as a result. Its positive set is defined as 'content the collector holds in greater multiplicity than the local log', and the ground truth 'removed' is defined the same way, so a false positive is not expressible. Precision, F1 and AUC are therefore not derivable for it from this experiment; only recall and the alert behaviour are. The two comparison detectors name no records at all, so the column does not apply to them.\n\nnext: python3 scripts/02_bundle_results.py --tag real28b_nobridge\n",
+      "stderr_tail": "",
+      "wall_seconds": 5.9,
+      "result_file": "T1070_logchain/results/experiment_real28b_nobridge.json",
+      "result_exists": true,
+      "result_summary": {
+        "config": {
+          "source": "real",
+          "records": 6000,
+          "remove": 12,
+          "seeds": 5,
+          "seed_base": 42,
+          "drop_prob": 0.06,
+          "collision_rate": 0.02,
+          "load_multiplier": 3.0,
+          "tag": "real28b_nobridge",
+          "max_record_rows": 20000,
+          "keep_work": false,
+          "prior": 0.01,
+          "anchor_file": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+          "anchor_min_confidence": 0.0,
+          "removal_min_surplus": 1,
+          "anchor_host": null,
+          "bridge": "common/bridge_chain_real.json",
+          "no_bridge": true
+        },
+        "source": "real",
+        "source_note": "the log is sampled by loggen.build_log() from real Windows Security records in the EVTX-to-MITRE-Attack corpus (CC0). Same-millisecond groups are emitted whole on one synthetic timestamp, so the corpus's natural duplicates survive; --collision-rate is unused and the collision rate is measured. clear_whole_log uses the corpus's real 1102.",
+        "corpus": {
+          "corpus": "_shared_data/EVTX-to-MITRE-Attack",
+          "parser": "vendored copy at _shared_data/python-evtx",
+          "source_files": [
+            "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx",
+            "ID4688-4648 Lateral movement with net use.evtx",
+            "ID4688-Network share manipulation via commandline.evtx",
+            "ID5140-ADMIN$ share connection with Golden ticket.evtx",
+            "ID5142- New file share created.evtx",
+            "ID5142-5143-Mimispool print share created and modified.evtx",
+            "ID5145-remote shell execution via SMB admin share.evtx",
+            "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx",
+            "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx",
+            "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx",
+            "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx",
+            "ID5145-4624-DonPAPI full extraction.evtx",
+            "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx",
+            "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx",
+            "ID4674,5142-Mimikatz print spool privileges requested.evtx",
+            "ID4674,6416 New external device connected (PrintNightmare).evtx",
+            "ID4720,4698-Fortinet APT group abuse on Windows.evtx"
+          ],
+          "records_per_source_file": {
+            "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx": 30,
+            "ID4688-4648 Lateral movement with net use.evtx": 2,
+            "ID4688-Network share manipulation via commandline.evtx": 2,
+            "ID5140-ADMIN$ share connection with Golden ticket.evtx": 2,
+            "ID5142- New file share created.evtx": 4,
+            "ID5142-5143-Mimispool print share created and modified.evtx": 2,
+            "ID5145-remote shell execution via SMB admin share.evtx": 2,
+            "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx": 45,
+            "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx": 12,
+            "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx": 96,
+            "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx": 64,
+            "ID5145-4624-DonPAPI full extraction.evtx": 749,
+            "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx": 40,
+            "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx": 17,
+            "ID4674,5142-Mimikatz print spool privileges requested.evtx": 4,
+            "ID4674,6416 New external device connected (PrintNightmare).evtx": 6,
+            "ID4720,4698-Fortinet APT group abuse on Windows.evtx": 3
+          },
+          "pooled_security_records": 1080,
+          "same_instant_groups": 456,
+          "excluded_event_ids": [
+            104,
+            1102
+          ],
+          "population_collisions": {
+            "records": 1080,
+            "distinct_content_hashes": 807,
+            "colliding_content_groups": 161,
+            "surplus_colliding_records": 273,
+            "collision_rate": 0.252778,
+            "largest_group": 5
+          },
+          "clear_record_source": "ID104-1102-Event log cleared.evtx",
+          "clear_record": {
+            "seq": null,
+            "ts": "2021-10-25T18:09:51.875+00:00",
+            "host": "FS03.offsec.lan",
+            "channel": "Security",
+            "event_id": 1102,
+            "user": "OFFSEC\\admmig",
+            "src_host": "-",
+            "msg": "The audit log was cleared",
+            "_source_file": "ID104-1102-Event log cleared.evtx",
+            "_record_id": "109054",
+            "_record_num": 2,
+            "_ts_real": "2021-10-25T18:09:51.875656+00:00",
+            "_provider": "Microsoft-Windows-Eventlog"
+          },
+          "channel": "Security"
+        },
+        "anchor_a4_consumed": {
+          "link": "A4",
+          "anchor_file": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+          "n_anchors": 1,
+          "n_matched": 0,
+          "subject_kind_matched_on": "host",
+          "host": "fs03vuln.offsec.lan",
+          "relaxation": 0.0,
+          "anchor_id": null,
+          "note": "",
+          "policy": {
+            "consumer_stage": 5,
+            "requires": "host",
+            "relax": "lower the threshold for treating a missing record as removal",
+            "max_drop": 0.5,
+            "why": "impact gives a time window, not proof the log was touched",
+            "emitter_projection": "T1486 keys on HOST\\account sessions; it splits the host out and emits subject_kind 'host', because stage 5's unit of analysis is a host's log and it has no session to match on. The full session key travels in the anchor's evidence."
+          },
+          "relax_target": "the load multiplier: a missing record is excused as collector load only while the collector was busy, and 'busy' is a multiple of the median second's rate. Lowering that multiple is what 'lower the threshold for treating a missing record as removal' means in this detector, which has no other threshold.",
+          "n_malformed": 0,
+          "subjects": [
+            "fs03vuln.offsec.lan"
+          ],
+          "confidences": [
+            0.458515
+          ],
+          "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides [DISABLED by --no-bridge: no subject is bound, so no anchor can match and every kit falls back to unanchored]",
+          "bridge_used": false,
+          "bridge_file": null,
+          "bridge_link": "A4",
+          "bridge_bindings_for_link": [],
+          "bridge_n_bindings": 0,
+          "anchors_matched": 0,
+          "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+        },
+        "operating_point_emitted": {
+          "tpr": 1.0,
+          "fpr": 0.0,
+          "effective_fpr": 0.00010085728693898134,
+          "lr_plus": 9915.0,
+          "lr_plus_refused": null,
+          "fpr_is_floored": true,
+          "confidence_is_lower_bound": true,
+          "n_pos": 60,
+          "n_neg": 29745,
+          "threshold": null,
+          "detector": "T1070 content compare"
+        },
+        "operating_point_note": "content_compare on selective_renumbered for recall; the untampered `none` scenario for the false-positive rate, where every forwarded record is a negative. The two rates come from different scenarios on purpose: a false positive is not expressible in the first one.",
+        "structural_note": "content_compare's precision is 1.0 BY CONSTRUCTION, not as a result. Its positive set is defined as 'content the collector holds in greater multiplicity than the local log', and the ground truth 'removed' is defined the same way, so a false positive is not expressible. Precision, F1 and AUC are therefore not derivable for it from this experiment; only recall and the alert behaviour are. The two comparison detectors name no records at all, so the column does not apply to them.",
+        "summary": {
+          "none": {
+            "exercised_in_runs": "5/5",
+            "not_exercised": false,
+            "skip_reasons": [],
+            "detectors": {
+              "clearing_rules": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "gap_check": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "content_compare": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              }
+            }
+          },
+          "clear_whole_log": {
+            "exercised_in_runs": "5/5",
+            "not_exercised": false,
+            "skip_reasons": [],
+            "detectors": {
+              "clearing_rules": {
+                "alerted_in_runs": "5/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "gap_check": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "content_compare": {
+                "alerted_in_runs": "5/5",
+                "recall_mean": 0.9912,
+                "recall_sd": 0.0013,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              }
+            }
+          },
+          "selective_renumbered": {
+            "exercised_in_runs": "5/5",
+            "not_exercised": false,
+            "skip_reasons": [],
+            "detectors": {
+              "clearing_rules": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "gap_check": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "content_compare": {
+                "alerted_in_runs": "5/5",
+                "recall_mean": 1.0,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              }
+            }
+          },
+          "removed_before_forward": {
+            "exercised_in_runs": "5/5",
+            "not_exercised": false,
+            "skip_reasons": [],
+            "detectors": {
+              "clearing_rules": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "gap_check": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": null,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              },
+              "content_compare": {
+                "alerted_in_runs": "0/5",
+                "recall_mean": 0.0,
+                "recall_sd": 0.0,
+                "false_positives_mean": 0,
+                "not_exercised": false
+              }
+            }
+          }
+        },
+        "_all_keys": [
+          "anchor_a4_consumed",
+          "anchor_a4_note",
+          "collision_summary",
+          "config",
+          "corpus",
+          "load_note",
+          "operating_point_emitted",
+          "operating_point_file",
+          "operating_point_note",
+          "operating_point_prior_for_report",
+          "per_record_files",
+          "runs",
+          "set_vs_multiset",
+          "set_vs_multiset_note",
+          "source",
+          "source_note",
+          "structural_note",
+          "summary"
+        ]
+      },
+      "op_file": "T1070_logchain/results/operating_point_real28b_nobridge.json",
+      "op_exists": true,
+      "op_abs": "T1070_logchain/results/operating_point_real28b_nobridge.json",
+      "operating_point": {
+        "confidence_is_lower_bound": true,
+        "detector": "T1070 content compare",
+        "effective_fpr": 0.00010085728693898134,
+        "fpr": 0.0,
+        "fpr_is_floored": true,
+        "lr_plus": 9915.0,
+        "lr_plus_refused": null,
+        "n_neg": 29745,
+        "n_pos": 60,
+        "provenance": {
+          "clear_record_source": "ID104-1102-Event log cleared.evtx",
+          "collision_rate_requested": null,
+          "observed_collision_rate_per_run": [
+            0.252833,
+            0.247959,
+            0.257785,
+            0.264157,
+            0.242167
+          ],
+          "observed_surplus_colliding_records_per_run": [
+            1517,
+            1488,
+            1548,
+            1586,
+            1453
+          ],
+          "pooled_population_records": 1080,
+          "records_per_run": 6000,
+          "records_per_source_file": {
+            "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx": 45,
+            "ID4674,5142-Mimikatz print spool privileges requested.evtx": 4,
+            "ID4674,6416 New external device connected (PrintNightmare).evtx": 6,
+            "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx": 30,
+            "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx": 12,
+            "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx": 96,
+            "ID4688-4648 Lateral movement with net use.evtx": 2,
+            "ID4688-Network share manipulation via commandline.evtx": 2,
+            "ID4720,4698-Fortinet APT group abuse on Windows.evtx": 3,
+            "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx": 17,
+            "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx": 40,
+            "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx": 64,
+            "ID5140-ADMIN$ share connection with Golden ticket.evtx": 2,
+            "ID5142- New file share created.evtx": 4,
+            "ID5142-5143-Mimispool print share created and modified.evtx": 2,
+            "ID5145-4624-DonPAPI full extraction.evtx": 749,
+            "ID5145-remote shell execution via SMB admin share.evtx": 2
+          },
+          "seeds": 5,
+          "set_vs_multiset_on_selective_renumbered": {
+            "multiset_recall": 1.0,
+            "multiset_true_positives": 60,
+            "not_exercised": false,
+            "records_removed": 60,
+            "removals_invisible_to_set_comparison": 24,
+            "removals_no_comparison_can_see": 0,
+            "runs": 5,
+            "set_alerted_in_runs": "5/5",
+            "set_recall": 0.6,
+            "set_true_positives": 36
+          },
+          "source": "real",
+          "source_files": [
+            "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx",
+            "ID4688-4648 Lateral movement with net use.evtx",
+            "ID4688-Network share manipulation via commandline.evtx",
+            "ID5140-ADMIN$ share connection with Golden ticket.evtx",
+            "ID5142- New file share created.evtx",
+            "ID5142-5143-Mimispool print share created and modified.evtx",
+            "ID5145-remote shell execution via SMB admin share.evtx",
+            "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx",
+            "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx",
+            "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx",
+            "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx",
+            "ID5145-4624-DonPAPI full extraction.evtx",
+            "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx",
+            "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx",
+            "ID4674,5142-Mimikatz print spool privileges requested.evtx",
+            "ID4674,6416 New external device connected (PrintNightmare).evtx",
+            "ID4720,4698-Fortinet APT group abuse on Windows.evtx"
+          ],
+          "source_note": "the log is sampled by loggen.build_log() from real Windows Security records in the EVTX-to-MITRE-Attack corpus (CC0). Same-millisecond groups are emitted whole on one synthetic timestamp, so the corpus's natural duplicates survive; --collision-rate is unused and the collision rate is measured. clear_whole_log uses the corpus's real 1102."
+        },
+        "threshold": null,
+        "tpr": 1.0
+      }
+    }
+  ],
+  "links": {
+    "A1": {
+      "emitting_stage": 1,
+      "consuming_stage": 2,
+      "emitter_technique": "T1593",
+      "consumer_technique": "T1190",
+      "emitter_operating_point": {
+        "tpr": null,
+        "fpr": null,
+        "effective_fpr": null,
+        "lr_plus": null,
+        "lr_plus_refused": null,
+        "fpr_is_floored": null,
+        "n_pos": null,
+        "n_neg": null
+      },
+      "prior": 0.01,
+      "anchors_emitted": null,
+      "emitted_confidences": null,
+      "confidence_derived_from_measurement": null,
+      "consumer_report": null,
+      "policy": {
+        "consumer_stage": 2,
+        "requires": "domain",
+        "relax": "raise priority of requests from a harvesting source",
+        "max_drop": 0.25,
+        "why": "a decoy use proves harvesting, not exploitation; it reprioritises only"
+      },
+      "entity_real": false,
+      "n_ground_truth_derived_bindings": 0,
+      "emitter_was_reused": false,
+      "emitter_fresh_measurement": true,
+      "emitter_real_data": true,
+      "emitter_reuse_warning": null,
+      "confidence_chain_broken_here": false
+    },
+    "A2": {
+      "emitting_stage": 2,
+      "consuming_stage": 3,
+      "emitter_technique": "T1190",
+      "consumer_technique": "T1021",
+      "emitter_operating_point": {
+        "tpr": 0.41722846441947564,
+        "fpr": 0.0009006004002668445,
+        "effective_fpr": 0.0009006004002668445,
+        "lr_plus": 463.27812456651407,
+        "lr_plus_refused": null,
+        "fpr_is_floored": false,
+        "n_pos": 534,
+        "n_neg": 5996
+      },
+      "prior": 0.01,
+      "anchors_emitted": 70,
+      "emitted_confidences": [
+        0.823931
+      ],
+      "confidence_derived_from_measurement": true,
+      "consumer_report": {
+        "link": "A2",
+        "anchor_file": "T1190_aggregation/results/anchors_a2_real28b_nobridge.jsonl",
+        "mode": "ignored_no_bridge",
+        "hosts": [
+          "C1115",
+          "C1619",
+          "C17693",
+          "C1798"
+        ],
+        "n_anchors": 70,
+        "n_malformed": 0,
+        "note": "--no-bridge: every host named in this file exists only because of a binding, so the file is discarded and this run is unanchored. That is the ablation.",
+        "matched_logons": null,
+        "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides [DISABLED by --no-bridge: no subject is bound, so no anchor can match and every kit falls back to unanchored]",
+        "bridge_used": false,
+        "bridge_file": null,
+        "bridge_link": "A2",
+        "bridge_bindings_for_link": [],
+        "bridge_n_bindings": 0,
+        "anchors_matched": null,
+        "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+      },
+      "policy": {
+        "consumer_stage": 3,
+        "requires": "host",
+        "relax": "route paths from this origin to the rules path instead of the budget",
+        "max_drop": 1.0,
+        "why": "Hopper's budget is the thing the origin is meant to bypass"
+      },
+      "entity_real": false,
+      "n_ground_truth_derived_bindings": 1,
+      "emitter_was_reused": false,
+      "emitter_fresh_measurement": true,
+      "emitter_real_data": true,
+      "emitter_reuse_warning": null,
+      "confidence_chain_broken_here": false
+    },
+    "A3": {
+      "emitting_stage": 3,
+      "consuming_stage": 4,
+      "emitter_technique": "T1021",
+      "consumer_technique": "T1486",
+      "emitter_operating_point": {
+        "tpr": 0.1,
+        "fpr": 0.00013,
+        "effective_fpr": 0.00013,
+        "lr_plus": 769.2307692307694,
+        "lr_plus_refused": null,
+        "fpr_is_floored": false,
+        "n_pos": 10,
+        "n_neg": 61630401
+      },
+      "prior": 0.01,
+      "anchors_emitted": null,
+      "emitted_confidences": null,
+      "confidence_derived_from_measurement": null,
+      "consumer_report": {
+        "file": null,
+        "n_in_file": 0,
+        "used": false,
+        "why": "recorded, not consumed: no content gate for A3 to relax, and RanSMAP guests share no host or session with the LANL log. Stage 4 is identical in every ablation mode by construction."
+      },
+      "policy": {
+        "consumer_stage": 4,
+        "requires": "session",
+        "relax": "accept the behavioural flag without the content confirmation",
+        "max_drop": 1.0,
+        "why": "stage 3 has already established suspicion for this session"
+      },
+      "entity_real": false,
+      "n_ground_truth_derived_bindings": 0,
+      "emitter_was_reused": false,
+      "emitter_fresh_measurement": true,
+      "emitter_real_data": true,
+      "emitter_reuse_warning": null,
+      "confidence_chain_broken_here": false
+    },
+    "A4": {
+      "emitting_stage": 4,
+      "consuming_stage": 5,
+      "emitter_technique": "T1486",
+      "consumer_technique": "T1070",
+      "emitter_operating_point": {
+        "tpr": 0.8150208623087621,
+        "fpr": 0.009722222222222222,
+        "effective_fpr": 0.009722222222222222,
+        "lr_plus": 83.8307172660441,
+        "lr_plus_refused": null,
+        "fpr_is_floored": false,
+        "n_pos": 719,
+        "n_neg": 720
+      },
+      "prior": 0.01,
+      "anchors_emitted": 1,
+      "emitted_confidences": [
+        0.458515
+      ],
+      "confidence_derived_from_measurement": true,
+      "consumer_report": {
+        "link": "A4",
+        "anchor_file": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+        "n_anchors": 1,
+        "n_matched": 0,
+        "subject_kind_matched_on": "host",
+        "host": "fs03vuln.offsec.lan",
+        "relaxation": 0.0,
+        "anchor_id": null,
+        "note": "",
+        "policy": {
+          "consumer_stage": 5,
+          "requires": "host",
+          "relax": "lower the threshold for treating a missing record as removal",
+          "max_drop": 0.5,
+          "why": "impact gives a time window, not proof the log was touched",
+          "emitter_projection": "T1486 keys on HOST\\account sessions; it splits the host out and emits subject_kind 'host', because stage 5's unit of analysis is a host's log and it has no session to match on. The full session key travels in the anchor's evidence."
+        },
+        "relax_target": "the load multiplier: a missing record is excused as collector load only while the collector was busy, and 'busy' is a multiple of the median second's rate. Lowering that multiple is what 'lower the threshold for treating a missing record as removal' means in this detector, which has no other threshold.",
+        "n_malformed": 0,
+        "subjects": [
+          "fs03vuln.offsec.lan"
+        ],
+        "confidences": [
+          0.458515
+        ],
+        "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides [DISABLED by --no-bridge: no subject is bound, so no anchor can match and every kit falls back to unanchored]",
+        "bridge_used": false,
+        "bridge_file": null,
+        "bridge_link": "A4",
+        "bridge_bindings_for_link": [],
+        "bridge_n_bindings": 0,
+        "anchors_matched": 0,
+        "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+      },
+      "policy": {
+        "consumer_stage": 5,
+        "requires": "host",
+        "relax": "lower the threshold for treating a missing record as removal",
+        "max_drop": 0.5,
+        "why": "impact gives a time window, not proof the log was touched",
+        "emitter_projection": "T1486 keys on HOST\\account sessions; it splits the host out and emits subject_kind 'host', because stage 5's unit of analysis is a host's log and it has no session to match on. The full session key travels in the anchor's evidence."
+      },
+      "entity_real": false,
+      "n_ground_truth_derived_bindings": 1,
+      "emitter_was_reused": false,
+      "emitter_fresh_measurement": true,
+      "emitter_real_data": true,
+      "emitter_reuse_warning": null,
+      "confidence_chain_broken_here": false
+    }
+  },
+  "link_reality": {
+    "A1": {
+      "from_stage": 1,
+      "to_stage": 2,
+      "from_kit": "T1593_decoys",
+      "to_kit": "T1190_aggregation",
+      "from_dataset": "live decoy deployment, real wall-clock, real internet sources",
+      "to_dataset": "real PHP corpus: WordPress/Joomla/Drupal core and the tennc + JohnTroony webshell collections",
+      "same_dataset": false,
+      "entity_real": false,
+      "why": "the emitting and consuming kits read different datasets, so no subject string means the same thing on both sides; the identification is the declared binding below",
+      "n_bindings": 0,
+      "n_ground_truth_derived": 0,
+      "bindings": []
+    },
+    "A2": {
+      "from_stage": 2,
+      "to_stage": 3,
+      "from_kit": "T1190_aggregation",
+      "to_kit": "T1021_anchor",
+      "from_dataset": "real PHP corpus: WordPress/Joomla/Drupal core and the tennc + JohnTroony webshell collections",
+      "to_dataset": "LANL auth.txt.gz window with the published redteam.txt labels; data/auth_meta.json records which window. NOTE: if that metadata's derived_from says the window was chosen for red-team density, the window itself is a LABEL-INFORMED choice and every figure from it inherits that.",
+      "same_dataset": false,
+      "entity_real": false,
+      "why": "the emitting and consuming kits read different datasets, so no subject string means the same thing on both sides; the identification is the declared binding below",
+      "n_bindings": 4,
+      "n_ground_truth_derived": 1,
+      "bindings": [
+        {
+          "link": "A2",
+          "from_kit": "T1190",
+          "from_subject_kind": "path",
+          "from_subject": "shell_johntroony",
+          "to_kit": "T1021",
+          "to_subject_kind": "host",
+          "to_subject": "C17693",
+          "basis": "SYNTHETIC and ground_truth_derived: the corpus has no host, so one provenance group is treated as one web server. C17693 is the host redteam.txt says the red team really operated from in this window (261 of its 523 logons here are labelled red-team), so this binding is the one that lets link A2 carry a TRUE-origin anchor. Choosing it used the consuming dataset's labels. It is the ceiling, not a finding. shell_johntroony is the group T1190's detector flagged most often (50 of its 70 real anchors) and its files are real web shells.",
+          "note": "the single ground-truth leak in this file.",
+          "to_valid_from": 725488,
+          "to_ttl_seconds": 70626,
+          "to_time_basis": "declared from the consuming window's own boundary, not from any red-team timestamp; the window is vacuous in this link"
+        },
+        {
+          "link": "A2",
+          "from_kit": "T1190",
+          "from_subject_kind": "path",
+          "from_subject": "shell_tennc/Godzilla",
+          "to_kit": "T1021",
+          "to_subject_kind": "host",
+          "to_subject": "C1619",
+          "basis": "SYNTHETIC: one provenance group, one web server. C1619 is the busiest source host in this window and was never a red-team source, so an anchor arriving here is a WRONG-ORIGIN anchor: it measures what it costs to act on a foothold detection that names the wrong machine. Picked for logon volume, which is a property of the benign traffic, not of the labels.",
+          "note": "cost control for link A2; not ground_truth_derived.",
+          "to_valid_from": 725488,
+          "to_ttl_seconds": 70626,
+          "to_time_basis": "declared from the window boundary, as above"
+        },
+        {
+          "link": "A2",
+          "from_kit": "T1190",
+          "from_subject_kind": "path",
+          "from_subject": "shell_tennc/Behinder",
+          "to_kit": "T1021",
+          "to_subject_kind": "host",
+          "to_subject": "C1115",
+          "basis": "SYNTHETIC: second busiest source host in this window, never a red-team source. A second wrong-origin anchor, so the cost control does not rest on one host.",
+          "note": "cost control for link A2; not ground_truth_derived.",
+          "to_valid_from": 725488,
+          "to_ttl_seconds": 70626,
+          "to_time_basis": "declared from the window boundary, as above"
+        },
+        {
+          "link": "A2",
+          "from_kit": "T1190",
+          "from_subject_kind": "path",
+          "from_subject": "benign_drupal",
+          "to_kit": "T1021",
+          "to_subject_kind": "host",
+          "to_subject": "C1798",
+          "basis": "SYNTHETIC: benign_drupal is Drupal core, so every file T1190 flagged there is a FALSE POSITIVE of the stage-2 detector - 6 of its 70 real anchors. Binding it to C1798, an ordinary busy host that was never a red-team source, is what carries a genuine stage-2 false positive into stage 3. Without this entry only correct foothold detections could ever reach the next stage, which would make the cost of the real error rate unmeasurable.",
+          "note": "carries a real stage-2 false positive; not ground_truth_derived.",
+          "to_valid_from": 725488,
+          "to_ttl_seconds": 70626,
+          "to_time_basis": "declared from the window boundary, as above"
+        }
+      ]
+    },
+    "A3": {
+      "from_stage": 3,
+      "to_stage": 4,
+      "from_kit": "T1021_anchor",
+      "to_kit": "T1486_sessions",
+      "from_dataset": "LANL auth.txt.gz window with the published redteam.txt labels; data/auth_meta.json records which window. NOTE: if that metadata's derived_from says the window was chosen for red-team density, the window itself is a LABEL-INFORMED choice and every figure from it inherits that.",
+      "to_dataset": "RanSMAP dataset/original ata_write + ata_read traces (Hirano and Kobayashi 2025), 1,439 real runs, held out by application; signal after SSD-Insider (Baek et al. 2018). No simulated sessions.",
+      "same_dataset": false,
+      "entity_real": false,
+      "why": "the emitting and consuming kits read different datasets, so no subject string means the same thing on both sides; the identification is the declared binding below",
+      "n_bindings": 0,
+      "n_ground_truth_derived": 0,
+      "bindings": []
+    },
+    "A4": {
+      "from_stage": 4,
+      "to_stage": 5,
+      "from_kit": "T1486_sessions",
+      "to_kit": "T1070_logchain",
+      "from_dataset": "RanSMAP dataset/original ata_write + ata_read traces (Hirano and Kobayashi 2025), 1,439 real runs, held out by application; signal after SSD-Insider (Baek et al. 2018). No simulated sessions.",
+      "to_dataset": "EVTX-to-MITRE-Attack Windows Security records (CC0) supply the event bodies; the removal and the collector loss are injected",
+      "same_dataset": false,
+      "entity_real": false,
+      "why": "the emitting and consuming kits read different datasets, so no subject string means the same thing on both sides; the identification is the declared binding below",
+      "n_bindings": 1,
+      "n_ground_truth_derived": 1,
+      "bindings": [
+        {
+          "link": "A4",
+          "from_kit": "T1486",
+          "from_subject_kind": "host",
+          "from_subject": "ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-00-53",
+          "to_kit": "T1070",
+          "to_subject_kind": "host",
+          "to_subject": "fs03vuln.offsec.lan",
+          "basis": "SYNTHETIC and ground_truth_derived: a real RanSMAP Windows guest on which the measured overwrite detector alarmed during a real Conti run, identified with the real EVTX corpus's modal host. The detection and its confidence are measured; the identification is an assumption. Ceiling, not finding.",
+          "note": "measured A4 anchor, 28 Oct",
+          "to_valid_from": 0,
+          "to_ttl_seconds": 3600,
+          "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to the RanSMAP trace clock"
+        }
+      ]
+    }
+  }
+}

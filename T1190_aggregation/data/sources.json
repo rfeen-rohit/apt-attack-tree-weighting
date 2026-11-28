@@ -1,0 +1,37 @@
+[
+  {
+    "source_id": "benign_wordpress",
+    "label": "benign",
+    "url": "https://github.com/WordPress/WordPress.git",
+    "note": "CMS core, Kwon ref [34]",
+    "cloned": true
+  },
+  {
+    "source_id": "benign_joomla",
+    "label": "benign",
+    "url": "https://github.com/joomla/joomla-cms.git",
+    "note": "CMS core, Kwon ref [34]",
+    "cloned": true
+  },
+  {
+    "source_id": "benign_drupal",
+    "label": "benign",
+    "url": "https://github.com/drupal/drupal.git",
+    "note": "CMS core, Kwon ref [34]",
+    "cloned": true
+  },
+  {
+    "source_id": "shell_tennc",
+    "label": "malicious",
+    "url": "https://github.com/tennc/webshell.git",
+    "note": "web shell collection, Kwon ref [35]",
+    "cloned": true
+  },
+  {
+    "source_id": "shell_johntroony",
+    "label": "malicious",
+    "url": "https://github.com/JohnTroony/php-webshells.git",
+    "note": "web shell collection, independent of tennc",
+    "cloned": true
+  }
+]

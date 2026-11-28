@@ -1,0 +1,10 @@
+{
+  "detector": "T1486 content test, combined entropy+chi-square logistic rule at block size 262144 bytes, held-out half, corpus=local_media",
+  "effective_fpr": 0.011494252873563218,
+  "fpr": 0.0,
+  "lr_plus": 87.0,
+  "n_neg": 261,
+  "n_pos": 256,
+  "threshold": 1.788083,
+  "tpr": 1.0
+}

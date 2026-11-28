@@ -1,0 +1,77 @@
+Technique,Work,How found,Database record,Outcome,"Role, reason or finding",Bibliography key (works marked Core or Supporting are not all cited in the paper)
+T1593,"Pletinckx et al. 2023, Certifiably Vulnerable (IEEE EuroS&P)",Database search,S2_1593#19,Core,Decoy domains exposed only through CT logs vs never-published controls; measured harvesting of a public source.,pletinckx2023
+T1593,"Kondracki et al. 2022, Uninvited Guests (USENIX Security)",Citation chasing (reference list of Pletinckx et al.),,Core,"CT honeypot, 1.5M requests from 31,898 IPs; separates bot behaviour after the touch.",kondracki2022
+T1593,"Kahlhofer et al. 2024, Honeyquest (RAID)",Exploratory search (seed list),,Core,Which deceptive elements attackers act on; 47 participants; code and data public.,kahlhofer2024
+T1593,"Prinos et al. 2026, Honeyquest for LLMs (GameSec, forthcoming)",Exploratory search (seed list),,Supporting,"Extends Honeyquest to LLM agents; decoys as tripwires. Accepted, not yet published.",prinos2026
+T1593,"Quinkert et al. 2019, DorkPot (MADWeb)",Exploratory search (seed list),,Supporting,Pre-2021 method analogue: honeypots findable only via search-engine dorks.,quinkert2019
+T1593,"Meli et al. 2019, How Bad Can It Git? (NDSS)",Exploratory search (seed list),,Supporting,Pre-2021 measurement of secret leakage in public repositories.,meli2019
+T1593,"Ferguson-Walter et al. 2021, Tularosa study (USENIX Security)",Exploratory search (seed list),,Supporting,Decoys and belief in deception change attacker behaviour. Not cited in the paper.,
+T1593,"Zhang & Thing 2021, Three decades of deception techniques (Comput. Secur.)",Exploratory search (seed list),,Supporting,Review of deception/honeytokens. Not cited in the paper.,
+T1593,"Xing et al. 2024, Yesterday Once More (ACM IMC)",Database search,S2_1593#100,Supporting,Unique tokens encode time and source; public-resolver DNS decoys are replayed days later (shadowing confounder).,yom2024
+T1593,"Jungwirth et al. 2023, Connecting the .dotfiles (MSR)",Database search,dblp:lateral movement (found by the T1021 search; excluded there as off-technique),Supporting,Measurement of secrets exposed in public dotfiles repositories (T1593.003 background). Not cited in the paper.,
+T1593,"Rabzelj & Sedlar 2025, Beyond the Leak (Sensors)",Exploratory search (seed list),,Excluded,"Leaked-credential exploitation (T1589/T1078), not search of open websites.",
+T1593,"Javadpour et al. 2024, Survey on cyber deception (Comput. Secur.)",Exploratory search (seed list),,Excluded,Honeypot-performance survey; redundant with Zhang & Thing for this purpose.,
+T1593,"Lee et al. 2021, OSINT-based LPC-MTD and HS-Decoy (Appl. Sci.)",Database search,S2_1593#2,Excluded,Decoys are internal and tested only in simulation; no data or runs reported.,
+T1593,Who are you? OSINT-based profiling of honeypot visitors 2023 (ISDFS),Database search,S2_1593#6,Not retrieved,"Full text not obtainable (paywalled); abstract: OSINT on 8 Telnet-honeypot visitors, not planted public artifacts.",
+T1190,"Liu et al. 2024, SmartEagleEye (Tsinghua Sci. Technol.)",Database search,S2_1190#16,Core,"Runtime gray-box rules plus opcode model; 2,553 shells / 2,635 benign.",liu2024smarteagle
+T1190,"Wang et al. 2025, Incremental learning for webshell detection (JKSU-CIS)",Database search,dblp:webshell (dblp only),Core,PHP opcode tuples; states that window averaging dilutes injected lines; code and data public.,wang2025webshell
+T1190,"Kwon 2026, Rethinking input construction for webshell detection (IEEE Access)",Database search,S2_1190#84,Core,"Read 28 Sep 2026. Controlled 3-axis study over ~152k files in 8 languages; source-disjoint held-out (10,544 files), N=5 runs. Byte-level BPE raises held-out F1 0.9592->0.9743 (p=0.002) and recovers 38.5% of obfuscated tokens lost as OOV; pattern-centred chunking is F1-neutral (operating-point control only); FP 22/7,908 benign. Code, tokenizer and seeds public. Replaced Hannousse et al. under the complementarity rule. States the limitation the design takes up: file-level score is max over chunks, and that choice may not generalise.",kwon2026
+T1190,"Hannousse et al. 2023, Multi-language webshell detection (IJIS)",Database search,S2_1190#7,Supporting,Moved from core in round 5. PHP/JSP/ASP/ASPX >98.27% accuracy; near-duplicates inflate accuracy; source-code features beat opcode for PHP (the tension the design keeps both representations for).,hannousse2023
+T1190,"Hannousse & Yahiouche 2021, Handling webshell attacks (Comput. Secur.)",Database search,S2_1190#1,Supporting,Systematic mapping of 44 primary studies; review role.,hannousse2021
+T1190,"Zhang et al. 2025, GAShellBreaker (Electronics)",Database search,S2_1190#80,Supporting,Fileless Java web shells; file-based detection misses memory-resident shells.,zhang2025gashell
+T1190,"Liu & He 2023, Webshell detection based on CodeBERT and DL (ICCNS)",Database search,S2_1190#29,Supporting,Method analogue for the embedding step. Not cited in the paper.,
+T1190,"Song et al. 2023, JShellDetector (CMC)",Database search,S2_1190#34,Excluded,"35 malicious samples, no benign test set (fails QA2).",
+T1190,"Wu et al. 2023, Identifying encrypted webshell traffic (ICCSIE)",Database search,S2_1190#56,Excluded,"Describes a decryption tool; no detection evaluation (fails QA2, QA4).",
+T1190,PHP webshell detection via AST simplification and explicit-duration RNNs,Database search,S2_1190#19,Not retrieved,Paywalled.,
+T1190,Can LLMs handle WebShell detection? (arXiv 2025),Database search,dblp:webshell,Not retrieved,Not fetched; preprint.,
+T1190,Closing the Gap: benchmark of static and dynamic webshell detectors 2026 (IEEE Access),Database search,S2_1190#74,Not retrieved,Publisher page not readable; authors to fetch.,
+T1190,Hunting Memory WebShells 2025 (ICIT),Database search,S2_1190#76,Not retrieved,Publisher page not readable.,
+T1021,"Ho et al. 2021, Hopper (USENIX Security)",Database search,S2_1021#24,Core,Login-path inference over 780M logins; <9 alerts/day.,ho2021
+T1021,"Bai et al. 2021, RDP-based lateral movement detection (Comput. Commun.)",Database search,dblp:lateral movement#48 (dblp only),Core,RDP session features from Windows logon events; LANL-based data.,bai2021
+T1021,"Smiliotopoulos et al. 2023, LM detection with Sysmon (IJIS)",Database search,S2_1021#8,Core,Sysmon-based supervised ML; open dataset tool.,smiliotopoulos2023
+T1021,"Bian et al. 2021, Uncovering LM using authentication logs (IEEE TNSM)",Database search,S2_1021#4,Supporting,"Evidence of the base-rate limitation (98.81% recall, 0.75 F1).",bian2021
+T1021,"King & Huang 2022/2023, Euler (NDSS; ACM TOPS)",Database search,S2_1021#1,Supporting,Graph link prediction; authors concede FPR too high to use alone.,king2022
+T1021,"Khoury et al. 2024, Jbeil (IEEE S&P)",Database search,dblp:lateral movement#34 (dblp only),Supporting,Temporal-graph inductive learning; code public.,khoury2024
+T1021,"Fang et al. 2022, LMTracker (Neurocomputing)",Database search,S2_1021#2,Supporting,Path detection via heterogeneous graphs. Not cited in the paper.,
+T1021,"Mabrouk et al. 2025, LMDG (arXiv)",Database search,dblp:lateral movement#21 (dblp only),Supporting,Preprint; dataset generator only.,mabrouk2025
+T1021,"Larroche 2025, Reliable LM detector with a graph foundation model (arXiv)",Database search,dblp:lateral movement#20 (dblp only),Supporting,Preprint; reliability of graph ML. Not cited in the paper.,
+T1021,"Larroche 2026, Fair and realistic evaluations of graph-based LM detectors (arXiv)",Database search,S2_1021#105,Supporting,"Preprint; with all benign remote logons kept, AP collapses (Euler 5.23 to 0.02).",larroche2026
+T1021,"Boucek & Husak 2025, Replication: network-based LM detection (CNSM)",Database search,S2_1021#82,Supporting,Replication: Jbeil precision 0.9893 reported vs 0.00025 replicated.,boucek2025
+T1021,"Zhou et al. 2024, LMDetect: time-aware subgraph classification (arXiv)",Database search,S2_1021#83,Excluded,Preprint whose contribution is covered by peer-reviewed Euler and Jbeil.,
+T1021,Threat Hunting the Shadows 2025 (IEEE Access),Database search,dblp:lateral movement#10 (dblp only),Not retrieved,Publisher page not readable; abstract reports no metrics.,
+T1021,"Pérez-Gomariz et al. 2025, LM-Hunter (Computer Networks)",Database search,S2_1021#39,Supporting,"Read in the submitted version (SSRN 4807938), retrieved 28 Sep 2026. Seq2seq ranking of login paths from event 4624; one real Conti intrusion (4M events, 100+ servers, 10k+ users; data confidential). Precision 100% / 96% in the top 10 / 50 ranked movements, checked against the incident report; no recall or false-positive rate. Not core: Hopper measured detection and false positives over 15 months. Cited for unlabelled real-incident data and one observed lateral-movement-then-ransomware order.",perezgomariz2025
+T1486,"Zhao et al. 2025, ERW-Radar (NDSS)",Database search,S2_1486#72,Core,Contextual I/O behaviour plus chi-square content test; 5.36% FPR.,zhao2025erw
+T1486,"Casino et al. 2025, Not on my watch (J. Cybersecur.)",Database search,S2_1486#158,Core,Encrypted vs compressed high-entropy segments; code public.,casino2025
+T1486,"Aranyi et al. 2026, Server-side file operation logs (EURASIP JIS)",Database search,S2_1486#139,Core,File-server logs; benign bulk copy and compression workloads.,aranyi2026
+T1486,"Hirano et al. 2022, RanSAP (FSI: Digital Investigation)",Exploratory search (seed list),,Supporting,Dataset of storage access patterns.,hirano2022
+T1486,"Hirano & Kobayashi 2025, RanSMAP (Comput. Secur.)",Database search,dblp:ransomware detect#2 (dblp only),Supporting,Dataset; states storage-only detector failed with Office/browsers running.,hirano2025
+T1486,"Ineza et al. 2026, Intermittent file encryption (arXiv)",Database search,dblp:ransomware detect#111 (dblp only),Supporting,Preprint; characterises intermittent encryption.,ineza2026
+T1486,"McIntosh et al. 2021, Ransomware mitigation in the modern era (ACM CSUR)",Exploratory search (seed list),,Supporting,Review. Not cited in the paper.,
+T1486,"Wang et al. 2024, CanCal (ACM CCS)",Database search,dblp:ransomware detect#166 (dblp only),Supporting,"Production on 3.32M endpoints, but benign zip/encryption/backup deliberately excluded (fails QA2).",
+T1486,Minerva 2025 (AsiaCCS),Database search,dblp:ransomware detect#75 (dblp only),Supporting,File-based detection; benign data from 11 machines incl. WinRar; custom kernel driver. Not cited in the paper.,
+T1486,"RansomRadar 2025, temporal correlation of encryption and I/O (FSE)",Database search,S2_1486#41,Supporting,Hardware counters via ETW plus I/O; 89 families; code public. Not cited in the paper.,
+T1486,"MS-IDS 2025, Detecting ransomware despite I/O overhead (NDSS)",Database search,S2_1486#32,Supporting,Buffer entropy can raise execution time by 350%; cost caveat for content tests.,msids2025
+T1486,"Berrueta et al. 2022, File-sharing network scenarios (ESWA)",Database search,dblp:ransomware detect#246 (dblp only),Supporting,SMB/NFS traffic via port mirroring; FPR 0.0041% on real traffic; network counterpart to Aranyi et al.,berrueta2022
+T1486,"Reidys et al. 2022, RSSD (ASPLOS)",Exploratory search (seed list),,Excluded,Requires custom SSD (fails QA3).,
+T1486,"Ma et al. 2023, Travelling the hypervisor and SSD (ACM CCS)",Exploratory search (seed list),,Excluded,Requires hypervisor plus modified SSD firmware (fails QA3).,
+T1486,Ranker 2024 (IEEE TIFS),Database search,dblp:ransomware detect#157 (dblp only),Not retrieved,Not fetched.,
+T1486,"Davies et al. 2021, Differential area analysis (Comput. Secur.)",Database search,S2_1486#4,Not retrieved,Recommended; not yet fetched (open arXiv copy exists).,
+T1486,"Davies et al. 2022, NapierOne (FSI: DI)",Database search,S2_1486#155,Not retrieved,Recommended; not yet fetched.,
+T1486,"Davies et al. 2025, DAA attacks, countermeasures and limitations (IEEE TDSC)",Database search,S2_1486#77,Not retrieved,Optional; not fetched.,
+T1070,"Mishra & Sekar 2026, Sealing the Window / WinSeal (IEEE S&P)",Database search,dblp:tamper log#5 (dblp only),Core,Closes the logging tamper window on stock Linux with eBPF: 0.7-5 ms; 9.5% overhead (15% with tamper detection).,mishra2026
+T1070,"Zhao et al. 2025, Nitro (ACM CCS)",Database search,S2_1070_logs#2,Core,eBPF tamper-evident logging with fine-grained tamper detection.,zhao2025nitro
+T1070,"Lee et al. 2023, Wiping tools in ReFS $Logfile (FSI: DI)",Database search,S2_1070_wipe#3,Core,12 wiping tools vs ordinary deletion.,lee2023
+T1070,"Ahmad et al. 2022, HardLog (IEEE S&P)",Database search,dblp:tamper log#1 (dblp only),Supporting,Moved from core: needs a dedicated audit device (QA3 in part); WinSeal closes the same window without it.,ahmad2022
+T1070,"Oh et al. 2020, De-Wipimization (Comput. Secur.)",Exploratory search (seed list),,Supporting,Pre-2021 NTFS method analogue.,oh2020
+T1070,"Jansen (Fox-IT) 2017, NSA covered-up tracks (blog)",Exploratory search (seed list),,Supporting,Practitioner analysis: eventlogedit renumbers records and recomputes checksums.,foxit2017
+T1070,SealFSv2 2023 (IJIS),Database search,dblp:tamper log#14 (dblp only),Supporting,Storage-based tamper-evident logging; kernel module; no tampering tests. Not cited in the paper.,
+T1070,SealFS 2021 (Comput. Secur.),Database search,dblp:tamper log#22 (dblp only),Excluded,Superseded by SealFSv2.,
+T1070,"Gobel et al. 2024, Datasets with anti-forensic traces (IFIP Digital Forensics)",Database search,dblp:anti-forensic#6 (dblp only),Excluded,"Data hiding (T1564), not indicator removal.",
+T1070,"Yagemann et al. 2021, Execution repartitioning attacks (ACM CCS)",Exploratory search (seed list),,Excluded,Needs Intel PT; attack model peripheral to the cover-up leaves.,
+T1070,"Azahari & Balzarotti, Inadequacy of open-source application logs",Exploratory search (seed list),,Excluded,"Application-log quality, not indicator removal.",
+T1070,Forensic analysis of anti-forensic file-wiping tools on Windows 2021 (J. Forensic Sci.),Database search,S2_1070_wipe#0,Not retrieved,Not fetched (publisher bot protection).,
+T1070,VM anti-forensics: detecting file wiping using file-system journals 2022,Database search,S2_1070_wipe#5,Not retrieved,Not fetched.,
+T1070,WiDeS 2023 (IEEE TrustCom),Database search,S2_1070_wipe#23,Not retrieved,Closed access; abstract only. Possible competitor to Lee et al. (system-call telemetry).,
+T1070,"Joo et al. 2023, Windows artifacts of file-wiping tools (J. Forensic Sci.)",Database search,S2_1070_wipe#1,Not retrieved,Publisher bot protection; abstract only.,
+T1070,Timestamp-manipulation paper (ESWA) from the exploratory list,Exploratory search (seed list),,Not retrieved,Not fetched; timestomping is not one of the tree's cover-up leaves.,
+T1070,"Horsman 2021, data-wiping tools on NTFS and FAT",Citation chasing (reference list of Lee et al.),,Not retrieved,Not fetched.,

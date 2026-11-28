@@ -1,0 +1,13 @@
+{
+  "confidence_is_lower_bound": false,
+  "detector": "T1021 budgeted anomaly @ 9/day",
+  "effective_fpr": 1e-06,
+  "fpr": 1e-06,
+  "fpr_is_floored": false,
+  "lr_plus": null,
+  "lr_plus_refused": "this detector has LR+ = 0.001, at or below 1: firing is no more likely when the subject IS compromised than when it is not, so it is not evidence and must not become an anchor (tpr=0.0, fpr=1e-06, n_pos=10, n_neg=61630401).",
+  "n_neg": 61630401,
+  "n_pos": 10,
+  "threshold": 9.0,
+  "tpr": 0.0
+}

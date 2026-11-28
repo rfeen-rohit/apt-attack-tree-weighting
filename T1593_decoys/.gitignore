@@ -1,0 +1,4 @@
+# Never commit the plan (holds the decoy password and key) or the raw logs (client IPs).
+decoys.json
+publish_me_config.yml
+logs/*.jsonl

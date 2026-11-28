@@ -1,0 +1,33 @@
+{
+  "source": "T1190_aggregation/results/anchors_linear.jsonl",
+  "out": "T1021_anchor/results/anchors_a2_lanlbound.jsonl",
+  "bridge": "common/bridge_real.json",
+  "link": "A2",
+  "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+  "reason_emitter_not_rerun": "T1190's chunk scorer is scikit-learn and this machine cannot reach the package index, so the stage cannot be re-run under the new bridge. The reused run (tag 'linear') IS a real sklearn run over the real PHP corpus with scorer=sklearn and no hand-set anchor confidence.",
+  "anchors_in": 70,
+  "anchors_written": 70,
+  "skipped": [],
+  "subjects_out": [
+    "C1115",
+    "C1619",
+    "C17693",
+    "C1798"
+  ],
+  "confidences_out": [
+    0.823931
+  ],
+  "per_subject": {
+    "C1798 <- benign_drupal": 6,
+    "C1619 <- shell_tennc/Godzilla": 8,
+    "C17693 <- shell_johntroony": 50,
+    "C1115 <- shell_tennc/Behinder": 6
+  },
+  "priors_in": [
+    0.01
+  ],
+  "consumer_prior": 0.01,
+  "prior_mismatch_warning": null,
+  "confidence_is_upper_bound_count": 0,
+  "honesty": "Every anchor written here carries evidence.rebound_from naming the subject it used to have and the basis of the new binding. The detection is the original measurement; the subject identification is declared."
+}

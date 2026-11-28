@@ -1,0 +1,131 @@
+{
+  "_README": [
+    "Numbers reported by the paper's own core and supporting works, for the comparison",
+    "table. EVERY entry must be checked against the cited PDF before it reaches the",
+    "manuscript: they were transcribed from the paper's prose, which is one remove from",
+    "the source. 'verified' is false until a human has opened the PDF and confirmed it.",
+    "",
+    "tier  1 = our own ablation (not in this file)",
+    "      2 = published number, DIFFERENT data -> orientation only, never a benchmark",
+    "      3 = an external detector we ran on OUR data (not in this file; produced by us)"
+  ],
+  "T1190": [
+    {
+      "key": "kwon2026", "tier": 2, "verified": false,
+      "what": "byte-level BPE input construction for web-shell detection",
+      "metric": "held-out F1", "value": 0.9743,
+      "population": "~152,000 files, 8 languages, source-disjoint splits, 5 runs",
+      "comparable_to_us": "partly",
+      "why": "same task and a source-disjoint protocol, but a different corpus and no diluted class. Put beside our plain-shell recall at a stated FPR, never beside our diluted recall.",
+      "verify_against": "Kwon 2026, results table"
+    },
+    {
+      "key": "wang2025webshell", "tier": 2, "verified": false,
+      "what": "PHP opcode tuples, overlapping windows, representations averaged",
+      "metric": "stated failure mode", "value": null,
+      "population": "PHP web shells",
+      "comparable_to_us": "no",
+      "why": "the paper states that dilution of a few malicious lines inside a large benign file is missed; it reports no number for that case. This is the LIMITATION our design addresses, so it is a motivation citation, not a baseline row.",
+      "verify_against": "Wang et al. 2025, limitations"
+    }
+  ],
+  "T1021": [
+    {
+      "key": "ho2021", "tier": 2, "verified": false,
+      "what": "Hopper: causal login paths with a budgeted anomaly fallback",
+      "metric": "alerts per day at the operating budget", "value": 9,
+      "population": "LANL-scale enterprise authentication logs",
+      "comparable_to_us": "YES - the strongest comparison in the paper",
+      "why": "same dataset family, same unit (alerts/day), same budget. Our T1021 kit reports alerts_per_day at budget 9 by design so the rows line up. Report PATH-level recall, not event-level: Hopper counts attack paths.",
+      "verify_against": "Ho et al., USENIX Security 2021"
+    },
+    {
+      "key": "ho2021_missed", "tier": 2, "verified": false,
+      "what": "Hopper's stated misses",
+      "metric": "attacks missed / of which stealthy", "value": [18, 9],
+      "population": "same",
+      "comparable_to_us": "yes, qualitatively",
+      "why": "half the misses are stealthy paths that reuse an edge the legitimate user already uses. That class is exactly what anchor A2 is meant to reach, so this is the number our anchored run must move.",
+      "verify_against": "Ho et al. 2021"
+    }
+  ],
+  "T1486": [
+    {
+      "key": "hirano2025", "tier": 2, "verified": false,
+      "what": "RanSMAP: the dataset, and a detector trained on storage+memory access",
+      "metric": "dataset paper", "value": null,
+      "population": "6 ransomware, 6 benign applications, 7 Conti variants, 100 mix runs",
+      "comparable_to_us": "data shared, metric not",
+      "why": "we use their data but not their detector or their features. Cite as the data source and as the motivation (their earlier detector failed under concurrent Office and browser activity, which is the condition our design targets).",
+      "verify_against": "Hirano et al., Computers & Security 2025"
+    },
+    {
+      "key": "casino2025", "tier": 2, "verified": false,
+      "what": "high entropy alone cannot separate encrypted from compressed; chi-square against uniform can",
+      "metric": "qualitative", "value": null,
+      "population": "file-level byte samples",
+      "comparable_to_us": "this is the premise our measurement tests",
+      "why": "our RanSMAP separability result (entropy-alone AUC 0.444 at block level) is independent evidence FOR Casino's premise. The chi-square remedy itself cannot be tested on RanSMAP, which stores no byte histograms - it needs the separate file-corpus experiment.",
+      "verify_against": "Casino et al. 2025"
+    }
+  ],
+  "T1070": [
+    {
+      "key": "sigma2026", "tier": 3, "verified": false,
+      "what": "maintained Sigma clearing rules (event 1102 / 104)",
+      "metric": "recall on selective removal", "value": 0.0,
+      "population": "our own test logs",
+      "comparable_to_us": "YES - we run it ourselves, same data",
+      "why": "this is a Tier-3 row: the baseline is executed on our data, not quoted. It detects wholesale clearing and nothing else.",
+      "verify_against": "run output, not a paper"
+    },
+    {
+      "key": "foxit2017", "tier": 2, "verified": false,
+      "what": "eventlogedit removes individual records and renumbers the rest",
+      "metric": "qualitative", "value": null,
+      "population": "incident casework",
+      "comparable_to_us": "motivation",
+      "why": "defines the attack our design targets and why sequence-gap checks cannot see it.",
+      "verify_against": "Fox-IT 2017"
+    },
+    {
+      "key": "uetz2024", "tier": 2, "verified": false,
+      "what": "adversaries can evade a large share of analysed SIEM rules",
+      "metric": "share of 292 rules evadable", "value": "almost half",
+      "population": "292 SIEM rules",
+      "comparable_to_us": "no",
+      "why": "bounds how much the maintained-rule evidentiary track is worth. Narrows claims; not a baseline row.",
+      "verify_against": "Uetz et al. 2024"
+    }
+  ],
+  "T1593": [
+    {
+      "key": "kondracki2022", "tier": 2, "verified": false,
+      "what": "CT-log honeypot: what follows a touch",
+      "metric": "malicious of total addresses", "value": [272, 31898],
+      "population": "31,898 source addresses",
+      "comparable_to_us": "YES - same unit",
+      "why": "0.85% of touching addresses behaved maliciously. Our touch:use ratio is the directly comparable quantity and is the core of the T1593 claim.",
+      "verify_against": "Kondracki et al. 2022"
+    },
+    {
+      "key": "pletinckx2023", "tier": 2, "verified": false,
+      "what": "servers discoverable only via their CT certificate were probed within seconds; an unpublished IPv6 control received nothing",
+      "metric": "time to first contact", "value": "seconds",
+      "population": "CT-published hosts vs unpublished control",
+      "comparable_to_us": "YES",
+      "why": "our minutes-to-first-sighting per channel sits beside this directly, and their unpublished control is the design our 'web' channel copies - a path advertised nowhere.",
+      "verify_against": "Pletinckx et al. 2023"
+    }
+  ],
+  "cross_cutting": [
+    {
+      "key": "larroche2026_boucek2025", "tier": 2, "verified": false,
+      "what": "replication of a lateral-movement detector",
+      "metric": "AUC when replicated", "value": [0.62, 0.65],
+      "comparable_to_us": "context only",
+      "why": "the gap between an originally reported figure and its replication is the reason this paper reports measured operating points rather than quoting headline numbers.",
+      "verify_against": "Boucek 2025 replication of Larroche"
+    }
+  ]
+}

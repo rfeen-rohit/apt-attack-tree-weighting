@@ -1,0 +1,30 @@
+{
+  "calib": {
+    "made": {
+      "0.02": 120,
+      "0.005": 120,
+      "0.001": 120
+    },
+    "skipped_host_too_small": {
+      "0.02": 0,
+      "0.005": 0,
+      "0.001": 0
+    },
+    "hosts_available": 516,
+    "shells_available": 80
+  },
+  "test": {
+    "made": {
+      "0.02": 120,
+      "0.005": 120,
+      "0.001": 120
+    },
+    "skipped_host_too_small": {
+      "0.02": 0,
+      "0.005": 0,
+      "0.001": 0
+    },
+    "hosts_available": 855,
+    "shells_available": 174
+  }
+}

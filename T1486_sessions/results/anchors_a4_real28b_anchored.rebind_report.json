@@ -1,0 +1,2396 @@
+{
+  "source": "T1486_sessions/results/anchors_a4_overwrite.jsonl",
+  "out": "T1486_sessions/results/anchors_a4_real28b_anchored.jsonl",
+  "bridge": "common/bridge_chain_real.json",
+  "link": "A4",
+  "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+  "reason_emitter_not_rerun": "emitter run fresh on real RanSMAP traces; rebinding maps the trace subject onto stage 5's host namespace",
+  "anchors_in": 593,
+  "anchors_written": 1,
+  "skipped": [
+    [
+      "34c33e28d79d4677a90f147608427d13",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-08-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "af011a3151234afc850379888a5f2744",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-15-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3bded9f5a0b948019ef93d31e181e315",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-33-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3bd337d7503c40c795b182a66361827a",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-22-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "00f953124bcc4d2e9ab737b8e8e36361",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-42-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b5609325251941f2bb2d6936efaabf9e",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-56-50' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f5081da401414802aa1af4ec66400817",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-50-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e895b7e01bf04de59c39bc7265d070bf",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230511_13-46-08' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "df755e8441224cd7bd55376ea7288c2d",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230516_11-55-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6115d7b2aab043aa9f28acc3deefc3c3",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230511_13-31-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "99af9bd2d7644f2888a85c87e578c2cb",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230516_12-01-54' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "89f5dc246a094be69141740d16a1a1db",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230516_12-13-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "84e7633fe1934c84b35031f5ad8cdbe2",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230516_12-21-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a79f8bf13fe84f21829c636da8f3333c",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230516_12-28-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2a60793dfb224fbb996c17da2de56aed",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230523_11-03-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4e3feda723fe411c92ff351af7ef6a99",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230523_11-09-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7b4012b4b93a434ebe73ef85f9d7b86b",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230523_11-16-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cad8eef21c734ec9a16c6a14df4758a0",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230523_11-23-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f7f120bc2b9048bfa6d8d8b7e13d0b20",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Darkside/Darkside-20230523_11-31-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1cc3a2a226bb418393e6caf9ec06cb14",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/Idle/Idle-20230510_12-04-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a51ccf8cb9f34f54961eb68fcb846650",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_13-35-42' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fb01602197a440619686c21cb7f87a4e",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_13-43-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7e6f8ec6eeb6492db6e6290a836af0b4",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_13-50-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c21eb1d0ccff4c0c8e47fde6157a0356",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_13-57-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d50a5c7f371849189e8fe117f69186f0",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_14-04-50' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "113b63dc6ed04ae8bbfa0e93746863e5",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_14-11-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c5c0c27295244873876550bbd234d88b",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_14-18-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "24cd65f2d23f464291fb8a3af1e6003c",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_14-32-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "23b44f0d3f1140d1b07c412c6104196f",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_14-25-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d0232dfff94c4b9ab20f0acf36639f8c",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/LockBit/LockBit-20230427_14-39-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b2461e68db0c49eca932a9264fd20e69",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-04-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "38cb0fff8f684228ae25d801385ed7fc",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-11-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c4dceb8bf98a4f3887da9c40db6075b6",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-18-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fa88bc53b19f407c81f93335f4d3743b",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-25-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3c7c5a7a3ada4e8fa3f9ff46ff89efc2",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-32-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7602a8733d744bd3a1386f7c01755fbc",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-38-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "056beb31e2d9499bb894830f2676fce1",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-46-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "83241f09525f4d65a5818aa974db7262",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-53-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "639fa576f028420689df3fdb9757f4f0",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_15-59-42' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "652360df90634b52b01fd4e9a757b9f0",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/REvil/REvil-20230427_16-05-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d67ee63983f24c3fae6a103bd237da7c",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/WannaCry/WannaCry-20230511_13-58-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "030918d45d034172a65e7adb3ff3879e",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/WannaCry/WannaCry-20230511_14-05-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "333ddc3105134c5fba401e58b5fee40f",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/WannaCry/WannaCry-20230511_14-12-14' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f0a8875b442d449f9b34e0c5c0804cd4",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/WannaCry/WannaCry-20230511_14-26-54' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ca3d42bd2c3144579b0824b705309a40",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/WannaCry/WannaCry-20230511_14-49-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b757eaade4c84493829283614b46a15d",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/WannaCry/WannaCry-20230511_14-56-14' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c5e6a6a25f7243ab884ec6eda85823f8",
+      "group 'ransmap:celeron-gen6/ddr4-1600-16g/WannaCry/WannaCry-20230516_11-31-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a6ca50b1d96440d299fbfc4347a825f0",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/AESCrypt/AESCrypt-20230928_13-56-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "25bc937894e3448588c0a24a0b472c67",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_13-49-13' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "be1f721cf844425599fbab0b3985aabf",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_13-56-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cfcb9eb6018943f498d400dc9afbee22",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_14-03-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "43541ea9d6784bf5a3d532a09f4500dc",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_14-10-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6ae84f1fe0d64401a01bcf4756b6736f",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_14-17-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e35804ab42654eea8bf0278e6ec4e75f",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_14-30-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "720dde18500145a9abe2140432b89224",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_14-24-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "358dc1cb0dbf492082e3faf5f7a0044a",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_14-37-01' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "94ddf0ac1ea346d58206f6a3849161d4",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_14-43-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "27d99ae44ab24ed88238cf7276839d66",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_10-59-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "87c7b3d3746d42509e2f4c8bcf2f67c4",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-06-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "42095c2e3a5342d18410f895b759e723",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-12-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a47c91a344cf49279fa410ccb2f3cf3b",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Conti/Conti-20231012_14-49-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2179bd08b10249b8b858806c6d9118fa",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-21-08' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6b0ecee07e674d9ba6d1cb9abdee7412",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-27-30' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "79f3b0db17ae41cb8a04d97d0db000b8",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-40-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "148cad6eb77a40f4bc4d0c13308c6180",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-34-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8ab2fb8016024d2a89facf7ace7f3c37",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-46-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "acc5fd60a4b448269351872ad7b647b9",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-53-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cc7f3b2b2d794b418f1c22d988d107ed",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Darkside/Darkside-20231011_11-59-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7134e253df8e4394abbf2e7093f6382a",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/Idle/Idle-20231004_13-44-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1720a7d22d3c4cfd9bc5b8eafffeca78",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-01-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4bb5bbb8e3a24cb1a4865f2cf8ce51d6",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-07-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f18846f8fa5a45aa9c7595aee772df97",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-14-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3b20907d423c45a8be0c2545da3f22dc",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-21-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "24cef9ca73424bb59af1c4f5c9350514",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-27-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "594032f64182479a9840c7fb49a686e7",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-33-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f97d0a40e23e473bb536a7bbd518ff6c",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-39-54' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "55e084b012b84f5f9e6013687b5622d5",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-46-14' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e6cf2eed7b7546fa8693e11116e57b66",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-52-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a16a555fcaca4efb887dacf64e28f943",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-08-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8ecf15c58ec8460197c38eccfaa8804c",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/LockBit/LockBit-20231025_11-58-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "209b42ed3cf6459caf046dac943d73e4",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-14-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d803161572ab4305958649bf9b9eb230",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-20-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2d75c5e399e34202a0e5875c1817a477",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-26-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b8605272a9fe423f888a89e3e2552537",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-32-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ef3a1b3bd10344fe8dd172690dc06461",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-38-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b5ca6719a1e144f88d0b95c7a07ddc72",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-44-37' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "92d16a6113ca4290815a4813a7df02c5",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-50-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a917a403473e45589ee4bbcb911b6b82",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_11-56-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "96bab4d40f3046cfb1c8af60ff91b04f",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/REvil/REvil-20231012_12-02-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e0257cce3b3f48ffbabaea1f39407c90",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/WannaCry/WannaCry-20231005_11-18-44' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d77cb5d8f2e544d68dc90cd3c198ee83",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/WannaCry/WannaCry-20231005_11-10-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b20488042a594eda8649e841e842dbd0",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/WannaCry/WannaCry-20231005_11-24-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "dc9baa47fb2d4b8294f5531a6cf5bfd6",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/WannaCry/WannaCry-20231005_11-31-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "33c1a65cda634c0690669fc9173b5a48",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/WannaCry/WannaCry-20231005_11-42-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9ae9958865d04b85afb40802d915ca49",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/WannaCry/WannaCry-20231005_12-00-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1994e6e53af94585a19c5c840060423b",
+      "group 'ransmap:celeron-gen6/ddr4-1600-8g/WannaCry/WannaCry-20231005_12-07-01' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c99981a7a77549448cb235d619f41cab",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_11-09-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ce312c44a34945598a04adc6781d5e61",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_11-15-33' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7d28824905df410c93b4d2d2907b80d9",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_11-21-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "08d5dd30df5c4174ace067569b3e2be2",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_11-32-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e9b10c59db15426fa02d1b2cbddf5d82",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_11-37-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "139dd8a8ace24b53a8370d0d0b162669",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_11-43-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "236b900bdccf45d39e48218936f9197e",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_11-49-13' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "35a28fa7539a4e25a9b42fe63cfe591c",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_12-00-47' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cc034a1d53be482ea65df63e93fda4a9",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20221222_11-55-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "01ca5f1b666d4c8aaa5af51229cda5c3",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-06-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ed181d30ae694185a0bfa2a46d3f6087",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Conti/Conti-20230426_14-52-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "401ed2c29b5e4e05812062258b325c6e",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-14-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e6e2857a7a3248d588f73ca3ed4444a5",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-20-47' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "21829d64ecf14fe081138c36f15684c3",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-27-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9965de8bb5a54379a31b098ba773cd16",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-33-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2312957ec28541dda8e328f0ab656ae9",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-39-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "03054f5d3ea246bb84af7ccab2199006",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-44-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2c294a1a96314640aec9340ba9cb5c7e",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-50-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "55ec12a791964c31ad16ac335b0383b5",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_11-56-30' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "27b8ff3919084b75817166eaaff78222",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Darkside/Darkside-20221215_12-02-42' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c3597056ea144baf83492499db4ec888",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_10-56-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "60c9d68ea7134dbab0baa1d694644144",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_11-02-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c62e2f8ed345400cb6268b4a1c262636",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_11-08-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5b6f0fee64bc4ec1b3f7e2cabdd311fb",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_11-14-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b61afe32405b4ff6ba3efd98a09971a9",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_11-21-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a1cabd0e192a4cd8bd935908b9cf9d2f",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_11-28-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1ecf1feb9c054268af07215e4526f0a8",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_11-34-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ea57bc3bbac74c79bf8e01c81c82eb1e",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_11-46-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8790f5501bca45c4a6a3b8da97f6dc08",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231026_11-52-54' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1e866ac9824541b087b80d06cad723bf",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/LockBit/LockBit-20231027_12-53-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "93da68a9b2784ae7b466a321c12cf5dd",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_13-43-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ed362d31cfe14598a0be60a54f6d84a4",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_13-35-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "db0672bebe5e485f9afd06520488903d",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_13-49-09' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5b9075d2d4884ebd8536a922880ee84a",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_14-04-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "dafd8e75ff6a458bb7fe0ac8de7c7656",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_14-10-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "23fdf56fad3140b1811bc8ae35d2313f",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_14-17-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a4d838e7ee9a4f65970f1f78eec6d65c",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_14-23-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "804b9f6450d941a199e4dd3f56e10fc1",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_14-30-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6129ab3140f14c099063ec52eb40b5cf",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_14-37-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "58905495bd77442f98bcd6b3596b59d1",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/REvil/REvil-20221221_14-44-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "93ea9efe6e1f4908900a603241df90c6",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/WannaCry/WannaCry-20221214_13-31-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "acbdf907b9154343b1bdb7808c37aac2",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/WannaCry/WannaCry-20221214_13-39-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "563cf399f429477daf94fcd027abb3f3",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/WannaCry/WannaCry-20221214_13-52-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "874d861721e04a25bf14646e1bb5a8a6",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/WannaCry/WannaCry-20221214_13-44-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4b9e78183baa4022a1c7aed00408ba3d",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/WannaCry/WannaCry-20221214_14-04-13' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "864d1fa0dd0e44ba8c6de2c31821bbd0",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/WannaCry/WannaCry-20221214_14-10-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "edd8af32315249698f57a532769f455e",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/WannaCry/WannaCry-20221214_14-23-05' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6871d79300694b099170b4302741b601",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/WannaCry/WannaCry-20221214_14-15-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0a064ae0eb7d421c93ff06617129ebf4",
+      "group 'ransmap:celeron-gen6/ddr4-1866-16g/Zip/Zip-20230112_11-59-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e8d8ee3dac6e4a5db180fa26769ff993",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-07-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "86b2cb775378476bad25485dbeca9acf",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-14-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4a40a2ccac4b4d92a54c9b518ea8e75b",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-20-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "553e3698c4604027a8acf3b5e297e84e",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-26-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "85db6f23478a4eaa8bc70d0877a7d8e7",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-32-47' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ee71f31c6e944393890abb2f4744e87e",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-39-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "baa24a1bcc164587af0cfc5cd9c3f553",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-45-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "748c9a9b83e24e14bb4fce4be86a3f1a",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-59-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "74115531b1ca451685b99e1dfce7dde7",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_11-53-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d7bdacd826384f36924c905232338d86",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_13-32-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "acddbd48458647fa8a41f0ddde2507c2",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Conti/Conti-20221124_12-05-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4e16f2fd2e45437db3ed301f079178f2",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_13-45-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3bd2d40cee5d4ebab924d9f238f93c73",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_13-39-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ffa9a9203699432d80db7969ded02826",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_13-51-18' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1b32989b7cb248aeb7f657eefaf5f5ce",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_14-03-37' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fadb22bcb2c74d468cc9534cec00179d",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_13-57-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "702530475ea34b8b8fc18072f6a8e6e8",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_14-09-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "30c3e2c997244661a14327bc24ea0e7a",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_14-16-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2a41c995f814447da409418249594f27",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_14-22-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "873e1990ea7649a8b8e7ec36d5e923e8",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/Darkside/Darkside-20221116_14-28-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ad720c2bff72419b8c36c86ebb3d28b6",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_13-25-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2c497078e9af417e867b4298726e1f2b",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_13-31-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "892b8fed16554a02ba213231466f1f79",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_13-38-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fd0ed5c065f9401988c8c82aa81f66a2",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_13-45-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "dffc0ab1d45a4549915923f9e70e5709",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_13-52-17' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4ea1d310907d492193132b1d20f4b5d7",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_14-05-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e0fd956ee3124426967251c21142ebc6",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_13-58-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f50c2827f9634faf855dde8235f44a19",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_14-20-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d709be63354744d6b98f8aa8e040789d",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_14-13-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8f6cd9785f43408687f076eced1b8863",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_13-24-42' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "069bb2e0071241f880afdabb50d55ae1",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_13-30-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fb569e370a0445e3a5405538bbca91a2",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_13-39-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b1be207e10704177838e6ae5401ff35d",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/LockBit/LockBit-20221124_14-27-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "79d0815c06e74b2d9c9bf3131eb5b1ad",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_14-00-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "89d920ab8f3f44fd861fb8ca9c3a327c",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_13-55-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "953f78948329402580e1909cce41dfda",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_14-07-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f9a8427fa2254955b73e38b01b1f79e4",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_14-13-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e5390fdafe1746cf9ba310edb45a360c",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_14-20-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6b8c131217064814a854075dee1bca83",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_14-26-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e2086cfb9e99453ba3dbf9a15590bce6",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/REvil/REvil-20221117_14-32-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0029d6417f4a454c8013c928bebf66d6",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/WannaCry/WannaCry-20221116_11-33-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "96bcb25cfda54311bf5c797cb8f28e60",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/WannaCry/WannaCry-20221116_12-02-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cf527c0ae1ad4d00b59f8401fc1766b0",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/WannaCry/WannaCry-20221116_11-55-50' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "eef5f17fa5de4dd3a0ecf6309885e93a",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/WannaCry/WannaCry-20221116_12-09-01' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ac43a2d632374e979a11da6821176ef8",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/WannaCry/WannaCry-20221116_12-28-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ccc568b0203b455a887f793d5fbdfd11",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/WannaCry/WannaCry-20221116_12-34-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8cb298b678ea4c709d3fa1e6155dc0c7",
+      "group 'ransmap:celeron-gen6/ddr4-1866-8g/WannaCry/WannaCry-20221116_12-21-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2db1ab4334a248f6bd2a48e16146efd9",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_14-20-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7c16683a6bb749da84b32982c05ad8bb",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_14-28-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "024dd20215e54b44b4cc6a382cc4331c",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_14-35-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1af8f27a987c405c9cd3218958fe5eb1",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_14-48-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ca91f386c558463fa7a6a48c8f84ec3c",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_14-41-50' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6a53fdbacbc443dba60f201516f04cef",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_14-55-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0955083c219248839929b9d822553083",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_15-07-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c342471acf9e46be90df3ca22a56e066",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_15-14-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "19a8e59f7c3643bf826da9d7c341364a",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_15-21-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9d7cdc109e8e4be9bc1b0d9147e5b889",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Conti/Conti-20221006_15-27-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4d617c17fc4245f8b67cb3548def04ec",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_14-34-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1f421f3028174326bc3fbb755154102e",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_14-27-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "bbc15623fa7646fdb9c9c7628f23c472",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_14-41-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "efdef564ba01426ebe0adf1bf3177638",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_14-49-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e02ffe6faf3f474ca7ed39c2a75d4c8e",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_14-56-33' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a0bfe5081cc54d2685c03c990b5c1514",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_15-04-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "acc5cc0105554579a3d86a7eb80e0100",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_15-11-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6cab4ee586d54153992b67fb0d8bff00",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_15-17-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ebc5abcc5c2a470580f6b66d04967752",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_15-23-47' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "94d279a0afb04d448722a0ac50cfabbd",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Darkside/Darkside-20220929_15-30-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "aac46b9ddd894d00a6d762730db144cf",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_15-47-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "34ac4ac225e44e17ba390e605cc6af1e",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_16-04-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "addc4ffd161f452cb057da975cb23661",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_16-12-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e6d8cddfc24e4c0397a89cd2d307ba7d",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_16-29-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b88c8bbc0bd64b2b9d197d1888bac5eb",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_16-21-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f795b7471c6349d1bda1a541d2c23fdd",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_16-45-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "41bcc49fa2af444c87f412173ed32847",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_17-03-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "811e63b150bd430d93f9c919adb144b8",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_16-52-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "330e43dab28443e3a3de60ff8fd2ae2e",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20230426_14-03-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "65f4d28aedce4c46ac7318a80cc72a9f",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_12-04-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0d0ea8ad956b45eeb3b16e3cb52e45db",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_12-13-54' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0bec3f9919974da7935aee97ef421097",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_12-20-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2814d2a062f4441c9dd500dc3ed9fded",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_12-27-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e6705181efa640bba1a942d3337d1950",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_13-33-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8b50f794f248402d9565b9835f180444",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_13-40-08' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5c79b6ab177d4148abf81e7d94782afa",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_13-46-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4e7dd48d3372402d8d25a21e6bbb0369",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_13-52-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "74579cf369f8466597cf3e8e2c77a507",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_13-59-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "97935c016f444de5b283fb4ffa30bc10",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/REvil/REvil-20221006_14-06-30' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7e5cfaf47d024685ac041f936d9fbe3a",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/WannaCry/WannaCry-20220928_11-41-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1465acfca6e54e78ba827ed461a8fdbb",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/WannaCry/WannaCry-20220928_11-49-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "30f1477427d24654a140e3f76e9d12c6",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/WannaCry/WannaCry-20220928_11-56-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b0a31933011443638a2988df5a16fd50",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/WannaCry/WannaCry-20220928_12-13-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0c64134316994f25bc73ebfa60f3328b",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/WannaCry/WannaCry-20220928_12-21-54' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fb41b3bf3c674d358e00deb2b44bc508",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/WannaCry/WannaCry-20220928_13-56-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "98a863d2596c40c880432dba3effcecd",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/Zip/Zip-20221012_11-01-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "60d3b800dfe943d786bf0dcfa4cc4cdd",
+      "group 'ransmap:celeron-gen6/ddr4-2133-16g/WannaCry/WannaCry-20220928_14-11-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e7f8e9e23a5947b3a613efa9fe5dea6b",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_11-14-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d236c802b51943fb929b2c9242ea1da3",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_11-20-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fbcba905316840ce99fb75299fc00c00",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_11-26-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "75185ca9e63b4978874ff3eafea02494",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_11-32-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e28a3344a839492ba694c438d8baed3b",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_11-38-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "778324f04f3f4add8bf4185a59899a14",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_11-44-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "70dc81d167254fbebec92504ecba10dc",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_11-56-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1a01a0aecd7240448825c9257f4bbe05",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_11-50-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "422ecfbbb2f241e9a644c067c57eb523",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_12-08-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "11790cb5bef24b789e0e84240c5618bf",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_13-33-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7db225835bcf43198d61030298548de8",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_13-39-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0af9a322c73245e39ee5cecb28ec262f",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Conti/Conti-20221109_12-02-08' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b4f88d3f3bf249f38fabe0454d16d2f6",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_13-45-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2d3baf2fd21443c1848fdfcc3ccf1ff1",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_13-51-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ffe533596b5c4c81880e9d3e78e7928d",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_13-57-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e187303a5cb1415dac230c2ddcc9c262",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_14-02-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1782c61323d147789175f424b432b8ba",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_14-08-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "474aa0b4747e4cd2b6ef0d1261fcc025",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_14-19-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "41bba4112d564c44962c6adf8d07f531",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_14-13-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "67bcf85d7ad64f2ab93d0f75363d99ff",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/Darkside/Darkside-20221026_14-25-33' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "94b5b0dde423464da0ebdc44e98fcfed",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_13-12-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2843034931074edfbc3eafbb9f14d4d3",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_13-18-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e8d0e572505f46c898496bfa2b6be42b",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_13-24-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "aae269159ebe4f0aa6881c6ebd75b378",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_13-31-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2661b31ee3e74c80ab942cf609a6e78b",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_13-43-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4b94e18a5c9d4c099d82c8033f760567",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_13-37-17' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "89f38658bf74454a93e1099397afe741",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_13-49-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a7e41bc29a18472b9b9eb08288e71684",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_13-54-50' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4f9a09df22be4189be2190189c5baa17",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_14-00-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1eb9e27cecfc44d3b7396c8affddbeab",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/LockBit/LockBit-20221109_14-06-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "eedb2b4084904e9691d2208bcf8edf4a",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-10-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2e824c286fdd48889b53c8f7c5eab198",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-16-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "097575c9062f4ca4b123c4b5f0057b9c",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-22-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9777b476d6d448909abaa12b962cb8f2",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-34-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9e2a8430535d47ed8a159647d89636a4",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-28-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2320f613a2b44aac9f156063dc4a0b79",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-40-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "53390d0140254392802c33aa3ed0dd7f",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-46-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ee61ca147c9e4f369d8410e110937775",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-52-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b4fcff9a7daf4ddbbeb6ef24ccdfd1ad",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_11-58-08' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c2bfe7fca9d740828465d6848a85bfd8",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/REvil/REvil-20221102_12-05-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4a8a5859869a4cf0a7549a915c858a48",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_11-20-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "23796744b3fd466189aac9b91b03f514",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_11-13-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ba26bb1f7522465d975b36008d84ecc2",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_11-33-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e2a7c9113c894fd5b4dc23002228bb5a",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_11-39-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5c68289387814175a3d688057d70a396",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_11-26-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8b12a8d503654e829e409229a479756d",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_11-45-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "564c0dd9e7b0479f89e036b064b9e148",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_11-51-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4dae99bea0664002a65fdb138402d465",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_11-57-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "064b4f95703448d08254233651504e3b",
+      "group 'ransmap:celeron-gen6/ddr4-2133-8g/WannaCry/WannaCry-20221020_12-17-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "365123f23cf34717bb87e2431cf0f600",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230426_23-09-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "883f86755b0a45cf9dbeb98195573537",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230426_23-17-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2a6c85cce7224b648f3663393e4ea980",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230426_23-24-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2e09b72c004c4ae09d3d2aba9a6d6b99",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230426_23-32-08' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7ed03268128d4033bf5b099ac7c793b7",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230426_23-47-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a6c3b18766124508b9e1d89302046f4b",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230426_23-55-33' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "59d1e85c66814c719bf0c8f8c00df1a6",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230427_22-36-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "48169e9ff84b4fe780864ab7a8c01e25",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230427_00-03-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "54e8e79e30c54c4cbc53b96fec35011c",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230427_22-43-56' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a778049561ad418c8cde3730a0e26af4",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230512_00-06-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cb6c6a0ea87847a69b74a3082c0693a8",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Conti/Conti-20230427_22-51-09' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c238149f98b24ef0869f477472d36ed3",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_20-19-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0b7b415a18cb4d11ac9133df165e8a06",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_20-26-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c7e5e360ec004ef0ac7ea8d61ad66989",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_20-44-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b934718c05734db8805f8bade48d85bc",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_20-35-37' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "25c6539d3b9a4dbe9ede854f82e78c52",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_21-01-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e12d460b696a429d9ee0903f673b85ad",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_20-52-44' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a065bc89b79145318bce3bda46aa3196",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_21-09-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c6bd37d7d968493cb7ddd7769174dd11",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_21-17-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b72e9ab322214ee39f44d578d743baf6",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Darkside/Darkside-20230517_21-24-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5a291fbff86541f5a120176bf2f71def",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_21-35-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7f13e4671557448bb1f4811b96305a27",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_22-58-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c08a4e76e80f418c978a61dfb7747696",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_23-08-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0bef0701b69947009dae71ec1eb8870a",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_23-15-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9888d58f97b54a97be18c0ab03d38ba7",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_23-23-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "46332e5fbf8348e28c1c964ca900edf6",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_23-31-17' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8c4300e859d04647982cb149b79cf140",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_23-39-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cabac8688574495aaf48b5080530e9dc",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_23-47-13' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1f24c9a8c8594908957aab8b3c92f805",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230518_00-03-50' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9472f6169bf747f79847ef0ce937adaf",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/LockBit/LockBit-20230517_23-56-14' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "dbc506db65fb474d95996799bb0165f0",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230427_23-00-37' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2927956c21f243ae8a354b00406a0d4f",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230427_23-09-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0af88a4f59a045f6b319ec1e52c38281",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230427_23-31-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3b6599a0810441af84aaad5ceca1fcfa",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230427_23-23-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3a25a9c05a85487ea73f4da016fb32e3",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230427_23-39-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e43e3f23895141089de421b88394500e",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230427_23-49-54' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ff70f063b0f243c39da1a88b17553464",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230427_23-56-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f51f6160880a407f8e892f78ef99e770",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230428_00-04-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "aeb417b65bde4082bf8cad9448ebfc9f",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230428_00-12-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e1e4ef00caf44f81bcf423818b181434",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/REvil/REvil-20230428_00-20-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2fdfdbc3d8294d6ba9b845fe1eeb5f29",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/Ryuk/Ryuk-20230511_22-55-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3187ad670d364c599106403390193f34",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/WannaCry/WannaCry-20230510_21-26-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "860ef15de9ba4da199c957dbcaa6b0c5",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/WannaCry/WannaCry-20230510_21-35-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8910d36ac3194ffa9e48a48862fe94ef",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/WannaCry/WannaCry-20230510_22-48-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "33af34bd75bb42078c31942aeebd5286",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/WannaCry/WannaCry-20230510_23-17-56' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "393b64a5d92a45f2b24a9c275d9ac7d9",
+      "group 'ransmap:i3-gen12/ddr4-2133-16g/WannaCry/WannaCry-20230510_23-25-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "68522fa36fef48af9a1bdc9ab38d350b",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_20-13-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "30746c52092345ebad68a1915325e250",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_20-20-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "218dae3585a848a08e2c9843387415cc",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_20-27-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "772504d40ab246e4bebfad336ad7fd3c",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_20-35-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0323e1e6c5284a84a2fd39edff8d7d1c",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_20-42-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8c5621655e39423bb7218dbb09a06014",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_20-49-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "76af6e7b30444560bd0506958733d6f9",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_21-05-28' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "aa21b0d4ca9142dd87d47a27ed29e610",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_20-58-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d0d013747cdc479ba2ebc52158797b42",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_21-12-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f778a31435d24c40983077467b200580",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Conti/Conti-20230705_21-19-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7a1ab79b231840ef8bcf95ba960ba04a",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_20-10-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ecff3c130d5a4387a081fc415b6601a5",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_20-17-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9eecb5e65cf54339a71bbc866e6691ec",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_20-24-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5f70e6adf127481b8a4a0357d8817927",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_20-31-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "577fd5608f414d9983c0133c1969e5d6",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_20-38-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "79e1c9d5222f4f21a9b624ca69304874",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_20-44-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "dd60c861fb3242d2b52825b5a4147bac",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_21-00-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d634ac61ff404b3092828f7711b7f242",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_21-07-14' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1121695c427e4d789c3370b87d5ae4f3",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_21-14-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1d173c1b759a4d69ad21ecbfb3370b2c",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Darkside/Darkside-20230620_21-22-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ba39594d48804d1c8cf269e19b319920",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_20-29-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "57f3d7da585d486593ff643bec85d7ae",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_20-20-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "eaf2d1142a1f4249afe4c87764a3a755",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_20-39-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "04aa516b725c4f159c98ffc50830674c",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_20-47-44' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8d0c2ffe722f45d6a241531e75790e51",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_21-05-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ec3c496248804a838248ce1438bfbbc1",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_20-56-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "02b9146be2004f09b0caaf9b85fd039d",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_21-14-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "27ca445f15f94f8abb09c6b828007329",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_21-25-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d140034e62274cff82e4afdc9b6809de",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_21-33-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "696d695e186b4d458ee76626ec4e9de0",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/LockBit/LockBit-20230719_22-44-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e6ab70cf45324880b5babaacae1b06c7",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_20-18-33' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "612bd38688ac49948e367503a8ebfbf0",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_20-32-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "31d654ac32e54483a9a96ea65fd0abbf",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_20-40-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cee3b3be4b494855938d9fb800f61e03",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_20-47-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "dcc6aabcb62d431c9f9e0e4118b3b894",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_20-54-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "018e0f6468384c309c925e51aa891759",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_21-09-05' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "190f07dd566e41ffbb760b62fb1ca0e1",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_21-02-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "549caa3970a148ed8ea428db3e9938bd",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_21-16-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d3b8365f9ffc4c4aab80edc172edc1e6",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/REvil/REvil-20230628_21-23-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "351455a75eca4d4c865be341a70b6d77",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Ryuk/Ryuk-20230627_20-24-56' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "41d45d26fe984e0aa9b9374fd7bf1998",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Ryuk/Ryuk-20230627_20-18-08' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ec598082a46f4dd6b4c2e628cf8fe5be",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Ryuk/Ryuk-20230627_20-38-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ef99ed17d9e343e6a6cfe24061cbcaa8",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Ryuk/Ryuk-20230627_20-51-44' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "18ed2cc055aa4e9cbcb5490fc0205f21",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Ryuk/Ryuk-20230627_20-45-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7c11fc7104a94c82a02c3df1f2843e14",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Ryuk/Ryuk-20230627_21-05-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7a028f2a5fc34dcaba13f69c8278a972",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Ryuk/Ryuk-20230627_21-11-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a03c978557b545aca436f8bca5ceb019",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/WannaCry/WannaCry-20230606_23-04-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2926737a93b64fc2a6380649dbc49439",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/WannaCry/WannaCry-20230606_23-10-44' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "74c5cdfe8e344bb7919bb9df901d67e2",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/WannaCry/WannaCry-20230606_23-29-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "86bdbbba927c4364981042de7dc119cf",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/WannaCry/WannaCry-20230606_23-35-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0d7bf7a64431469c9e8b1895bc442675",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/WannaCry/WannaCry-20230606_23-48-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "02068063bb024a2998dc0d96e5b94f64",
+      "group 'ransmap:i3-gen12/ddr4-2133-8g/Zip/Zip-20230531_23-25-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e134a91e4a024eeebce04c398524e474",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_20-03-47' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "52ad122580664debb47c02bf67c59b8f",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_20-12-01' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "244f672a6a5f453786bba63d9b83d929",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_20-24-13' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6a98c08745c74c9cbf8c8e7aea97bf98",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_20-32-33' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "31517faeab3a4bf0b92c41d854794621",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_20-39-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e76879311ac9490eae269a54a62c05a9",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_20-49-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "de8b72fc53324c8f87c17119d86262b6",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_20-58-18' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2143c816ef064445afcb251470f13c64",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_21-13-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cd47c7ecd75b4637aee740c6669bf489",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_21-27-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "80675c370c814fd2ae82f5c971af4d1b",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_22-44-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3b3064dbb2ec4365945694a7d06ce1e6",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Conti/Conti-20221222_21-21-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a63a6d6928084ba6bae8df11d7101cfc",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_22-51-56' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a60391cd59704353abd3f825f8691ef4",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_22-58-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9db994b0f91f4078bb1878a7dbd56015",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_23-05-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0ea85f3c27534386b78befd022ae29c1",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_23-11-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0d34603e4fcb4580ba7ee3f0b4b953db",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_23-18-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "321a60c4c27249f0b5a977452d8ba6ff",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_23-24-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5d10bd79847842208561576d45c9068a",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_23-31-08' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "391a73916f1a4d609b31190c6c1bd7a8",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_23-44-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0a64605918b94933a1a801dbf2850771",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Darkside/Darkside-20230112_23-50-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "bd80a370f3294afa88d82243d9b42cdb",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_20-16-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "381a57a7cce044f380778b12a5053611",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_20-33-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ce54d48b182843a8af43141e6a2175ae",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_20-58-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8f7553678dfb430b897ceace38d3bfd5",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_21-05-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c2ec9587ac9f4c918e93c21c8dea0f54",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_21-11-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d20c837dd2de44dc82465de5b453fdba",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_21-18-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ab998905cb7749a58befeedf6848241d",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_21-27-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "011b91930a664a6389518ee09342217e",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_21-34-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6c0a5850cdf746528e5a97daf56acf0e",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_21-40-33' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "82d83b3e1182477da37d0e71e59b93a9",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/LockBit/LockBit-20221221_22-02-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "24165d7f39ef452a97b3aa6ef3c34172",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_20-33-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7a3e6a64c521429e8256ce110e4c7ec1",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_20-19-56' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b7624391242b410ea3229cc05525947a",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_20-49-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "332d010383cc46b4a1a6f3caab7b9e14",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_20-41-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "773bdb667ffc432eb8d219d75efd6350",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_20-59-09' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c137c4febd4f4b67875f7141011bfb13",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_21-06-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ae78870f0bc94a20bafc5c5e323a7181",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_21-14-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "48569296785244a7b6885a40cacfe11c",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_21-25-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f8504479dc88416bb0255ddb5cb5d399",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_21-33-30' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "29bc85c8816042c3a8179be4eb819c35",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/REvil/REvil-20230111_21-41-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "540755b03e6e4d628e7a06182f0d2f75",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Ryuk/Ryuk-20230112_20-29-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ba8051f058bb405abc8edb7b6431d902",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/Ryuk/Ryuk-20230112_21-09-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a2d0705aa6f24e95b53401bf1f7e2e62",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/WannaCry/WannaCry-20221221_22-46-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "18276d99270d4cfaaf4fb2ebba0d8bfd",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/WannaCry/WannaCry-20221221_22-52-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1f4c81a73dcc409d8eed1b9941dea715",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/WannaCry/WannaCry-20221221_23-08-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "67bf1861a5c449459b01b578055fe35b",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/WannaCry/WannaCry-20221221_23-15-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9b4857ecccc648d1a2de5830c531ba43",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/WannaCry/WannaCry-20221221_23-27-47' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b5ee2e5676934544906a93be68ef77b7",
+      "group 'ransmap:i3-gen12/ddr4-2666-16g/WannaCry/WannaCry-20230427_01-08-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5b834ade7be7424089b7896f9307ad11",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_20-15-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b9b8a5f3841f46e59475326435dfe7e5",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_20-23-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "61839e4056644bda853efd83eed0ea1b",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_20-30-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "04989327433a498f8b4498a8112f2b72",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_20-38-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "61f931afbf46425e94025b8241ca2a53",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_20-46-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5238e2d318514baa95fdfdd2f0041326",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_21-03-18' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "561935c057ab4b988a169b56f4886cee",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_21-10-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9464fc4f50c744b6ae70d8e65c2b174d",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_21-17-42' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "02b561fdd3ee4eae8a09b74237eee313",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_21-25-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b6db5ac92ba04f5a9cd982ab21c6363e",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221201_22-44-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b99851b45c1f47f7a653c923c46da470",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Conti/Conti-20221117_21-35-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fea7d2f0c92546d98a41e4f5f4398fca",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221201_22-51-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5b3d975362244822933302e14a55c36e",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221201_22-58-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a52829251e064015816022b5dfb124c7",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221201_23-05-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5deba15f976b4b86b808ee340cfb71a5",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221201_23-12-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "64e493c6b7724beb86a8d14c6a197fc2",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221207_20-08-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "63978a968cd446649dc22d3a6cb2882a",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221207_20-15-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "331c4214accd42ac8064d7edc9d5674a",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221207_20-23-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5897571588744ab29d5b2b63fede514c",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221207_20-30-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4dad625fa8e746da8d3d619eb36c3ff8",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Darkside/Darkside-20221207_20-39-28' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e1909a4be7704cf0ab12b4f49b49b611",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/LockBit/LockBit-20221116_20-33-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "189bc906417a4c1083bb584e9c77e093",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/LockBit/LockBit-20221116_20-24-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "39ba4b4e8c8e493da09cd775ce34ef3e",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/LockBit/LockBit-20221116_20-42-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "095132c3dcd04944ad63b648dca1685d",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/LockBit/LockBit-20221116_20-50-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d0b3b3373b4049c3a08073b351f11adf",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/LockBit/LockBit-20221116_21-00-17' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a72a80ab653e49c5ae676b37064483f5",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/LockBit/LockBit-20221116_21-07-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "861877cc944f43179848101722155dc2",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/LockBit/LockBit-20221116_21-15-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a6b538d950e248ef9fecd76ced9cfee6",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/LockBit/LockBit-20221116_21-31-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fcc0d64cd0a44570827a5d7e94a27ae9",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_20-20-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2d76d01102fb4caf9e289a219dee5650",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_20-13-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "220ca63045814186827c2f47f2fe4208",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_20-27-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "551ba950d47e4ecd95124de8f4c1e8ad",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_20-34-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "57fa52c9dbc34760988914d88a926deb",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_20-43-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "befd5ebd66334ae88ea9c755b0e9fcd7",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_20-49-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2cb3fdbd8d86463ebaf6eca9316a1564",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_20-56-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7a2d213c10054defb44fd40cce5a9dff",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_21-04-12' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cf31c33cb1084913afea9d16efb12011",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_21-12-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c2846d48e6ba4264a6f6ac9e5bd705dd",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/REvil/REvil-20221124_21-25-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "91970199171a47bb87156e8bbea6edf4",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Ryuk/Ryuk-20221207_22-58-17' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "be902b4dea104abeae20b75ad87732eb",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Ryuk/Ryuk-20221207_23-13-44' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "533703cc5baa48b9bdec5b5bbbb0c900",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Ryuk/Ryuk-20221207_23-19-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "88109b48f8fb48e79a58dbf8291866cb",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Ryuk/Ryuk-20221207_23-31-56' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4e0ee5098d764506a8238daf2e135f65",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Ryuk/Ryuk-20221207_23-39-09' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5d530432bb2f4836bf67b47fbf15ee30",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Ryuk/Ryuk-20221207_23-45-20' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "7fb1c4c925cc4f49bea71a4cb8b20d4e",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Ryuk/Ryuk-20221207_23-52-09' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "607210cdbe6f4f39b649ad908d676299",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/Ryuk/Ryuk-20221208_00-00-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6b8df4c2d04f489b9704591d86832f17",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/WannaCry/WannaCry-20221117_22-41-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b4804b6649544457925edc4c5a5a9928",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/WannaCry/WannaCry-20221117_22-47-26' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fa0737ae125845f289643bb89dd3928e",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/WannaCry/WannaCry-20221117_22-53-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "bf724d5e8b754180a5a9acba2f9825ed",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/WannaCry/WannaCry-20221117_23-09-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0396809fe6884004951cb6a697b549f9",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/WannaCry/WannaCry-20221117_23-15-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c7ee0a2e840f4f1f986aaed1c6419f03",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/WannaCry/WannaCry-20221117_23-22-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "0e742cd8b4774e8da28a8a4f7a070c9c",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/WannaCry/WannaCry-20221117_23-29-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b45991d5ce9642dabe701c6a3296be2d",
+      "group 'ransmap:i3-gen12/ddr4-2666-8g/WannaCry/WannaCry-20221117_23-52-17' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d9635805467c46419f14c046633dc684",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_20-37-23' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cf09ea3961354a4f819731d2c757e3f7",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_20-52-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c86c6356fbd84032bcf077f157df2251",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_21-01-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3044099c59c24d52bdc54d57a0a3d292",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_21-10-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9373b72615ae4a2f83232b409ad3f95b",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_21-19-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6f06114e4895426a8445d19c2dfd3a38",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_21-26-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b6b2e40e0d1d4e2cb084d7049d29ed96",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_21-34-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b1508a521e6f4b7dacc4c37230aae93f",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_22-59-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "14085ef8304c4d8f81faf7e78b8c4479",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_23-07-01' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "78e9ecd96e6e4b7985b631153da556ab",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230419_23-30-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e045a1d3a2de4fc2ae7992667a334326",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230419_23-38-55' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b19bb35a0f4842938590ff8194ef99af",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230419_23-46-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c2d01b94106d490eaad7be048ab12f90",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Conti/Conti-20220928_23-14-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cdf12c4f4a2741f390e13c11be421a61",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230419_23-54-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "18fda6c2a2114ad596a4bdd4f72058e1",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230420_00-02-22' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5a484196f3124467b81242680bdd5d83",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230420_22-53-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2307d1695c98496db158dd472999d8e0",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230420_23-02-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a7cd3900c35a47b98b99d29c3072dad9",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230420_23-10-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "90984934cd284f0f9f190d842e61454b",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230420_23-17-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "870d74e933974acaab1fceb3ed9e731c",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Darkside/Darkside-20230420_23-24-50' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3223893791d54a56a0e06eabdafc7b3f",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220928_23-32-13' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "eb585639bce84b219ac6a60a8b581a68",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220928_23-55-36' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f5fc82d0edec43678ba3f5be93c91764",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220929_00-03-13' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2a6cccba9f624ee399618cfe0d99c190",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220929_22-41-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "61c3ccf937284579be734da73a0f0bf5",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220929_22-49-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "561c66d6051e49f5bef3900aff8557ba",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220929_23-02-54' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cd6ef5f99acd4e689e1aa7fb4daa5a4e",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220929_23-11-01' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c0ced48dd8ee4f6ea050433420c584d7",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220929_23-18-46' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ab0765f4ff7141108d5bbb51638a35d3",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220929_23-29-39' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "be061b3018734c89a115e5d51e8561e5",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/LockBit/LockBit-20220929_23-37-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f5a2c6e867bc458bb62248d89d055c5f",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230421_01-38-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8bd44bf8d80b4411b59a3e9579cfc092",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230421_01-29-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "76b1085183b647428bb55765e8d1748c",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230426_20-17-59' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "374695b7caac4cffb8a2e8bb9ba5f558",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230426_20-25-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1c3564c0f5a74d529c4389a631ae1fbd",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230426_20-44-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "38d13e882a264d788a5978f255a13277",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230426_20-33-48' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d6cab98c853e415a80e283a169904f5a",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230426_21-00-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3f88b34665b144b79407091841b9db13",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230426_21-07-18' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d67f6937bdc8488584efc533901ede6e",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230426_20-53-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6f5ec300c5754645a0467f208f800352",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/REvil/REvil-20230426_21-14-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "e0185ee8da9c43bdaeeff4c078305153",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Ryuk/Ryuk-20230421_00-10-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d4b91fbbe1b142b6be91752d1f0292e5",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/WannaCry/WannaCry-20230419_20-54-37' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "b061560864ac4072b6b86bc722fc2b90",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/WannaCry/WannaCry-20230419_21-12-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "5d3ae5d9aeca4b3c85b7f293da6e84dc",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/WannaCry/WannaCry-20230419_21-22-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "37eee629a204441b9271aa6508328ee0",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/WannaCry/WannaCry-20230419_21-29-28' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "86bfae81c7fc4dbdbfcab318c2874e5e",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/WannaCry/WannaCry-20230419_22-42-25' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4bb6e8aaaba645e2886f920c5e547489",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/WannaCry/WannaCry-20230419_23-00-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4b1840ce7f5549e995d955dd1c209570",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/WannaCry/WannaCry-20230419_23-09-30' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4986788f4f2645bc8f94f5de4bf01fe2",
+      "group 'ransmap:i3-gen12/ddr4-3200-16g/Zip/Zip-20220930_00-08-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f625cb74a56b49b3b262ac23b6b1d8cb",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_20-12-06' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f5986c5f908c46a19aece0726b6a3239",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_20-26-58' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c73c790f2e354441b1e0d4768224b3ae",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_20-35-21' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9b0077d501214dc583c1af2436c92e30",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_20-42-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f69854c36a9a47efbc979d2df362363c",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_20-50-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "710ad1bc5d6f45ee81588d8e5cea5eb7",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_20-57-33' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "28abdf19ddd44e68b3ccf7c8df8ea2aa",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_21-05-29' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a04786a7082f48e48f0a8b89fe52f516",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_21-12-19' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "60b48866344c4ec28b60ae8075a43aab",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_21-19-24' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "8f4d4d1e89a64335ba859e9c8628c9d2",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_22-30-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f5aa9510921848e5aba1cf97d5fe9a3f",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_22-37-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cc9a917b98b34116a5d4b3cdfa36ebd8",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_22-43-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "eafbfcc9dfeb4f62871220614e85bfa0",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Conti/Conti-20221020_21-27-11' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "adcd48f9bddc44ff9bed5649d8d5d8fb",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_22-50-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d82f2b6010f24866bf8ead9769fe1694",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_22-57-07' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "17c4218e374a4905883f6dfa9d50c187",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_23-03-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c05de808405543dbb66418d1b56140c7",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_23-09-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "416e6f2df3b84302b1a19dff919ce072",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_23-15-41' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "fa2bebd4ae9a420da96e3c3e18f4e7f7",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_23-21-40' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1d2ff98883c54571b3b8a134ded6ac30",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Darkside/Darkside-20221012_23-27-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "dd5d8d7d115042b8844a49985e4850d2",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221013_23-16-47' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "787c7c1df97b4cc284453b9f5a911cf4",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221013_23-26-43' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "80dd90a8294d4f1099869ca9d856e62c",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221013_23-34-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "05618f7437c141b8b84d90737bed23a0",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221013_23-43-38' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "a653eb5d3fb44f4a801a6c1068696ee6",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221013_23-52-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "78d814c34a7541a8911b3d4bbdc7964c",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221014_00-06-15' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cc0415a8cbc64b8b95e90d90a0b0432c",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221014_00-15-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9b71be9294244291ade9a4fd41df1949",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221014_00-49-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "aba72936a3414b8e9113d746c1b45871",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221014_00-41-02' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "bd2728a0a9fa42d5ad3c9c00ef351643",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/LockBit/LockBit-20221014_01-02-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9179247feeac4ec9874688628bac187d",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-04-51' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "6db1f9f2ad654583991475948ee58bf5",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-11-53' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "532116a1b58c4b96acc151b163e00d17",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-18-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "ce9b1896f0314b2d8398813e59e97307",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-25-34' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "cb76419297534519978a63170c9a0827",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-32-05' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1bd60f45266741d4aff84ce8316a46e7",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-38-31' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "aa9391933bdb4327a5809fc136c7a842",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-44-49' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2de13a464a734c78b0e94fe58f73c791",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-51-10' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "920f013ded4b4880914887ffa09f0c89",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_20-57-57' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f87a819ae4434fbdaf9c07e181abd8ae",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Ryuk/Ryuk-20221013_20-15-50' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "3fcbdade47174ed597423c63db69889f",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/REvil/REvil-20221019_21-04-56' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c7629189a8824bfe96b5a739c289a59d",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Ryuk/Ryuk-20221013_20-36-16' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "23ea6f15760b4bc7bfafabd089dfcf7b",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Ryuk/Ryuk-20221013_20-43-14' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "90905d3d8f834c1290f2f3b4bdc605eb",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Ryuk/Ryuk-20221013_20-49-45' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "f57a27f884364c1fbff05c110618fdaf",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/Ryuk/Ryuk-20221013_21-02-52' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "96ec523af2ad4a84b2dccad8b66f77d6",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_20-23-00' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "1233d868e5474518a13db6e0317722bf",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_20-32-03' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "c7ed91f709a74d12a8017c4a26debd11",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_20-40-32' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "d98eb22a3d834e46ab7048fe0d3728b2",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_20-50-05' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "00087436653446c8abf6be0dace2b7d4",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_21-26-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "2480f6d252074be0bf9c305ae891ad3f",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_21-15-35' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "4002dfa1c1a145139127ae66e17d5a7f",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_21-36-17' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "14be46c19f3e42a0995ecf13517ce96c",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_21-44-27' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "feb8f8724bca46d28d796f75653a54fd",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_21-53-04' has no binding in common/bridge_chain_real.json"
+    ],
+    [
+      "9e41e80e446a412789b5cf8a99e6125b",
+      "group 'ransmap:i3-gen12/ddr4-3200-8g/WannaCry/WannaCry-20221012_22-00-53' has no binding in common/bridge_chain_real.json"
+    ]
+  ],
+  "subjects_out": [
+    "fs03vuln.offsec.lan"
+  ],
+  "confidences_out": [
+    0.458515
+  ],
+  "per_subject": {
+    "fs03vuln.offsec.lan <- ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-00-53": 1
+  },
+  "priors_in": [
+    0.01
+  ],
+  "consumer_prior": 0.01,
+  "prior_mismatch_warning": null,
+  "confidence_is_upper_bound_count": 0,
+  "honesty": "Every anchor written here carries evidence.rebound_from naming the subject it used to have and the basis of the new binding. The detection is the original measurement; the subject identification is declared."
+}

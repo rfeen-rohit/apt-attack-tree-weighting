@@ -1,0 +1,219 @@
+*** --scorer numpy: NUMPY STAND-IN SCORER (byte n-gram hashing + mini-batch logistic regression). scikit-learn is not installable on this machine, so this is not HashingVectorizer + liblinear and its rates are NOT a result about aggregation.
+train    2112 files  (292 malicious, 1820 benign)
+calib    3672 files  (440 malicious, 3232 benign, 360 diluted)
+test     6530 files  (534 malicious, 5996 benign, 360 diluted)
+checkpoints -> T1190_aggregation/results/.aggfam_family512  (resume is automatic; delete the folder to force a clean run)
+
+================ chunk size 512 bytes, stride 256, max_chunks 2048 (524288 bytes of coverage) ================
+seed 42: reusing checkpoint s512_seed42.json
+seed 43: reusing checkpoint s512_seed43.json
+seed 44: reusing checkpoint s512_seed44.json
+wrote T1190_aggregation/results/aggregation_family_family512.json
+wrote T1190_aggregation/results/aggregation_scores_family512.jsonl  (30606 rows, stitched from the per-seed checkpoints)
+
+====================================================================================================
+PART 1 - THE AGGREGATION FAMILY, test split, mean over 3 seed(s)
+====================================================================================================
+*** NUMPY STAND-IN SCORER: these rates are NOT a measurement of the design and must not be compared with Kwon 2026 or with experiment_linear.json. The COMPARISON BETWEEN RULES is still internally valid - every rule here reads the same chunk scores.
+
+---- chunk size 512 bytes (stride 256, 24 chunks/test file) ----
+  calibration FPR budget 0.02   (dil@maxFPR is the ORACLE diagnostic: diluted recall at max's own test FPR)
+    rule                   par      fpr  dil.rec      sd   vs max   plain     all dil@maxFPR
+    top5_mean                1  0.11274   0.3657  0.0085  +0.2500  0.8467  0.5225     0.1028  <= best single-parameter rule
+    top10_mean               1  0.13837   0.3546  0.0264  +0.2389  0.8161  0.5050     0.0731
+    top3_mean                1  0.03914   0.2417  0.0000  +0.1259  0.8238  0.4313     0.1343
+    top2_mean                1  0.02135   0.1843  0.0032  +0.0685  0.7893  0.3814     0.1250
+    count_above_bq99         1  0.01723   0.1722  0.0000  +0.0565  0.7184  0.3502     0.0769
+    quantile_0.99            1  0.02140   0.1713  0.0032  +0.0556  0.7874  0.3720     0.1139
+    max                      1  0.00834   0.1157  0.0058  +0.0000  0.7759  0.3308     0.1176  [Kwon 2026, the incumbent]
+    quantile_1.00            1  0.00834   0.1157  0.0058  +0.0000  0.7759  0.3308     0.1176
+    top1_mean                1  0.00834   0.1157  0.0058  +0.0000  0.7759  0.3308     0.1176
+    quantile_0.95            1  0.06610   0.1120  0.0058  -0.0037  0.8046  0.3377     0.0694
+    count_above_bq999        1  0.00678   0.1046  0.0016  -0.0111  0.7739  0.3227     0.1046
+    frac_above_bq99          1  0.02996   0.0852  0.0016  -0.0306  0.7854  0.3134     0.0491
+    quantile_0.90            1  0.07916   0.0657  0.0016  -0.0500  0.7778  0.2978     0.0500
+    quantile_0.75            1  0.08406   0.0444  0.0000  -0.0713  0.7414  0.2715     0.0444
+    quantile_0.50            1  0.09178   0.0361  0.0000  -0.0796  0.6667  0.2416     0.0361
+    mean                     1  0.09845   0.0324  0.0016  -0.0833  0.6456  0.2322     0.0222
+    max_minus_mean           1  0.00000   0.0000  0.0000  -0.1157  0.0192  0.0062     0.0454
+    mean_or_max              2  0.00700   0.1056  0.0028  -0.0102  0.7835  0.3265        n/a
+    count_above_t_tuned      2  0.01918   0.1787  0.0589  +0.0630  0.7490  0.3645        n/a
+  calibration FPR budget 0.01   (dil@maxFPR is the ORACLE diagnostic: diluted recall at max's own test FPR)
+    rule                   par      fpr  dil.rec      sd   vs max   plain     all dil@maxFPR
+    top10_mean               1  0.09456   0.2194  0.0100  +0.1167  0.7835  0.4032     0.0648  <= best single-parameter rule
+    top5_mean                1  0.03664   0.1824  0.0089  +0.0796  0.7835  0.3783     0.0935
+    count_above_bq99         1  0.01723   0.1722  0.0000  +0.0694  0.7184  0.3502     0.0713
+    top3_mean                1  0.01395   0.1620  0.0058  +0.0593  0.7797  0.3633     0.1102
+    quantile_0.99            1  0.00784   0.1111  0.0048  +0.0083  0.7644  0.3240     0.0935
+    top2_mean                1  0.00600   0.1065  0.0016  +0.0037  0.7663  0.3215     0.1046
+    max                      1  0.00561   0.1028  0.0000  +0.0000  0.7682  0.3196     0.1028  [Kwon 2026, the incumbent]
+    quantile_1.00            1  0.00561   0.1028  0.0000  +0.0000  0.7682  0.3196     0.1028
+    top1_mean                1  0.00561   0.1028  0.0000  +0.0000  0.7682  0.3196     0.1028
+    quantile_0.95            1  0.01857   0.0833  0.0048  -0.0194  0.7720  0.3077     0.0593
+    count_above_bq999        1  0.00272   0.0778  0.0048  -0.0250  0.7011  0.2809     0.0778
+    quantile_0.90            1  0.03008   0.0528  0.0000  -0.0500  0.7644  0.2846     0.0500
+    frac_above_bq99          1  0.01012   0.0500  0.0000  -0.0528  0.7375  0.2740     0.0370
+    quantile_0.75            1  0.04086   0.0444  0.0000  -0.0583  0.7203  0.2647     0.0444
+    quantile_0.50            1  0.03686   0.0361  0.0000  -0.0667  0.6245  0.2278     0.0361
+    mean                     1  0.08072   0.0306  0.0000  -0.0722  0.6015  0.2166     0.0185
+    max_minus_mean           1  0.00000   0.0000  0.0000  -0.1028  0.0057  0.0019     0.0361
+    mean_or_max              2  0.00083   0.0713  0.0016  -0.0315  0.7241  0.2840        n/a
+    count_above_t_tuned      2  0.00384   0.0991  0.0016  -0.0037  0.7490  0.3109        n/a
+  calibration FPR budget 0.005   (dil@maxFPR is the ORACLE diagnostic: diluted recall at max's own test FPR)
+    rule                   par      fpr  dil.rec      sd   vs max   plain     all dil@maxFPR
+    top5_mean                1  0.01412   0.1194  0.0000  +0.0204  0.7644  0.3296     0.0870  <= best single-parameter rule
+    top10_mean               1  0.04303   0.1148  0.0357  +0.0157  0.7548  0.3233     0.0593
+    count_above_bq99         1  0.00956   0.1083  0.0000  +0.0093  0.6762  0.2934     0.0657
+    max                      1  0.00417   0.0991  0.0016  +0.0000  0.7548  0.3127     0.1000  [Kwon 2026, the incumbent]
+    quantile_1.00            1  0.00417   0.0991  0.0016  +0.0000  0.7548  0.3127     0.1000
+    top1_mean                1  0.00417   0.0991  0.0016  +0.0000  0.7548  0.3127     0.1000
+    top3_mean                1  0.00350   0.0898  0.0016  -0.0093  0.7567  0.3071     0.0926
+    top2_mean                1  0.00322   0.0889  0.0000  -0.0102  0.7510  0.3046     0.0944
+    quantile_0.99            1  0.00467   0.0861  0.0048  -0.0130  0.7490  0.3021     0.0843
+    count_above_bq999        1  0.00272   0.0778  0.0048  -0.0213  0.7011  0.2809     0.0778
+    quantile_0.95            1  0.00506   0.0583  0.0028  -0.0407  0.7490  0.2834     0.0574
+    quantile_0.90            1  0.00434   0.0500  0.0000  -0.0491  0.7069  0.2640     0.0500
+    frac_above_bq99          1  0.00812   0.0472  0.0000  -0.0519  0.7241  0.2678     0.0296
+    quantile_0.75            1  0.00795   0.0444  0.0000  -0.0546  0.6935  0.2559     0.0444
+    quantile_0.50            1  0.03686   0.0361  0.0000  -0.0630  0.6245  0.2278     0.0352
+    mean                     1  0.04625   0.0296  0.0016  -0.0694  0.5805  0.2091     0.0185
+    max_minus_mean           1  0.00000   0.0000  0.0000  -0.0991  0.0019  0.0006     0.0333
+    mean_or_max              2  0.00083   0.0713  0.0016  -0.0278  0.7241  0.2840        n/a
+    count_above_t_tuned      2  0.00339   0.0981  0.0016  -0.0009  0.7375  0.3065        n/a
+  threshold-free on the test split (every benign file is a negative in all three columns):
+    rule                     AUC all AUC plain   AUC dil    AP dil
+    max_minus_mean            0.6863    0.4632    0.7941    0.1739
+    max                       0.8023    0.8851    0.7622    0.2620
+    quantile_1.00             0.8023    0.8851    0.7622    0.2620
+    top1_mean                 0.8023    0.8851    0.7622    0.2620
+    top3_mean                 0.7996    0.8792    0.7611    0.2520
+    top2_mean                 0.7985    0.8808    0.7587    0.2548
+    top5_mean                 0.7941    0.8733    0.7559    0.2206
+    top10_mean                0.7718    0.8556    0.7312    0.1695
+    quantile_0.99             0.7418    0.8777    0.6762    0.2113
+    count_above_bq99          0.7500    0.9072    0.6740    0.1945
+    frac_above_bq99           0.7433    0.9088    0.6633    0.1142
+    count_above_bq999         0.6588    0.8857    0.5491    0.1341
+    quantile_0.95             0.6094    0.8553    0.4905    0.1175
+    quantile_0.90             0.5638    0.8363    0.4321    0.0954
+    quantile_0.75             0.5243    0.7882    0.3967    0.0865
+    quantile_0.50             0.4978    0.7620    0.3701    0.0745
+    mean                      0.4767    0.7579    0.3407    0.0465
+
+====================================================================================================
+PART 2 - THE CHUNK-SIZE SWEEP: does a smaller chunk recover a diluted payload?
+====================================================================================================
+  a smaller chunk means the injected payload is a LARGER FRACTION of the chunk holding it
+
+  diluted recall at budget 0.02, by chunk size
+    rule                        512B
+    max                       0.1157
+    top2_mean                 0.1843
+    top3_mean                 0.2417
+    top5_mean                 0.3657
+    top10_mean                0.3546
+    quantile_0.99             0.1713
+    count_above_bq99          0.1722
+    mean                      0.0324
+    mean_or_max               0.1056
+    count_above_t_tuned       0.1787
+
+  diluted recall at budget 0.01, by chunk size
+    rule                        512B
+    max                       0.1028
+    top2_mean                 0.1065
+    top3_mean                 0.1620
+    top5_mean                 0.1824
+    top10_mean                0.2194
+    quantile_0.99             0.1111
+    count_above_bq99          0.1722
+    mean                      0.0306
+    mean_or_max               0.0713
+    count_above_t_tuned       0.0991
+
+  diluted recall at budget 0.005, by chunk size
+    rule                        512B
+    max                       0.0991
+    top2_mean                 0.0889
+    top3_mean                 0.0898
+    top5_mean                 0.1194
+    top10_mean                0.1148
+    quantile_0.99             0.0861
+    count_above_bq99          0.1083
+    mean                      0.0296
+    mean_or_max               0.0713
+    count_above_t_tuned       0.0981
+
+  threshold-free ROC AUC on DILUTED positives, by chunk size
+    rule                        512B
+    max                       0.7622
+    top2_mean                 0.7587
+    top3_mean                 0.7611
+    top5_mean                 0.7559
+    top10_mean                0.7312
+    quantile_0.99             0.6762
+    count_above_bq99          0.6740
+    mean                      0.3407
+
+  cost: chunks per test file, and seconds per seed
+       512B       24.2 chunks/file   truncated test files: 0
+
+====================================================================================================
+PART 3 - THE LEARNED COMBINER (calibration-fitted, test-evaluated)
+====================================================================================================
+  it has more free parameters than any threshold rule, so the PERMUTED-LABEL control beside each number is what that parameter count buys by chance
+
+  chunk size 512B  [all_features]  solver newton, 9 free parameters vs ONE for a threshold rule
+    standardised weight per feature (mean over seeds):
+      mean                1.2830  (sd 0.0158)
+      max                 0.5339  (sd 0.0143)
+      top3_mean          -0.0088  (sd 0.0149)   <- driven to ~zero
+      q90                -0.4316  (sd 0.0061)
+      count_above_t       0.0546  (sd 0.0134)
+      n_chunks           -0.8395  (sd 0.0045)
+      max_minus_mean     -0.5831  (sd 0.0095)
+      log_size            3.5626  (sd 0.0144)
+    budget 0.02: fpr 0.13281  diluted recall 0.8019  vs max +0.6861   | PERMUTED-LABEL control: 0.1332
+    budget 0.01: fpr 0.10968  diluted recall 0.7167  vs max +0.6139   | PERMUTED-LABEL control: 0.0923
+    budget 0.005: fpr 0.10185  diluted recall 0.6954  vs max +0.5963   | PERMUTED-LABEL control: 0.0595
+    diluted ROC AUC 0.9192   | PERMUTED-LABEL control 0.4675
+
+  chunk size 512B  [no_size_features]  solver newton, 7 free parameters vs ONE for a threshold rule
+    standardised weight per feature (mean over seeds):
+      mean               -0.0434  (sd 0.0075)   <- driven to ~zero
+      max                -0.1332  (sd 0.0054)
+      top3_mean           1.5860  (sd 0.0134)
+      q90                -1.1761  (sd 0.0089)
+      count_above_t       2.5769  (sd 0.0250)
+      max_minus_mean     -0.0685  (sd 0.0057)
+    budget 0.02: fpr 0.00017  diluted recall 0.0361  vs max -0.0796   | PERMUTED-LABEL control: 0.0229
+    budget 0.01: fpr 0.00000  diluted recall 0.0361  vs max -0.0667   | PERMUTED-LABEL control: 0.0170
+    budget 0.005: fpr 0.00000  diluted recall 0.0361  vs max -0.0630   | PERMUTED-LABEL control: 0.0146
+    diluted ROC AUC 0.8863   | PERMUTED-LABEL control 0.4886
+
+====================================================================================================
+THE ANSWER
+====================================================================================================
+  SOMETHING BEAT MAX on diluted recall at equal parameter cost: 15 (rule, chunk size, budget) combination(s).
+    top5_mean                512B budget   0.02  0.3657 vs max 0.1157  gain +0.2500 (seed sd 0.0127)
+    top10_mean               512B budget   0.02  0.3546 vs max 0.1157  gain +0.2389 (seed sd 0.0255)
+    top3_mean                512B budget   0.02  0.2417 vs max 0.1157  gain +0.1259 (seed sd 0.0058)
+    top10_mean               512B budget   0.01  0.2194 vs max 0.1028  gain +0.1167 (seed sd 0.0100)
+    top5_mean                512B budget   0.01  0.1824 vs max 0.1028  gain +0.0796 (seed sd 0.0089)
+    count_above_bq99         512B budget   0.01  0.1722 vs max 0.1028  gain +0.0694 (seed sd 0.0000)
+    top2_mean                512B budget   0.02  0.1843 vs max 0.1157  gain +0.0685 (seed sd 0.0042)
+    top3_mean                512B budget   0.01  0.1620 vs max 0.1028  gain +0.0593 (seed sd 0.0058)
+    count_above_bq99         512B budget   0.02  0.1722 vs max 0.1157  gain +0.0565 (seed sd 0.0058)
+    quantile_0.99            512B budget   0.02  0.1713 vs max 0.1157  gain +0.0556 (seed sd 0.0073)
+    top5_mean                512B budget  0.005  0.1194 vs max 0.0991  gain +0.0204 (seed sd 0.0016)
+    top10_mean               512B budget  0.005  0.1148 vs max 0.0991  gain +0.0157 (seed sd 0.0352)
+  of those, 14 have a gain larger than its own seed-to-seed sd, and 1 of those also spend no more test FPR than max (within 10%) - i.e. they are not just a looser operating point.
+    SURVIVES BOTH: top2_mean              512B budget   0.01  gain +0.0037  test fpr 0.00600 vs max 0.00561
+  smaller chunks:
+    budget 0.02: diluted recall by size 512B=0.1157   best size 512B
+    budget 0.01: diluted recall by size 512B=0.1028   best size 512B
+    budget 0.005: diluted recall by size 512B=0.0991   best size 512B
+    max's diluted ROC AUC by size: 512B=0.7622
+
+  wrote results/aggregation_family_family512.json and results/aggregation_scores_family512.jsonl
+  total 0.0s

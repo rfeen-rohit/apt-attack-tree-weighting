@@ -1,0 +1,64 @@
+{
+  "status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+  "why_this_file_exists": "common/bridge.json binds T1190's provenance groups to T1021's SYNTHETIC host names (WEB01, WEB00, WEB02, SRV000). Those strings do not occur in the LANL authentication log, whose hosts are of the form C####, so with that file no anchor can ever match when T1021 runs on real data: every anchored result in the repository was therefore either on synthetic auth data or on real auth data with anchors synthesised inside the kit. This file is the same set of bindings re-pointed at REAL LANL hosts, so link A2 can be exercised on real data with the real red-team labels. It does not make the binding real - the corpora still share no entity and no clock - it makes it runnable, and keeps each binding's basis attached.",
+  "clock_note": "The PHP corpus has no clock at all and LANL counts seconds from its own start, so the validity window below is DECLARED to be the whole consuming window [725488, 796114]. The window is therefore NOT a test in this link: it neither rules an anchor in nor out. It is declared from the window boundary and not from any red-team timestamp, so the window itself leaks no label.",
+  "ground_truth_leak_note": "ONE binding is ground_truth_derived: shell_johntroony -> C17693. C17693 is the host the LANL red team actually moved from, taken from the published redteam.txt labels, and binding stage 2's strongest true detection to it is what lets link A2 carry a true-origin anchor at all. Any gain attributed to that binding is a CEILING, not a result. The other three bindings name hosts that were never a red-team source, so they measure the cost of acting on a foothold detection that is wrong, and one of them carries a genuine stage-2 false positive.",
+  "bindings": [
+    {
+      "link": "A2",
+      "from_kit": "T1190",
+      "from_subject_kind": "path",
+      "from_subject": "shell_johntroony",
+      "to_kit": "T1021",
+      "to_subject_kind": "host",
+      "to_subject": "C17693",
+      "basis": "SYNTHETIC and ground_truth_derived: the corpus has no host, so one provenance group is treated as one web server. C17693 is the host redteam.txt says the red team really operated from in this window (261 of its 523 logons here are labelled red-team), so this binding is the one that lets link A2 carry a TRUE-origin anchor. Choosing it used the consuming dataset's labels. It is the ceiling, not a finding. shell_johntroony is the group T1190's detector flagged most often (50 of its 70 real anchors) and its files are real web shells.",
+      "to_valid_from": 725488,
+      "to_ttl_seconds": 70626,
+      "to_time_basis": "declared from the consuming window's own boundary, not from any red-team timestamp; the window is vacuous in this link",
+      "note": "the single ground-truth leak in this file."
+    },
+    {
+      "link": "A2",
+      "from_kit": "T1190",
+      "from_subject_kind": "path",
+      "from_subject": "shell_tennc/Godzilla",
+      "to_kit": "T1021",
+      "to_subject_kind": "host",
+      "to_subject": "C1619",
+      "basis": "SYNTHETIC: one provenance group, one web server. C1619 is the busiest source host in this window and was never a red-team source, so an anchor arriving here is a WRONG-ORIGIN anchor: it measures what it costs to act on a foothold detection that names the wrong machine. Picked for logon volume, which is a property of the benign traffic, not of the labels.",
+      "to_valid_from": 725488,
+      "to_ttl_seconds": 70626,
+      "to_time_basis": "declared from the window boundary, as above",
+      "note": "cost control for link A2; not ground_truth_derived."
+    },
+    {
+      "link": "A2",
+      "from_kit": "T1190",
+      "from_subject_kind": "path",
+      "from_subject": "shell_tennc/Behinder",
+      "to_kit": "T1021",
+      "to_subject_kind": "host",
+      "to_subject": "C1115",
+      "basis": "SYNTHETIC: second busiest source host in this window, never a red-team source. A second wrong-origin anchor, so the cost control does not rest on one host.",
+      "to_valid_from": 725488,
+      "to_ttl_seconds": 70626,
+      "to_time_basis": "declared from the window boundary, as above",
+      "note": "cost control for link A2; not ground_truth_derived."
+    },
+    {
+      "link": "A2",
+      "from_kit": "T1190",
+      "from_subject_kind": "path",
+      "from_subject": "benign_drupal",
+      "to_kit": "T1021",
+      "to_subject_kind": "host",
+      "to_subject": "C1798",
+      "basis": "SYNTHETIC: benign_drupal is Drupal core, so every file T1190 flagged there is a FALSE POSITIVE of the stage-2 detector - 6 of its 70 real anchors. Binding it to C1798, an ordinary busy host that was never a red-team source, is what carries a genuine stage-2 false positive into stage 3. Without this entry only correct foothold detections could ever reach the next stage, which would make the cost of the real error rate unmeasurable.",
+      "to_valid_from": 725488,
+      "to_ttl_seconds": 70626,
+      "to_time_basis": "declared from the window boundary, as above",
+      "note": "carries a real stage-2 false positive; not ground_truth_derived."
+    }
+  ]
+}

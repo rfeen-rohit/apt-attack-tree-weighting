@@ -1,0 +1,27 @@
+{
+  "source": "T1486_sessions/results/anchors_a4_links.jsonl",
+  "out": "T1070_logchain/results/anchors_a4_realbound.jsonl",
+  "bridge": "common/bridge_real.json",
+  "link": "A4",
+  "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+  "reason_emitter_not_rerun": "WARNING: the only T1486 run that emitted an A4 anchor is tag 'links', whose own config is payload_model=synthetic, seeds=1, concurrency=[2], duration=20s, negative_runs=20, and -- critically -- anchor_confidence=0.9 HAND-SET with emitter_operating_point=null. So this anchor's confidence descends from an asserted input, not a measured one, and it is NOT from the real RanSMAP traces. Under --payload-model ransmap the same detector computes LR+=1.16e-08 and anchors.py REFUSES to build an anchor at all. Re-run stage 4 with --payload-model ransmap --emitter-operating-point before any claim that the chain's confidences are all measured.",
+  "anchors_in": 1,
+  "anchors_written": 1,
+  "skipped": [],
+  "subjects_out": [
+    "fs03vuln.offsec.lan"
+  ],
+  "confidences_out": [
+    0.698171
+  ],
+  "per_subject": {
+    "fs03vuln.offsec.lan <- WKS-199": 1
+  },
+  "priors_in": [
+    0.01
+  ],
+  "consumer_prior": 0.01,
+  "prior_mismatch_warning": null,
+  "confidence_is_upper_bound_count": 1,
+  "honesty": "Every anchor written here carries evidence.rebound_from naming the subject it used to have and the basis of the new binding. The detection is the original measurement; the subject identification is declared."
+}

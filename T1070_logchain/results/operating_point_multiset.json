@@ -1,0 +1,79 @@
+{
+  "detector": "T1070 content compare",
+  "effective_fpr": 0.00033632286995515697,
+  "fpr": 0.0,
+  "lr_plus": 2973.333333333333,
+  "n_neg": 8920,
+  "n_pos": 36,
+  "provenance": {
+    "clear_record_source": "ID104-1102-Event log cleared.evtx",
+    "collision_rate_requested": null,
+    "observed_collision_rate_per_run": [
+      0.25308,
+      0.262333,
+      0.246584
+    ],
+    "observed_surplus_colliding_records_per_run": [
+      760,
+      787,
+      740
+    ],
+    "pooled_population_records": 1080,
+    "records_per_run": 3000,
+    "records_per_source_file": {
+      "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx": 45,
+      "ID4674,5142-Mimikatz print spool privileges requested.evtx": 4,
+      "ID4674,6416 New external device connected (PrintNightmare).evtx": 6,
+      "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx": 30,
+      "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx": 12,
+      "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx": 96,
+      "ID4688-4648 Lateral movement with net use.evtx": 2,
+      "ID4688-Network share manipulation via commandline.evtx": 2,
+      "ID4720,4698-Fortinet APT group abuse on Windows.evtx": 3,
+      "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx": 17,
+      "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx": 40,
+      "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx": 64,
+      "ID5140-ADMIN$ share connection with Golden ticket.evtx": 2,
+      "ID5142- New file share created.evtx": 4,
+      "ID5142-5143-Mimispool print share created and modified.evtx": 2,
+      "ID5145-4624-DonPAPI full extraction.evtx": 749,
+      "ID5145-remote shell execution via SMB admin share.evtx": 2
+    },
+    "seeds": 3,
+    "set_vs_multiset_on_selective_renumbered": {
+      "multiset_recall": 1.0,
+      "multiset_true_positives": 36,
+      "not_exercised": false,
+      "records_removed": 36,
+      "removals_invisible_to_set_comparison": 16,
+      "removals_no_comparison_can_see": 0,
+      "runs": 3,
+      "set_alerted_in_runs": "3/3",
+      "set_recall": 0.555556,
+      "set_true_positives": 20
+    },
+    "source": "real",
+    "source_files": [
+      "ID4688,4697,5140-5145 PSexec remote execution + admin share.evtx",
+      "ID4688-4648 Lateral movement with net use.evtx",
+      "ID4688-Network share manipulation via commandline.evtx",
+      "ID5140-ADMIN$ share connection with Golden ticket.evtx",
+      "ID5142- New file share created.evtx",
+      "ID5142-5143-Mimispool print share created and modified.evtx",
+      "ID5145-remote shell execution via SMB admin share.evtx",
+      "ID4624,4688,5140,5145-Eternal Romance - MS17_010_psexec (GLOBAL).evtx",
+      "ID4688,4698,4699,5145,4624-ATexec remote trask creation (GLOBAL).evtx",
+      "ID4688,5140,5145-WMIexec execution via SMB (GLOBAL).evtx",
+      "ID5140-5145,4688,4697-Encrypted payload deployed with service over SMB (GLOBAL).evtx",
+      "ID5145-4624-DonPAPI full extraction.evtx",
+      "ID47x,4661-4662,5136,4688,4697-SAM the admin (CVE-2021-42287).evtx",
+      "ID4742,4935,4662,4661,5137-DCshadow attack (GLOBAL) failed.evtx",
+      "ID4674,5142-Mimikatz print spool privileges requested.evtx",
+      "ID4674,6416 New external device connected (PrintNightmare).evtx",
+      "ID4720,4698-Fortinet APT group abuse on Windows.evtx"
+    ],
+    "source_note": "the log is sampled by loggen.build_log() from real Windows Security records in the EVTX-to-MITRE-Attack corpus (CC0). Same-millisecond groups are emitted whole on one synthetic timestamp, so the corpus's natural duplicates survive; --collision-rate is unused and the collision rate is measured. clear_whole_log uses the corpus's real 1102."
+  },
+  "threshold": null,
+  "tpr": 1.0
+}

@@ -1,0 +1,49 @@
+# Python / editors / OS
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+*.swp
+*.bak*
+
+# Downloaded third-party datasets (fetch locally via ./fetch_data.sh)
+_shared_data/
+
+# T1593 live decoy secrets, credentials, and raw logs (never commit)
+T1593_decoys/decoys*.json
+T1593_decoys/publish_me_config.yml
+T1593_decoys/logs/events.jsonl
+T1593_decoys/logs/selftest_events.jsonl
+T1593_decoys/results/graded.json
+T1593_decoys/results/graded*_events.jsonl
+
+# T1190 raw web-shell corpora and huge per-file score dumps
+T1190_aggregation/data/raw/
+T1190_aggregation/data/dilution/
+T1190_aggregation/data/index.jsonl
+T1190_aggregation/data/dilution.jsonl
+T1190_aggregation/results/scores_*.jsonl
+T1190_aggregation/results/aggregation_scores_*.jsonl
+
+# T1021 large LANL logon streams and checkpoints
+T1021_anchor/data/auth*.jsonl
+T1021_anchor/data/.lanl_progress.json
+T1021_anchor/results/logons_*.jsonl
+
+# T1486 RanSMAP-derived profiles (CC BY-ND 4.0) and large per-block dumps
+T1486_sessions/data/entropy_profiles.json
+T1486_sessions/data/mix_histograms.json.gz
+T1486_sessions/results/chisquare_blocks_*.jsonl
+T1486_sessions/results/overwrite_features_*.jsonl
+T1486_sessions/results/windows_*.jsonl
+
+# T1070 large per-seed resampled event logs
+T1070_logchain/results/records_*.jsonl
+
+# Chain logs & runtime state
+chain/chain_real_*.log
+tools/chain_results/state_*.json
+tools/chain_logs/

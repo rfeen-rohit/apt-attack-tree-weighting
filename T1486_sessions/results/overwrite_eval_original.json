@@ -1,0 +1,432 @@
+{
+ "n_runs": 1439,
+ "n_pos": 719,
+ "n_neg": 720,
+ "skipped": [
+  {
+   "run": "celeron-gen6/ddr4-2133-16g/LockBit/LockBit-20221006_16-38-01",
+   "why": "FileNotFoundError: ata_read.csv/.zip missing"
+  }
+ ],
+ "constants": {
+  "H_ENTROPY": 0.9375,
+  "READ_WINDOW_S": 10.0,
+  "ALARM_WINDOW_S": 10,
+  "MIN_HIGH_PER_WINDOW": 256,
+  "fixed": "2026-10-28"
+ },
+ "protocol": "T1486 stage-4 detector on REAL RanSMAP traces: high-entropy in-place overwrite.\n\nThis is SSD-Insider's signal (Baek et al., ICDCS 2018: \"an overwrite is a write to\nan LBA that was read within the time window\"; FlashGuard, Huang et al., CCS 2017,\nrelies on the same read-then-overwrite behaviour), restricted here to writes whose\nRanSMAP entropy is >= 0.9375 (7.5 bits). It is NOT a new detector; what this kit\nadds is the measurement on RanSMAP against encryption, compression and wiping\nnegatives, and the hand-off of a measured operating point to link A4.\n\nSubcommands (run from T1486_sessions/):\n\n  extract  --split original|mix   per-run features + per-second series, resumable\n  evaluate                        LOAO / LOCO / STRICT on original, both rules\n  freeze                          fit both thresholds on ALL of original and write\n                                  results/overwrite_frozen.json BEFORE mix is seen\n  mix                             apply the frozen thresholds to dataset/mix\n  emit                            write the measured operating point and A4 anchors\n\nRules (fixed 28 Oct, before any windowed or mix result was seen)\n\n  R_share   run level. share = high-entropy writes landing on an LBA read EARLIER in\n            the run / all high-entropy writes. Flag if share > t (midpoint of class\n            medians on the training fold). Needs the whole run; reported for\n            continuity with RESULTS_ORIGINAL_1440.md.\n  R_win     online. Every second s, OW10(s) = number of high-entropy writes in\n            (s-10, s] whose LBA was read at most READ_WINDOW_S = 10 s before the\n            write. Alarm at the first s with OW10(s) >= t. t is the GEOMETRIC\n            midpoint of the class medians of each run's max OW10 on the training\n            fold (counts span orders of magnitude, so the arithmetic midpoint would\n            be set by the largest runs).\n            RESULT 28 Oct: FAILED on original (LOAO LR+ 1.7). AESCrypt, Zip and\n            SDelete write so much that they produce thousands of incidental\n            overwrites per window; a COUNT does not normalise for volume.\n\n  R_winshare  POST HOC, added after R_win failed and before any mix data existed.\n            Every second s, over (s-10, s]: high = high-entropy writes, ow = those\n            whose LBA was read at most 10 s earlier. Alarm at the first s with\n            high >= MIN_HIGH_PER_WINDOW (256 blocks = 1 MiB, the constant\n            extract_features.py already used for `sustain`) and ow/high >= t. t is the\n            midpoint of class medians of each run's maximum windowed share on the\n            training fold. Because it was designed after seeing original, its only\n            untainted test is `mix`, with t frozen first. It is the online form of\n            R_share and, if it holds on mix, the one whose operating point feeds A4.\n\nLabels: ransomware = Conti, Darkside, LockBit, REvil, Ryuk, WannaCry; every other\napplication is negative, AESCrypt, Zip and SDelete included. Unit of\ngeneralisation: the application. In `mix` every run contains ransomware, so mix\nmeasures recall under concurrent benign load only; FPR comes from `original`.\n",
+ "rules": {
+  "R_share": {
+   "LOAO": {
+    "tpr": 0.9972183588317107,
+    "fpr": 0.0,
+    "effective_fpr": 0.004166666666666667,
+    "lr_plus": 239.33240611961057,
+    "lr_plus_refused": null,
+    "fpr_is_floored": true,
+    "confidence_is_lower_bound": true,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 0.49646550538833994,
+     "max": 0.49949324173562376
+    },
+    "detector": "T1486 R_share (LOAO, held-out)",
+    "tp": 717,
+    "fn": 2,
+    "fp": 0,
+    "tn": 720,
+    "confidence_at_prior_0.01": 0.7073883606496726,
+    "per_app_flagged": {
+     "AESCrypt": "0/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "0/120",
+     "LockBit": "119/119",
+     "Office": "0/120",
+     "REvil": "120/120",
+     "Ryuk": "119/120",
+     "SDelete": "0/120",
+     "WannaCry": "119/120",
+     "Zip": "0/120"
+    }
+   },
+   "LOCO": {
+    "tpr": 0.9972183588317107,
+    "fpr": 0.0,
+    "effective_fpr": 0.004166666666666667,
+    "lr_plus": 239.33240611961057,
+    "lr_plus_refused": null,
+    "fpr_is_floored": true,
+    "confidence_is_lower_bound": true,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 0.4982937640791885,
+     "max": 0.4986746045214972
+    },
+    "detector": "T1486 R_share (LOCO, held-out)",
+    "tp": 717,
+    "fn": 2,
+    "fp": 0,
+    "tn": 720,
+    "confidence_at_prior_0.01": 0.7073883606496726,
+    "per_app_flagged": {
+     "AESCrypt": "0/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "0/120",
+     "LockBit": "119/119",
+     "Office": "0/120",
+     "REvil": "120/120",
+     "Ryuk": "119/120",
+     "SDelete": "0/120",
+     "WannaCry": "119/120",
+     "Zip": "0/120"
+    }
+   },
+   "STRICT": {
+    "tpr": 0.9972183588317107,
+    "fpr": 0.0,
+    "effective_fpr": 0.004166666666666667,
+    "lr_plus": 239.33240611961057,
+    "lr_plus_refused": null,
+    "fpr_is_floored": true,
+    "confidence_is_lower_bound": true,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 0.4960007890182698,
+     "max": 0.5000788631546493
+    },
+    "detector": "T1486 R_share (STRICT, held-out)",
+    "tp": 717,
+    "fn": 2,
+    "fp": 0,
+    "tn": 720,
+    "confidence_at_prior_0.01": 0.7073883606496726,
+    "per_app_flagged": {
+     "AESCrypt": "0/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "0/120",
+     "LockBit": "119/119",
+     "Office": "0/120",
+     "REvil": "120/120",
+     "Ryuk": "119/120",
+     "SDelete": "0/120",
+     "WannaCry": "119/120",
+     "Zip": "0/120"
+    }
+   }
+  },
+  "R_win": {
+   "LOAO": {
+    "tpr": 0.7760778859527121,
+    "fpr": 0.4583333333333333,
+    "effective_fpr": 0.4583333333333333,
+    "lr_plus": 1.6932608420786446,
+    "lr_plus_refused": null,
+    "fpr_is_floored": false,
+    "confidence_is_lower_bound": false,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 880.6648057007842,
+     "max": 3893.5045909822684
+    },
+    "detector": "T1486 R_win (LOAO, held-out)",
+    "tp": 558,
+    "fn": 161,
+    "fp": 330,
+    "tn": 390,
+    "confidence_at_prior_0.01": 0.01681602947325596,
+    "per_app_flagged": {
+     "AESCrypt": "92/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "0/120",
+     "LockBit": "49/119",
+     "Office": "0/120",
+     "REvil": "119/120",
+     "Ryuk": "31/120",
+     "SDelete": "120/120",
+     "WannaCry": "119/120",
+     "Zip": "118/120"
+    },
+    "latency_s_from_run_start": {
+     "median": 33.0,
+     "max": 230
+    },
+    "latency_s_from_first_overwrite": {
+     "median": 7.0,
+     "p90": 116,
+     "max": 202
+    },
+    "high_entropy_MiB_written_before_alarm": {
+     "median": 13.345703125,
+     "p90": 92.83203125,
+     "max": 1122.4921875,
+     "note": "all high-entropy writes in the run up to the alarm second, so an upper bound on what was encrypted before the alarm"
+    }
+   },
+   "LOCO": {
+    "tpr": 0.7816411682892906,
+    "fpr": 0.18611111111111112,
+    "effective_fpr": 0.18611111111111112,
+    "lr_plus": 4.199862993793204,
+    "lr_plus_refused": null,
+    "fpr_is_floored": false,
+    "confidence_is_lower_bound": false,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 2174.339209967019,
+     "max": 2247.300936679376
+    },
+    "detector": "T1486 R_win (LOCO, held-out)",
+    "tp": 562,
+    "fn": 157,
+    "fp": 134,
+    "tn": 586,
+    "confidence_at_prior_0.01": 0.0406964008667899,
+    "per_app_flagged": {
+     "AESCrypt": "24/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "1/120",
+     "LockBit": "52/119",
+     "Office": "0/120",
+     "REvil": "119/120",
+     "Ryuk": "32/120",
+     "SDelete": "42/120",
+     "WannaCry": "119/120",
+     "Zip": "67/120"
+    },
+    "latency_s_from_run_start": {
+     "median": 33.0,
+     "max": 229
+    },
+    "latency_s_from_first_overwrite": {
+     "median": 7.0,
+     "p90": 116,
+     "max": 201
+    },
+    "high_entropy_MiB_written_before_alarm": {
+     "median": 13.802734375,
+     "p90": 92.83203125,
+     "max": 353.953125,
+     "note": "all high-entropy writes in the run up to the alarm second, so an upper bound on what was encrypted before the alarm"
+    }
+   },
+   "STRICT": {
+    "tpr": 0.7760778859527121,
+    "fpr": 0.4638888888888889,
+    "effective_fpr": 0.4638888888888889,
+    "lr_plus": 1.6729822691196188,
+    "lr_plus_refused": null,
+    "fpr_is_floored": false,
+    "confidence_is_lower_bound": false,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 828.7463423750357,
+     "max": 4060.142854629625
+    },
+    "detector": "T1486 R_win (STRICT, held-out)",
+    "tp": 558,
+    "fn": 161,
+    "fp": 334,
+    "tn": 386,
+    "confidence_at_prior_0.01": 0.016617986587974445,
+    "per_app_flagged": {
+     "AESCrypt": "96/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "0/120",
+     "LockBit": "49/119",
+     "Office": "0/120",
+     "REvil": "119/120",
+     "Ryuk": "31/120",
+     "SDelete": "120/120",
+     "WannaCry": "119/120",
+     "Zip": "118/120"
+    },
+    "latency_s_from_run_start": {
+     "median": 32.0,
+     "max": 229
+    },
+    "latency_s_from_first_overwrite": {
+     "median": 7.0,
+     "p90": 118,
+     "max": 201
+    },
+    "high_entropy_MiB_written_before_alarm": {
+     "median": 13.23046875,
+     "p90": 91.5,
+     "max": 322.97265625,
+     "note": "all high-entropy writes in the run up to the alarm second, so an upper bound on what was encrypted before the alarm"
+    }
+   }
+  },
+  "R_winshare": {
+   "LOAO": {
+    "tpr": 0.8150208623087621,
+    "fpr": 0.009722222222222222,
+    "effective_fpr": 0.009722222222222222,
+    "lr_plus": 83.8307172660441,
+    "lr_plus_refused": null,
+    "fpr_is_floored": false,
+    "confidence_is_lower_bound": false,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 0.4754578033994076,
+     "max": 0.5319584140929977
+    },
+    "detector": "T1486 R_winshare (LOAO, held-out)",
+    "tp": 586,
+    "fn": 133,
+    "fp": 7,
+    "tn": 713,
+    "confidence_at_prior_0.01": 0.4585154973934646,
+    "per_app_flagged": {
+     "AESCrypt": "1/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "2/120",
+     "LockBit": "117/119",
+     "Office": "0/120",
+     "REvil": "119/120",
+     "Ryuk": "24/120",
+     "SDelete": "0/120",
+     "WannaCry": "86/120",
+     "Zip": "4/120"
+    },
+    "latency_s_from_run_start": {
+     "median": 29.0,
+     "max": 159
+    },
+    "latency_s_from_first_overwrite": {
+     "median": 3.0,
+     "p90": 111,
+     "max": 156
+    },
+    "high_entropy_MiB_written_before_alarm": {
+     "median": 1.939453125,
+     "p90": 295.828125,
+     "max": 4752.76171875,
+     "note": "all high-entropy writes in the run up to the alarm second, so an upper bound on what was encrypted before the alarm"
+    }
+   },
+   "LOCO": {
+    "tpr": 0.8358831710709318,
+    "fpr": 0.008333333333333333,
+    "effective_fpr": 0.008333333333333333,
+    "lr_plus": 100.30598052851181,
+    "lr_plus_refused": null,
+    "fpr_is_floored": false,
+    "confidence_is_lower_bound": false,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 0.5093416916264394,
+     "max": 0.5141871774557701
+    },
+    "detector": "T1486 R_winshare (LOCO, held-out)",
+    "tp": 601,
+    "fn": 118,
+    "fp": 6,
+    "tn": 714,
+    "confidence_at_prior_0.01": 0.5032763204722925,
+    "per_app_flagged": {
+     "AESCrypt": "1/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "2/120",
+     "LockBit": "118/119",
+     "Office": "0/120",
+     "REvil": "119/120",
+     "Ryuk": "24/120",
+     "SDelete": "0/120",
+     "WannaCry": "100/120",
+     "Zip": "3/120"
+    },
+    "latency_s_from_run_start": {
+     "median": 29,
+     "max": 163
+    },
+    "latency_s_from_first_overwrite": {
+     "median": 4,
+     "p90": 110,
+     "max": 160
+    },
+    "high_entropy_MiB_written_before_alarm": {
+     "median": 1.98046875,
+     "p90": 327.59375,
+     "max": 5056.54296875,
+     "note": "all high-entropy writes in the run up to the alarm second, so an upper bound on what was encrypted before the alarm"
+    }
+   },
+   "STRICT": {
+    "tpr": 0.8178025034770514,
+    "fpr": 0.008333333333333333,
+    "effective_fpr": 0.008333333333333333,
+    "lr_plus": 98.13630041724618,
+    "lr_plus_refused": null,
+    "fpr_is_floored": false,
+    "confidence_is_lower_bound": false,
+    "n_pos": 719,
+    "n_neg": 720,
+    "threshold": {
+     "min": 0.4582219520460197,
+     "max": 0.5300463257369401
+    },
+    "detector": "T1486 R_winshare (STRICT, held-out)",
+    "tp": 588,
+    "fn": 131,
+    "fp": 6,
+    "tn": 714,
+    "confidence_at_prior_0.01": 0.4978093847228396,
+    "per_app_flagged": {
+     "AESCrypt": "1/120",
+     "Conti": "120/120",
+     "Darkside": "120/120",
+     "Firefox": "0/120",
+     "Idle": "2/120",
+     "LockBit": "118/119",
+     "Office": "0/120",
+     "REvil": "119/120",
+     "Ryuk": "24/120",
+     "SDelete": "0/120",
+     "WannaCry": "87/120",
+     "Zip": "3/120"
+    },
+    "latency_s_from_run_start": {
+     "median": 29.0,
+     "max": 159
+    },
+    "latency_s_from_first_overwrite": {
+     "median": 3.0,
+     "p90": 111,
+     "max": 156
+    },
+    "high_entropy_MiB_written_before_alarm": {
+     "median": 1.939453125,
+     "p90": 303.52734375,
+     "max": 4752.76171875,
+     "note": "all high-entropy writes in the run up to the alarm second, so an upper bound on what was encrypted before the alarm"
+    }
+   }
+  }
+ }
+}

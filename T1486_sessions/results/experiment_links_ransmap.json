@@ -1,0 +1,4195 @@
+{
+  "config": {
+    "seeds": 1,
+    "seed_base": 42,
+    "negative_runs": 20,
+    "duration": 20.0,
+    "concurrency": [
+      2
+    ],
+    "intermittent": false,
+    "content_agg": "mean",
+    "payload_model": "ransmap",
+    "tag": "links_ransmap",
+    "anchor_mode": [
+      "none",
+      "true",
+      "wrong"
+    ],
+    "anchor_ttl": 600.0,
+    "anchor_confidence": 0.9,
+    "emitter_operating_point": null,
+    "prior": 0.01,
+    "anchor_min_confidence": 0.5,
+    "anchor_file": null,
+    "anchors_out": null,
+    "no_anchors_out": false,
+    "bridge": null,
+    "no_bridge": false
+  },
+  "payload_model": "ransmap",
+  "payload_model_detail": {
+    "payload_model": "ransmap",
+    "profiles_file": "T1486_sessions/data/entropy_profiles.json",
+    "pool_size": 256,
+    "pool_seed": 20240229,
+    "session_class_map": {
+      "office": "Office",
+      "bulk_copy": "benign",
+      "archive": "Zip",
+      "ransomware": "ransomware"
+    },
+    "block_bytes": 4096,
+    "label_source": "original_runs",
+    "is_ground_truth": true,
+    "pool_stats": {
+      "office": {
+        "profile": "Office",
+        "pool": 256,
+        "blocks_needing_exact_construction": 0,
+        "mean_abs_entropy_error": 0.001956906581021968,
+        "max_abs_entropy_error": 0.004969913581916008,
+        "realised_entropy_mean": 0.4184196393956058,
+        "chi_square_mean": 294034.19580078125,
+        "chi_square_min": 234.125,
+        "chi_square_max": 1044480.0
+      },
+      "bulk_copy": {
+        "profile": "benign",
+        "pool": 256,
+        "blocks_needing_exact_construction": 0,
+        "mean_abs_entropy_error": 0.0018921880804562783,
+        "max_abs_entropy_error": 0.00499711704851713,
+        "realised_entropy_mean": 0.8722095825497965,
+        "chi_square_mean": 83657.35107421875,
+        "chi_square_min": 233.0,
+        "chi_square_max": 1044480.0
+      },
+      "ransomware": {
+        "profile": "ransomware",
+        "pool": 256,
+        "blocks_needing_exact_construction": 0,
+        "mean_abs_entropy_error": 0.0020619721926845636,
+        "max_abs_entropy_error": 0.004996557503249677,
+        "realised_entropy_mean": 0.7471137970005755,
+        "chi_square_mean": 98847.73828125,
+        "chi_square_min": 239.375,
+        "chi_square_max": 1044480.0
+      }
+    },
+    "caveat": "entropy is drawn from measured RanSMAP blocks; chi-square is NOT measured data - see provenance.chi_square_caveat",
+    "content_seed": 5919145,
+    "stream_equivalence": "the run rng is consumed exactly as the synthetic model consumes it, so both payload models produce the same operation stream for a given seed and differ only in the bytes written"
+  },
+  "anchor_grid": [
+    0.0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "anchors": {
+    "n": 22,
+    "by_link": {
+      "A3": 22
+    },
+    "subjects": [
+      [
+        "session",
+        "WKS-100\\user0"
+      ],
+      [
+        "session",
+        "WKS-101\\user1"
+      ],
+      [
+        "session",
+        "WKS-199\\svc_backup"
+      ]
+    ],
+    "confidence_min": 0.9,
+    "confidence_max": 0.9,
+    "malformed_lines": 0
+  },
+  "runs": [
+    {
+      "seed": 42,
+      "benign_sessions": 2,
+      "ransomware_present": true,
+      "n_ops": 711,
+      "ransomware_onset_s": 9.558137373014702,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": true,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          },
+          "detection_latency_s": null
+        },
+        "true": {
+          "anchor_subject": "WKS-199\\svc_backup",
+          "anchor_subject_kind": "ransomware",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": true,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          },
+          "detection_latency_s": null
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": true,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          },
+          "detection_latency_s": null
+        }
+      }
+    },
+    {
+      "seed": 42,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 507,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 374,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": false,
+            "true_positive": false,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": false,
+            "true_positive": false,
+            "false_positive": false,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": false,
+            "true_positive": false,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": false,
+            "true_positive": false,
+            "false_positive": false,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-101\\user1",
+          "anchor_subject_kind": "bulk_copy",
+          "server": {
+            "granularity": "server",
+            "alerted": false,
+            "true_positive": false,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 483,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 429,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 373,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 450,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 48,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 492,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 49,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 384,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-101\\user1",
+          "anchor_subject_kind": "bulk_copy",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 50,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 385,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": false,
+            "true_positive": false,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": false,
+            "true_positive": false,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": false,
+            "true_positive": false,
+            "false_positive": false,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 51,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 421,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 52,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 401,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 53,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 411,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 54,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 368,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 55,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 479,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 56,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 413,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 57,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 428,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-101\\user1",
+          "anchor_subject_kind": "bulk_copy",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 58,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 467,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 59,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 355,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-101\\user1",
+          "anchor_subject_kind": "bulk_copy",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 60,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 371,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-101\\user1",
+          "anchor_subject_kind": "bulk_copy",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 61,
+      "benign_sessions": 2,
+      "ransomware_present": false,
+      "n_ops": 414,
+      "ransomware_onset_s": null,
+      "modes": {
+        "none": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "true": {
+          "anchor_subject": null,
+          "anchor_subject_kind": null,
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        },
+        "wrong": {
+          "anchor_subject": "WKS-100\\user0",
+          "anchor_subject_kind": "office",
+          "server": {
+            "granularity": "server",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": false,
+            "detected_sessions": [],
+            "false_positive_sessions": []
+          },
+          "anchors_inapplicable": true,
+          "session": {
+            "granularity": "session",
+            "alerted": true,
+            "true_positive": false,
+            "false_positive": true,
+            "identifies_session": true,
+            "detected_sessions": [],
+            "false_positive_sessions": [
+              "WKS-101\\user1"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "2": {
+      "none": {
+        "server": {
+          "run_level_detection_rate": 1.0,
+          "run_level_false_alarm_rate": 0.9,
+          "run_level_detection_rate_ci": {
+            "rate": 1.0,
+            "lo": 0.206549,
+            "hi": 1.0,
+            "k": 1,
+            "n": 1
+          },
+          "run_level_false_alarm_rate_ci": {
+            "rate": 0.9,
+            "lo": 0.698966,
+            "hi": 0.972134,
+            "k": 18,
+            "n": 20
+          },
+          "n_positive_runs": 1,
+          "n_negative_runs": 20
+        },
+        "session": {
+          "run_level_detection_rate": 0.0,
+          "run_level_false_alarm_rate": 0.95,
+          "run_level_detection_rate_ci": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.793451,
+            "k": 0,
+            "n": 1
+          },
+          "run_level_false_alarm_rate_ci": {
+            "rate": 0.95,
+            "lo": 0.763869,
+            "hi": 0.991119,
+            "k": 19,
+            "n": 20
+          },
+          "n_positive_runs": 1,
+          "n_negative_runs": 20
+        },
+        "detection_latency_s": {
+          "mean": null,
+          "sd": 0.0,
+          "n": 0,
+          "measured_from": "the onset of the malicious session, to the close of the window that alerted"
+        },
+        "window_level": {
+          "server": {
+            "n_runs": 21,
+            "n_windows": 397,
+            "n_positive_windows": 10,
+            "n_negative_windows": 387,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.277533,
+              "k": 0,
+              "n": 10
+            },
+            "fpr": {
+              "rate": 0.108527,
+              "lo": 0.081299,
+              "hi": 0.143451,
+              "k": 42,
+              "n": 387
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.083799,
+              "k": 0,
+              "n": 42
+            },
+            "alerts_per_hour": {
+              "rate": 359.998,
+              "lo": 269.591,
+              "hi": 476.118,
+              "alerts": 42,
+              "observed_hours": 0.1167
+            }
+          },
+          "session": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        "anchors_inapplicable_on_server": false
+      },
+      "true": {
+        "server": {
+          "run_level_detection_rate": 1.0,
+          "run_level_false_alarm_rate": 0.9,
+          "run_level_detection_rate_ci": {
+            "rate": 1.0,
+            "lo": 0.206549,
+            "hi": 1.0,
+            "k": 1,
+            "n": 1
+          },
+          "run_level_false_alarm_rate_ci": {
+            "rate": 0.9,
+            "lo": 0.698966,
+            "hi": 0.972134,
+            "k": 18,
+            "n": 20
+          },
+          "n_positive_runs": 1,
+          "n_negative_runs": 20
+        },
+        "session": {
+          "run_level_detection_rate": 0.0,
+          "run_level_false_alarm_rate": 0.95,
+          "run_level_detection_rate_ci": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.793451,
+            "k": 0,
+            "n": 1
+          },
+          "run_level_false_alarm_rate_ci": {
+            "rate": 0.95,
+            "lo": 0.763869,
+            "hi": 0.991119,
+            "k": 19,
+            "n": 20
+          },
+          "n_positive_runs": 1,
+          "n_negative_runs": 20
+        },
+        "detection_latency_s": {
+          "mean": null,
+          "sd": 0.0,
+          "n": 0,
+          "measured_from": "the onset of the malicious session, to the close of the window that alerted"
+        },
+        "window_level": {
+          "server": {
+            "n_runs": 21,
+            "n_windows": 397,
+            "n_positive_windows": 10,
+            "n_negative_windows": 387,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.277533,
+              "k": 0,
+              "n": 10
+            },
+            "fpr": {
+              "rate": 0.108527,
+              "lo": 0.081299,
+              "hi": 0.143451,
+              "k": 42,
+              "n": 387
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.083799,
+              "k": 0,
+              "n": 42
+            },
+            "alerts_per_hour": {
+              "rate": 359.998,
+              "lo": 269.591,
+              "hi": 476.118,
+              "alerts": 42,
+              "observed_hours": 0.1167
+            }
+          },
+          "session": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        "anchors_inapplicable_on_server": true
+      },
+      "wrong": {
+        "server": {
+          "run_level_detection_rate": 1.0,
+          "run_level_false_alarm_rate": 0.9,
+          "run_level_detection_rate_ci": {
+            "rate": 1.0,
+            "lo": 0.206549,
+            "hi": 1.0,
+            "k": 1,
+            "n": 1
+          },
+          "run_level_false_alarm_rate_ci": {
+            "rate": 0.9,
+            "lo": 0.698966,
+            "hi": 0.972134,
+            "k": 18,
+            "n": 20
+          },
+          "n_positive_runs": 1,
+          "n_negative_runs": 20
+        },
+        "session": {
+          "run_level_detection_rate": 0.0,
+          "run_level_false_alarm_rate": 1.0,
+          "run_level_detection_rate_ci": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.793451,
+            "k": 0,
+            "n": 1
+          },
+          "run_level_false_alarm_rate_ci": {
+            "rate": 1.0,
+            "lo": 0.838875,
+            "hi": 1.0,
+            "k": 20,
+            "n": 20
+          },
+          "n_positive_runs": 1,
+          "n_negative_runs": 20
+        },
+        "detection_latency_s": {
+          "mean": null,
+          "sd": 0.0,
+          "n": 0,
+          "measured_from": "the onset of the malicious session, to the close of the window that alerted"
+        },
+        "window_level": {
+          "server": {
+            "n_runs": 21,
+            "n_windows": 397,
+            "n_positive_windows": 10,
+            "n_negative_windows": 387,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.277533,
+              "k": 0,
+              "n": 10
+            },
+            "fpr": {
+              "rate": 0.108527,
+              "lo": 0.081299,
+              "hi": 0.143451,
+              "k": 42,
+              "n": 387
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.083799,
+              "k": 0,
+              "n": 42
+            },
+            "alerts_per_hour": {
+              "rate": 359.998,
+              "lo": 269.591,
+              "hi": 476.118,
+              "alerts": 42,
+              "observed_hours": 0.1167
+            }
+          },
+          "session": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        "anchors_inapplicable_on_server": true
+      }
+    }
+  },
+  "confidence_sweep": {
+    "2": {
+      "none": [
+        {
+          "anchor_min_confidence": 0.0,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.1,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.2,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.3,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.4,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.5,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.6,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.7,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.8,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.9,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 1.0,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        }
+      ],
+      "true": [
+        {
+          "anchor_min_confidence": 0.0,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.1,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.2,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.3,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.4,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.5,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.6,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.7,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.8,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.9,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 1.0,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        }
+      ],
+      "wrong": [
+        {
+          "anchor_min_confidence": 0.0,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.1,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.2,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.3,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.4,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.5,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.6,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.7,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.8,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 0.9,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 1.0,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 1.0,
+              "lo": 0.838875,
+              "hi": 1.0,
+              "k": 20,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.113537,
+              "lo": 0.091932,
+              "hi": 0.13944,
+              "k": 78,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.046938,
+              "k": 0,
+              "n": 78
+            },
+            "alerts_per_hour": {
+              "rate": 668.572,
+              "lo": 541.257,
+              "hi": 821.315,
+              "alerts": 78,
+              "observed_hours": 0.1167
+            }
+          }
+        },
+        {
+          "anchor_min_confidence": 1.0,
+          "session": {
+            "run_level_detection_rate": 0.0,
+            "run_level_false_alarm_rate": 0.95,
+            "run_level_detection_rate_ci": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.793451,
+              "k": 0,
+              "n": 1
+            },
+            "run_level_false_alarm_rate_ci": {
+              "rate": 0.95,
+              "lo": 0.763869,
+              "hi": 0.991119,
+              "k": 19,
+              "n": 20
+            },
+            "n_positive_runs": 1,
+            "n_negative_runs": 20
+          },
+          "window_level": {
+            "n_runs": 21,
+            "n_windows": 698,
+            "n_positive_windows": 11,
+            "n_negative_windows": 687,
+            "tpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.258833,
+              "k": 0,
+              "n": 11
+            },
+            "fpr": {
+              "rate": 0.085881,
+              "lo": 0.067164,
+              "hi": 0.109203,
+              "k": 59,
+              "n": 687
+            },
+            "precision": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.061129,
+              "k": 0,
+              "n": 59
+            },
+            "alerts_per_hour": {
+              "rate": 505.713,
+              "lo": 395.443,
+              "hi": 643.199,
+              "alerts": 59,
+              "observed_hours": 0.1167
+            }
+          }
+        }
+      ]
+    }
+  },
+  "anchor_confidence_source": "asserted: the kit's historical default of 0.9",
+  "emitter_operating_point_path": null,
+  "emitter_operating_point": null,
+  "anchor_prior": 0.01,
+  "anchor_a3_consumed": {
+    "link": "A3",
+    "anchor_file": null,
+    "mode": "synthesised",
+    "n_anchors": 0,
+    "note": ""
+  },
+  "anchor_a4_emitted": {
+    "link": "A4",
+    "emitted": 0,
+    "alerting_sessions": 1,
+    "unbound": 0,
+    "refused": "this detector has LR+ = 1.164e-08, at or below 1: firing is no more likely when the subject IS compromised than when it is not, so it is not evidence and must not become an anchor (tpr=0.0, fpr=0.0858806404657933, n_pos=11, n_neg=687).",
+    "anchors_file": null,
+    "by_subject": {},
+    "unbound_hosts": [],
+    "note": "no usable operating point, so there is no measured confidence to put on an A4 anchor: this detector has LR+ = 1.164e-08, at or below 1: firing is no more likely when the subject IS compromised than when it is not, so it is not evidence and must not become an anchor (tpr=0.0, fpr=0.0858806404657933, n_pos=11, n_neg=687).",
+    "subject_kind_note": "emitted as subject_kind 'host' by splitting the host out of this kit's HOST\\account session key, because link A4's policy requires a host and stage 5 has no session to match on. The session key is in the evidence.",
+    "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+    "bridge_used": true,
+    "bridge_file": "common/bridge.json",
+    "bridge_link": "A4",
+    "bridge_bindings_for_link": [
+      {
+        "from_kit": "T1486",
+        "from_subject_kind": "host",
+        "from_subject": "WKS-199",
+        "to_kit": "T1070",
+        "to_subject_kind": "host",
+        "to_subject": "SRV-APP02",
+        "basis": "SYNTHETIC: T1486 alerts on a session key of the form HOST\\account and splits the host out of it, because T1070 has no notion of a session - its unit of analysis is one host's event log. WKS-199 is a client workstation in the file-server simulation and SRV-APP02 is the host whose log T1070 checks, so identifying them is an assumption. It is the smallest one available: both really are hosts in their own datasets.",
+        "link": "A4",
+        "to_valid_from": 0,
+        "to_ttl_seconds": 3600,
+        "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to T1486's run clock, which also starts at zero. The window is declared to cover the whole consuming run, so the window is NOT a test in this link.",
+        "note": "see the A4 note in common/anchors.py: the policy's requires stays 'host' and the EMITTER projects its session key onto the host namespace it shares with stage 5."
+      },
+      {
+        "from_kit": "T1486",
+        "from_subject_kind": "host",
+        "from_subject": "WKS-100",
+        "to_kit": "T1070",
+        "to_subject_kind": "host",
+        "to_subject": "SRV-APP02",
+        "basis": "SYNTHETIC: the same identification for the first benign workstation, so an A4 anchor built from a stage-4 FALSE POSITIVE reaches stage 5 as well. Without it only correct impact detections could ever lower T1070's threshold, which would make the cost of a wrong anchor unmeasurable.",
+        "link": "A4",
+        "to_valid_from": 0,
+        "to_ttl_seconds": 3600,
+        "to_time_basis": "declared: the whole consuming run, as above.",
+        "note": "the honest cost control for link A4."
+      },
+      {
+        "from_kit": "T1486",
+        "from_subject_kind": "host",
+        "from_subject": "WKS-101",
+        "to_kit": "T1070",
+        "to_subject_kind": "host",
+        "to_subject": "SRV-APP02",
+        "basis": "SYNTHETIC: the same identification for the second benign workstation.",
+        "link": "A4",
+        "to_valid_from": 0,
+        "to_ttl_seconds": 3600,
+        "to_time_basis": "declared: the whole consuming run, as above.",
+        "note": "the honest cost control for link A4."
+      }
+    ],
+    "bridge_n_bindings": 14,
+    "anchor_file": null,
+    "anchors_matched": null,
+    "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+  },
+  "anchor_source": "SYNTHESISED in this kit from the `truth` dict",
+  "make_store_synthesised_modes": [
+    "true",
+    "wrong"
+  ],
+  "operating_point_emitted": {
+    "tpr": 0.0,
+    "fpr": 0.0858806404657933,
+    "effective_fpr": 0.0858806404657933,
+    "lr_plus": null,
+    "lr_plus_refused": "this detector has LR+ = 1.164e-08, at or below 1: firing is no more likely when the subject IS compromised than when it is not, so it is not evidence and must not become an anchor (tpr=0.0, fpr=0.0858806404657933, n_pos=11, n_neg=687).",
+    "fpr_is_floored": false,
+    "confidence_is_lower_bound": false,
+    "n_pos": 11,
+    "n_neg": 687,
+    "threshold": null,
+    "detector": "T1486 session-keyed (payload_model=ransmap)",
+    "payload_model": "ransmap"
+  },
+  "operating_point_refused": "this detector has LR+ = 1.164e-08, at or below 1: firing is no more likely when the subject IS compromised than when it is not, so it is not evidence and must not become an anchor (tpr=0.0, fpr=0.0858806404657933, n_pos=11, n_neg=687).",
+  "operating_point_file": "operating_point_links_ransmap.json",
+  "operating_point_note": "Measured session-keyed with no anchor, pooled over every concurrency level, at the window level. The next kit turns this into its anchor confidence, so stage 5 never has to assert a number.",
+  "relaxation_note": "detect.py now scales the content test by the graded relaxation from common/anchors.py instead of bypassing it outright: chi_max x (1+r) and ent_min pulled towards 6.0 bits, with a full bypass only at r >= 0.99. Every window row carries the r it was decided under.",
+  "window_rows": "windows_links_ransmap.jsonl"
+}

@@ -1,0 +1,13 @@
+{
+  "confidence_is_lower_bound": false,
+  "detector": "T1021 budgeted anomaly @ 1000/day",
+  "effective_fpr": 0.000138,
+  "fpr": 0.000138,
+  "fpr_is_floored": false,
+  "lr_plus": 1449.2753623188407,
+  "lr_plus_refused": null,
+  "n_neg": 65101683,
+  "n_pos": 5,
+  "threshold": 1000.0,
+  "tpr": 0.2
+}

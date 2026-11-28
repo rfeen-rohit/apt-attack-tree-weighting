@@ -1,0 +1,21 @@
+# Caddy config template for the T1593 decoy.
+#
+# Caddy gets a Let's Encrypt certificate for the decoy hostname automatically, and
+# issuing that certificate is what publishes the name to the public Certificate
+# Transparency logs. That publication IS the CT decoy - nothing else advertises it.
+#
+# 1. Replace decoy.example.com with the hostname from your local decoys.json (the "ct" decoy).
+# 2. Point that name's A/AAAA record at this server.
+# 3. sudo caddy run --config deploy/Caddyfile
+#
+# The bare domain is deliberately absent: only the decoy subdomain is served.
+
+decoy.example.com {
+	reverse_proxy 127.0.0.1:8080
+
+	# Caddy's own log is a second record, useful if the Python log is ever lost.
+	log {
+		output file /var/log/caddy/decoy.json
+		format json
+	}
+}

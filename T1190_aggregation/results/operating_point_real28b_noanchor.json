@@ -1,0 +1,13 @@
+{
+  "confidence_is_lower_bound": false,
+  "detector": "T1190 max-rule @ budget 0.005",
+  "effective_fpr": 0.0009006004002668445,
+  "fpr": 0.0009006004002668445,
+  "fpr_is_floored": false,
+  "lr_plus": 463.27812456651407,
+  "lr_plus_refused": null,
+  "n_neg": 5996,
+  "n_pos": 534,
+  "threshold": 0.9586026700298541,
+  "tpr": 0.41722846441947564
+}

@@ -1,0 +1,4986 @@
+{
+  "experiment": "T1486 content test: chi-square vs entropy on a real file corpus",
+  "config": {
+    "corpus": "local",
+    "tag": "local_media",
+    "root": "<local-path> Project",
+    "excluded": [
+      "T1190_aggregation/data/raw",
+      "_shared_data"
+    ],
+    "generated_dirs_pruned_under_Implementation": [
+      "results",
+      "work",
+      "data"
+    ],
+    "include_web_media": true,
+    "govdocs1": {
+      "thread": 0,
+      "url": "https://digitalcorpora.org/corpora/file-corpora/files/govdocs1/zipfiles/000.zip",
+      "citation": "Garfinkel, Farrell, Roussev and Dinolt, 'Bringing science to digital forensics with standardized forensic corpora', DFRWS 2009"
+    },
+    "block_sizes": [
+      1024,
+      4096,
+      16384,
+      65536,
+      262144,
+      "whole"
+    ],
+    "histogram_chunk_bytes": 1024,
+    "max_bytes_per_file": 8388608,
+    "max_blocks_per_file": 48,
+    "per_type_cap": 60,
+    "media_cap": 60,
+    "min_bytes": 1024,
+    "n_encrypt_requested": 50,
+    "zlib_blobs": 8,
+    "zlib_input_bytes": 1048576,
+    "seed": 20261004,
+    "key_iv_derivation": "key = sha256('<seed>|<index>-<basename>|<mode>|key'), iv = sha256('<seed>|<index>-<basename>|<mode>|iv')[:32]; openssl enc -aes-256-{ctr,cbc} -K <key> -iv <iv>, so the ciphertext is byte-identical on a re-run",
+    "openssl": "OpenSSL 3.0.2 15 Mar 2022 (Library: OpenSSL 3.0.2 15 Mar 2022)",
+    "entropy_convention": "BITS, 0-8, as detect.py uses. RanSMAP's column and 03_entropy_separability.py are NORMALISED 0-1; BITS = 8 x NORMALISED.",
+    "kit_constants": {
+      "SAMPLE_BYTES": 4096,
+      "ent_min": 7.5,
+      "chi_max": 350.0,
+      "read_from": "detect.py, not retyped"
+    }
+  },
+  "provenance": {
+    "positive_class": "AES-256-CTR and AES-256-CBC ciphertext of real files, generated locally with openssl. No ransomware is involved. A block cipher's output is indistinguishable from random without the key, so for a byte-histogram test openssl ciphertext and ransomware ciphertext are the same object.",
+    "negative_class": "entirely real files off the disk, except zlib_text, which is zlib level-9 compression of the corpus's own text and source files and is labelled as derived.",
+    "negative_control": "plain text and source code, carried to show the test behaves at the low end as well as the hard end.",
+    "known_limits": [
+      "The plaintexts behind the ciphertext are drawn from the same corpus as the negatives, so file SIZE distributions are correlated across classes. Nothing in either feature depends on size at fixed block size.",
+      "zlib_text is the only generated negative.",
+      "A govdocs1 run is the citable version; a local run is the same code on whatever happens to be on this machine."
+    ]
+  },
+  "corpus": {
+    "files_by_type": {
+      "aes_cbc": 50,
+      "aes_ctr": 50,
+      "docx": 3,
+      "gif": 32,
+      "gzip": 1,
+      "jpeg": 60,
+      "pdf": 60,
+      "png": 60,
+      "pptx": 3,
+      "source": 42,
+      "text": 60,
+      "xlsx": 2,
+      "zip": 30,
+      "zlib_text": 4
+    },
+    "blocks_by_type": {
+      "aes_cbc": 5713,
+      "aes_ctr": 5713,
+      "docx": 76,
+      "gif": 359,
+      "gzip": 61,
+      "jpeg": 2751,
+      "pdf": 9469,
+      "png": 1336,
+      "pptx": 478,
+      "source": 715,
+      "text": 2002,
+      "xlsx": 248,
+      "zip": 2940,
+      "zlib_text": 433
+    },
+    "real_files_discovered_by_type": {
+      "docx": 3,
+      "gif": 32,
+      "gzip": 1,
+      "jpeg": 60,
+      "pdf": 60,
+      "png": 60,
+      "pptx": 3,
+      "source": 42,
+      "text": 60,
+      "xlsx": 2,
+      "zip": 30
+    },
+    "classes": {
+      "encrypted": [
+        "aes_cbc",
+        "aes_ctr"
+      ],
+      "benign_high_entropy": [
+        "docx",
+        "gif",
+        "gzip",
+        "jpeg",
+        "pdf",
+        "png",
+        "pptx",
+        "xlsx",
+        "zip",
+        "zlib_text"
+      ],
+      "benign_control": [
+        "source",
+        "text"
+      ]
+    },
+    "ciphertext_failures": []
+  },
+  "sweep": [
+    {
+      "block_size": 1024,
+      "n_pos": 4268,
+      "n_neg": 9087,
+      "n_cal": 5792,
+      "n_eval": 7563,
+      "n_neg_high_entropy": 7288,
+      "n_neg_control": 1799,
+      "features": {
+        "entropy_bits": {
+          "auc": 0.8832342365980258,
+          "n_pos": 4268,
+          "n_neg": 9087,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": 7.832779,
+            "tpr": {
+              "rate": 0.078257,
+              "lo": 0.070573,
+              "hi": 0.086699,
+              "k": 334,
+              "n": 4268
+            },
+            "fpr": {
+              "rate": 0.009904,
+              "lo": 0.008065,
+              "hi": 0.012157,
+              "k": 90,
+              "n": 9087
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 7.817677,
+            "tpr": {
+              "rate": 0.307638,
+              "lo": 0.29397,
+              "hi": 0.321652,
+              "k": 1313,
+              "n": 4268
+            },
+            "fpr": {
+              "rate": 0.049961,
+              "lo": 0.045669,
+              "hi": 0.054634,
+              "k": 454,
+              "n": 9087
+            }
+          }
+        },
+        "chi_square": {
+          "auc": 0.8885377155475823,
+          "n_pos": 4268,
+          "n_neg": 9087,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": -2.3541084391474008,
+            "tpr": {
+              "rate": 0.086692,
+              "lo": 0.078617,
+              "hi": 0.095509,
+              "k": 370,
+              "n": 4268
+            },
+            "fpr": {
+              "rate": 0.009794,
+              "lo": 0.007966,
+              "hi": 0.012036,
+              "k": 89,
+              "n": 9087
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": -2.388278863459639,
+            "tpr": {
+              "rate": 0.318416,
+              "lo": 0.304608,
+              "hi": 0.33255,
+              "k": 1359,
+              "n": 4268
+            },
+            "fpr": {
+              "rate": 0.04765,
+              "lo": 0.043458,
+              "hi": 0.052225,
+              "k": 433,
+              "n": 9087
+            }
+          }
+        },
+        "combined": {
+          "auc": 0.885717081422701,
+          "n_pos": 2578,
+          "n_neg": 4985,
+          "basis": "held-out half; logistic weights fitted on the other half",
+          "at_fpr_le_0.01": {
+            "threshold": 1.8852984599243454,
+            "tpr": {
+              "rate": 0.091932,
+              "lo": 0.081377,
+              "hi": 0.1037,
+              "k": 237,
+              "n": 2578
+            },
+            "fpr": {
+              "rate": 0.009428,
+              "lo": 0.007098,
+              "hi": 0.012514,
+              "k": 47,
+              "n": 4985
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 1.352180163355027,
+            "tpr": {
+              "rate": 0.310318,
+              "lo": 0.292753,
+              "hi": 0.328447,
+              "k": 800,
+              "n": 2578
+            },
+            "fpr": {
+              "rate": 0.04995,
+              "lo": 0.044242,
+              "hi": 0.056351,
+              "k": 249,
+              "n": 4985
+            }
+          },
+          "model": {
+            "form": "w0 + w1*z(entropy_bits) + w2*z(-log10(chi+1))",
+            "w": [
+              1.13793,
+              11.5582
+            ],
+            "b": -6.84219,
+            "mu": [
+              7.1338,
+              -2.85449
+            ],
+            "sd": [
+              1.26986,
+              0.71107
+            ]
+          }
+        },
+        "combined_in_sample": {
+          "auc": 0.8885322621717029,
+          "n_pos": 4268,
+          "n_neg": 9087,
+          "basis": "all blocks, fitted on half of them: IN-SAMPLE, reported only for comparability with the two above",
+          "at_fpr_le_0.01": {
+            "threshold": 1.9026820840695793,
+            "tpr": {
+              "rate": 0.087629,
+              "lo": 0.079512,
+              "hi": 0.096487,
+              "k": 374,
+              "n": 4268
+            },
+            "fpr": {
+              "rate": 0.009904,
+              "lo": 0.008065,
+              "hi": 0.012157,
+              "k": 90,
+              "n": 9087
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 1.3287492428858059,
+            "tpr": {
+              "rate": 0.326382,
+              "lo": 0.312477,
+              "hi": 0.3406,
+              "k": 1393,
+              "n": 4268
+            },
+            "fpr": {
+              "rate": 0.049961,
+              "lo": 0.045669,
+              "hi": 0.054634,
+              "k": 454,
+              "n": 9087
+            }
+          }
+        }
+      },
+      "distributions": {
+        "encrypted": {
+          "entropy_bits": {
+            "n": 4268,
+            "median": 7.809392000000001,
+            "p25": 7.7977615,
+            "p75": 7.8205405,
+            "iqr": 0.022778999999999883,
+            "min": 7.744173,
+            "max": 7.866332,
+            "mean": 7.809013295923177
+          },
+          "chi_square": {
+            "n": 4268,
+            "median": 254.0,
+            "p25": 239.5,
+            "p75": 269.5,
+            "iqr": 30.0,
+            "min": 184.5,
+            "max": 341.5,
+            "mean": 254.80857544517337
+          }
+        },
+        "benign_high_entropy": {
+          "entropy_bits": {
+            "n": 7288,
+            "median": 7.7667075,
+            "p25": 7.68686925,
+            "p75": 7.79444125,
+            "iqr": 0.10757200000000022,
+            "min": 0.0,
+            "max": 7.857857,
+            "mean": 7.453038638446748
+          },
+          "chi_square": {
+            "n": 7288,
+            "median": 316.0,
+            "p25": 275.5,
+            "p75": 465.625,
+            "iqr": 190.125,
+            "min": 184.0,
+            "max": 261120.0,
+            "mean": 3500.0019895718992
+          }
+        },
+        "benign_control": {
+          "entropy_bits": {
+            "n": 1799,
+            "median": 4.689216,
+            "p25": 4.502523500000001,
+            "p75": 4.915425,
+            "iqr": 0.41290149999999937,
+            "min": 3.503579,
+            "max": 5.474022,
+            "mean": 4.699163094496937
+          },
+          "chi_square": {
+            "n": 1799,
+            "median": 14634.0,
+            "p25": 11981.0,
+            "p75": 16857.0,
+            "iqr": 4876.0,
+            "min": 7092.0,
+            "max": 56619.5,
+            "mean": 15989.86242356865
+          }
+        },
+        "type:aes_cbc": {
+          "entropy_bits": {
+            "n": 2134,
+            "median": 7.809319,
+            "p25": 7.7983295,
+            "p75": 7.82040125,
+            "iqr": 0.02207174999999939,
+            "min": 7.744173,
+            "max": 7.863827,
+            "mean": 7.8090740206185565
+          },
+          "chi_square": {
+            "n": 2134,
+            "median": 253.5,
+            "p25": 240.0,
+            "p75": 269.0,
+            "iqr": 29.0,
+            "min": 184.5,
+            "max": 338.0,
+            "mean": 254.72727272727272
+          }
+        },
+        "type:aes_ctr": {
+          "entropy_bits": {
+            "n": 2134,
+            "median": 7.8094465,
+            "p25": 7.7972885000000005,
+            "p75": 7.820643,
+            "iqr": 0.023354499999999057,
+            "min": 7.747722,
+            "max": 7.866332,
+            "mean": 7.808952571227733
+          },
+          "chi_square": {
+            "n": 2134,
+            "median": 255.0,
+            "p25": 239.0,
+            "p75": 270.0,
+            "iqr": 31.0,
+            "min": 187.0,
+            "max": 341.5,
+            "mean": 254.88987816307403
+          }
+        },
+        "type:docx": {
+          "entropy_bits": {
+            "n": 57,
+            "median": 7.748897,
+            "p25": 7.575458,
+            "p75": 7.7811,
+            "iqr": 0.2056420000000001,
+            "min": 4.146133,
+            "max": 7.829934,
+            "mean": 7.1840108947368435
+          },
+          "chi_square": {
+            "n": 57,
+            "median": 352.5,
+            "p25": 297.5,
+            "p75": 1249.0,
+            "iqr": 951.5,
+            "min": 227.5,
+            "max": 86595.0,
+            "mean": 10351.0
+          }
+        },
+        "type:gif": {
+          "entropy_bits": {
+            "n": 234,
+            "median": 6.7683745,
+            "p25": 5.35246525,
+            "p75": 7.6332685,
+            "iqr": 2.28080325,
+            "min": 2.609463,
+            "max": 7.825298,
+            "mean": 6.3857625940170895
+          },
+          "chi_square": {
+            "n": 234,
+            "median": 3992.5,
+            "p25": 531.5,
+            "p75": 7596.5,
+            "iqr": 7065.0,
+            "min": 239.0,
+            "max": 77902.0,
+            "mean": 7077.726495726496
+          }
+        },
+        "type:gzip": {
+          "entropy_bits": {
+            "n": 47,
+            "median": 7.781686,
+            "p25": 7.7660475,
+            "p75": 7.7935680000000005,
+            "iqr": 0.027520500000000503,
+            "min": 7.359098,
+            "max": 7.82935,
+            "mean": 7.770045489361701
+          },
+          "chi_square": {
+            "n": 47,
+            "median": 293.5,
+            "p25": 275.0,
+            "p75": 310.75,
+            "iqr": 35.75,
+            "min": 219.5,
+            "max": 1118.0,
+            "mean": 312.28723404255317
+          }
+        },
+        "type:jpeg": {
+          "entropy_bits": {
+            "n": 1785,
+            "median": 7.763929,
+            "p25": 7.72681,
+            "p75": 7.786129,
+            "iqr": 0.059318999999999455,
+            "min": 2.85495,
+            "max": 7.835016,
+            "mean": 7.710625188795537
+          },
+          "chi_square": {
+            "n": 1785,
+            "median": 318.5,
+            "p25": 287.5,
+            "p75": 376.5,
+            "iqr": 89.0,
+            "min": 210.0,
+            "max": 91043.5,
+            "mean": 581.796918767507
+          }
+        },
+        "type:pdf": {
+          "entropy_bits": {
+            "n": 2857,
+            "median": 7.761243,
+            "p25": 7.590339,
+            "p75": 7.796829,
+            "iqr": 0.20648999999999962,
+            "min": 0.0,
+            "max": 7.857857,
+            "mean": 7.253738647182357
+          },
+          "chi_square": {
+            "n": 2857,
+            "median": 323.5,
+            "p25": 272.0,
+            "p75": 721.5,
+            "iqr": 449.5,
+            "min": 184.0,
+            "max": 261120.0,
+            "mean": 6658.873118655933
+          }
+        },
+        "type:png": {
+          "entropy_bits": {
+            "n": 798,
+            "median": 7.770949999999999,
+            "p25": 7.74374725,
+            "p75": 7.79212025,
+            "iqr": 0.04837299999999978,
+            "min": 3.401605,
+            "max": 7.847915,
+            "mean": 7.703418786967422
+          },
+          "chi_square": {
+            "n": 798,
+            "median": 310.5,
+            "p25": 281.5,
+            "p75": 356.5,
+            "iqr": 75.0,
+            "min": 199.0,
+            "max": 91530.0,
+            "mean": 722.2236842105264
+          }
+        },
+        "type:pptx": {
+          "entropy_bits": {
+            "n": 144,
+            "median": 7.766959,
+            "p25": 7.684287,
+            "p75": 7.79480225,
+            "iqr": 0.11051524999999973,
+            "min": 2.413752,
+            "max": 7.82761,
+            "mean": 7.474102881944448
+          },
+          "chi_square": {
+            "n": 144,
+            "median": 321.75,
+            "p25": 277.875,
+            "p75": 464.125,
+            "iqr": 186.25,
+            "min": 223.0,
+            "max": 144855.0,
+            "mean": 5241.892361111111
+          }
+        },
+        "type:source": {
+          "entropy_bits": {
+            "n": 533,
+            "median": 4.53076,
+            "p25": 4.34654,
+            "p75": 4.701317,
+            "iqr": 0.35477700000000034,
+            "min": 3.588747,
+            "max": 5.474022,
+            "mean": 4.521871791744844
+          },
+          "chi_square": {
+            "n": 533,
+            "median": 20712.5,
+            "p25": 16453.0,
+            "p75": 25555.5,
+            "iqr": 9102.5,
+            "min": 7092.0,
+            "max": 56325.0,
+            "mean": 22128.07598499062
+          }
+        },
+        "type:text": {
+          "entropy_bits": {
+            "n": 1266,
+            "median": 4.772072,
+            "p25": 4.574291,
+            "p75": 4.969624250000001,
+            "iqr": 0.3953332500000011,
+            "min": 3.503579,
+            "max": 5.464197,
+            "mean": 4.773804693522911
+          },
+          "chi_square": {
+            "n": 1266,
+            "median": 13441.0,
+            "p25": 11351.5,
+            "p75": 15231.625,
+            "iqr": 3880.125,
+            "min": 7147.0,
+            "max": 56619.5,
+            "mean": 13405.60663507109
+          }
+        },
+        "type:xlsx": {
+          "entropy_bits": {
+            "n": 96,
+            "median": 7.74277,
+            "p25": 7.647248749999999,
+            "p75": 7.79831675,
+            "iqr": 0.15106800000000042,
+            "min": 7.250733,
+            "max": 7.843896,
+            "mean": 7.715999541666662
+          },
+          "chi_square": {
+            "n": 96,
+            "median": 362.25,
+            "p25": 273.375,
+            "p75": 502.125,
+            "iqr": 228.75,
+            "min": 217.5,
+            "max": 1193.0,
+            "mean": 403.0520833333333
+          }
+        },
+        "type:zip": {
+          "entropy_bits": {
+            "n": 1078,
+            "median": 7.780938,
+            "p25": 7.7258275,
+            "p75": 7.804712,
+            "iqr": 0.07888450000000002,
+            "min": 3.477461,
+            "max": 7.847678,
+            "mean": 7.514569979591838
+          },
+          "chi_square": {
+            "n": 1078,
+            "median": 293.5,
+            "p25": 261.5,
+            "p75": 415.125,
+            "iqr": 153.625,
+            "min": 204.5,
+            "max": 67331.0,
+            "mean": 1633.02133580705
+          }
+        },
+        "type:zlib_text": {
+          "entropy_bits": {
+            "n": 192,
+            "median": 7.7990775,
+            "p25": 7.787021,
+            "p75": 7.81150725,
+            "iqr": 0.02448624999999982,
+            "min": 7.541388,
+            "max": 7.850344,
+            "mean": 7.793529755208335
+          },
+          "chi_square": {
+            "n": 192,
+            "median": 268.5,
+            "p25": 252.875,
+            "p75": 284.75,
+            "iqr": 31.875,
+            "min": 199.0,
+            "max": 1131.0,
+            "mean": 281.1302083333333
+          }
+        }
+      },
+      "shipped_rule": {
+        "ent_min": 7.5,
+        "chi_max": 350.0,
+        "tpr": {
+          "rate": 1.0,
+          "lo": 0.999101,
+          "hi": 1.0,
+          "k": 4268,
+          "n": 4268
+        },
+        "fpr": {
+          "rate": 0.498734,
+          "lo": 0.488457,
+          "hi": 0.509013,
+          "k": 4532,
+          "n": 9087
+        },
+        "fpr_by_type": {
+          "docx": {
+            "rate": 0.491228,
+            "lo": 0.366163,
+            "hi": 0.617401,
+            "k": 28,
+            "n": 57
+          },
+          "gif": {
+            "rate": 0.076923,
+            "lo": 0.049209,
+            "hi": 0.118304,
+            "k": 18,
+            "n": 234
+          },
+          "gzip": {
+            "rate": 0.87234,
+            "lo": 0.748261,
+            "hi": 0.940154,
+            "k": 41,
+            "n": 47
+          },
+          "jpeg": {
+            "rate": 0.678431,
+            "lo": 0.6564,
+            "hi": 0.699696,
+            "k": 1211,
+            "n": 1785
+          },
+          "pdf": {
+            "rate": 0.560728,
+            "lo": 0.54246,
+            "hi": 0.578833,
+            "k": 1602,
+            "n": 2857
+          },
+          "png": {
+            "rate": 0.73183,
+            "lo": 0.700036,
+            "hi": 0.761402,
+            "k": 584,
+            "n": 798
+          },
+          "pptx": {
+            "rate": 0.597222,
+            "lo": 0.515597,
+            "hi": 0.673795,
+            "k": 86,
+            "n": 144
+          },
+          "source": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.007156,
+            "k": 0,
+            "n": 533
+          },
+          "text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.003025,
+            "k": 0,
+            "n": 1266
+          },
+          "xlsx": {
+            "rate": 0.479167,
+            "lo": 0.381974,
+            "hi": 0.577962,
+            "k": 46,
+            "n": 96
+          },
+          "zip": {
+            "rate": 0.679963,
+            "lo": 0.651519,
+            "hi": 0.707129,
+            "k": 733,
+            "n": 1078
+          },
+          "zlib_text": {
+            "rate": 0.953125,
+            "lo": 0.913328,
+            "hi": 0.975146,
+            "k": 183,
+            "n": 192
+          }
+        }
+      },
+      "calibrated_rule": {
+        "ent_min": 7.85,
+        "chi_max": 225.0,
+        "tpr_cal": 0.008875739644970414,
+        "fpr_cal": 0.0007313505607020966,
+        "tpr_eval": {
+          "rate": 0.005431,
+          "lo": 0.003238,
+          "hi": 0.009095,
+          "k": 14,
+          "n": 2578
+        },
+        "fpr_eval": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.00077,
+          "k": 0,
+          "n": 4985
+        }
+      },
+      "first_vs_interior": {
+        "first_block": {
+          "n_pos": 100,
+          "n_neg": 357,
+          "auc_entropy": 0.9909523809523809,
+          "auc_chi_square": 0.9956162464985995,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.963007,
+              "hi": 1.0,
+              "k": 100,
+              "n": 100
+            },
+            "fpr": {
+              "rate": 0.07563,
+              "lo": 0.052495,
+              "hi": 0.107801,
+              "k": 27,
+              "n": 357
+            },
+            "fpr_by_type": {
+              "docx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "gif": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.107179,
+                "k": 0,
+                "n": 32
+              },
+              "gzip": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.793451,
+                "k": 0,
+                "n": 1
+              },
+              "jpeg": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.060172,
+                "k": 0,
+                "n": 60
+              },
+              "pdf": {
+                "rate": 0.25,
+                "lo": 0.157765,
+                "hi": 0.372321,
+                "k": 15,
+                "n": 60
+              },
+              "png": {
+                "rate": 0.133333,
+                "lo": 0.069141,
+                "hi": 0.241652,
+                "k": 8,
+                "n": 60
+              },
+              "pptx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "source": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.083799,
+                "k": 0,
+                "n": 42
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.060172,
+                "k": 0,
+                "n": 60
+              },
+              "xlsx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.65762,
+                "k": 0,
+                "n": 2
+              },
+              "zip": {
+                "rate": 0.033333,
+                "lo": 0.005909,
+                "hi": 0.166704,
+                "k": 1,
+                "n": 30
+              },
+              "zlib_text": {
+                "rate": 0.75,
+                "lo": 0.300642,
+                "hi": 0.954413,
+                "k": 3,
+                "n": 4
+              }
+            }
+          }
+        },
+        "interior_blocks": {
+          "n_pos": 4168,
+          "n_neg": 8730,
+          "auc_entropy": 0.8791051330928055,
+          "auc_chi_square": 0.8843827569679421,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.999079,
+              "hi": 1.0,
+              "k": 4168,
+              "n": 4168
+            },
+            "fpr": {
+              "rate": 0.516037,
+              "lo": 0.505549,
+              "hi": 0.52651,
+              "k": 4505,
+              "n": 8730
+            },
+            "fpr_by_type": {
+              "docx": {
+                "rate": 0.518519,
+                "lo": 0.388517,
+                "hi": 0.64606,
+                "k": 28,
+                "n": 54
+              },
+              "gif": {
+                "rate": 0.089109,
+                "lo": 0.057109,
+                "hi": 0.136445,
+                "k": 18,
+                "n": 202
+              },
+              "gzip": {
+                "rate": 0.891304,
+                "lo": 0.769622,
+                "hi": 0.952669,
+                "k": 41,
+                "n": 46
+              },
+              "jpeg": {
+                "rate": 0.702029,
+                "lo": 0.680016,
+                "hi": 0.723144,
+                "k": 1211,
+                "n": 1725
+              },
+              "pdf": {
+                "rate": 0.567394,
+                "lo": 0.548953,
+                "hi": 0.58565,
+                "k": 1587,
+                "n": 2797
+              },
+              "png": {
+                "rate": 0.780488,
+                "lo": 0.749214,
+                "hi": 0.808856,
+                "k": 576,
+                "n": 738
+              },
+              "pptx": {
+                "rate": 0.609929,
+                "lo": 0.527525,
+                "hi": 0.686502,
+                "k": 86,
+                "n": 141
+              },
+              "source": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.007763,
+                "k": 0,
+                "n": 491
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.003175,
+                "k": 0,
+                "n": 1206
+              },
+              "xlsx": {
+                "rate": 0.489362,
+                "lo": 0.390728,
+                "hi": 0.588831,
+                "k": 46,
+                "n": 94
+              },
+              "zip": {
+                "rate": 0.698473,
+                "lo": 0.670005,
+                "hi": 0.725492,
+                "k": 732,
+                "n": 1048
+              },
+              "zlib_text": {
+                "rate": 0.957447,
+                "lo": 0.918291,
+                "hi": 0.978282,
+                "k": 180,
+                "n": 188
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "block_size": 4096,
+      "n_pos": 3306,
+      "n_neg": 5724,
+      "n_cal": 3822,
+      "n_eval": 5208,
+      "n_neg_high_entropy": 5104,
+      "n_neg_control": 620,
+      "features": {
+        "entropy_bits": {
+          "auc": 0.9348978711387254,
+          "n_pos": 3306,
+          "n_neg": 5724,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": 7.958646,
+            "tpr": {
+              "rate": 0.167272,
+              "lo": 0.154937,
+              "hi": 0.180378,
+              "k": 553,
+              "n": 3306
+            },
+            "fpr": {
+              "rate": 0.009958,
+              "lo": 0.007694,
+              "hi": 0.012879,
+              "k": 57,
+              "n": 5724
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 7.954575,
+            "tpr": {
+              "rate": 0.514217,
+              "lo": 0.497173,
+              "hi": 0.531227,
+              "k": 1700,
+              "n": 3306
+            },
+            "fpr": {
+              "rate": 0.049965,
+              "lo": 0.044617,
+              "hi": 0.055917,
+              "k": 286,
+              "n": 5724
+            }
+          }
+        },
+        "chi_square": {
+          "auc": 0.9363390388185215,
+          "n_pos": 3306,
+          "n_neg": 5724,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": -2.3643164317609604,
+            "tpr": {
+              "rate": 0.142771,
+              "lo": 0.13126,
+              "hi": 0.155111,
+              "k": 472,
+              "n": 3306
+            },
+            "fpr": {
+              "rate": 0.009783,
+              "lo": 0.007542,
+              "hi": 0.012682,
+              "k": 56,
+              "n": 5724
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": -2.4092989623786485,
+            "tpr": {
+              "rate": 0.528433,
+              "lo": 0.511394,
+              "hi": 0.545407,
+              "k": 1747,
+              "n": 3306
+            },
+            "fpr": {
+              "rate": 0.049616,
+              "lo": 0.044286,
+              "hi": 0.055549,
+              "k": 284,
+              "n": 5724
+            }
+          }
+        },
+        "combined": {
+          "auc": 0.9370708577927056,
+          "n_pos": 1944,
+          "n_neg": 3264,
+          "basis": "held-out half; logistic weights fitted on the other half",
+          "at_fpr_le_0.01": {
+            "threshold": 2.1984224601442905,
+            "tpr": {
+              "rate": 0.140432,
+              "lo": 0.125696,
+              "hi": 0.156587,
+              "k": 273,
+              "n": 1944
+            },
+            "fpr": {
+              "rate": 0.009804,
+              "lo": 0.006953,
+              "hi": 0.013807,
+              "k": 32,
+              "n": 3264
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 1.3488533404783283,
+            "tpr": {
+              "rate": 0.541667,
+              "lo": 0.519457,
+              "hi": 0.563712,
+              "k": 1053,
+              "n": 1944
+            },
+            "fpr": {
+              "rate": 0.049939,
+              "lo": 0.042981,
+              "hi": 0.057955,
+              "k": 163,
+              "n": 3264
+            }
+          },
+          "model": {
+            "form": "w0 + w1*z(entropy_bits) + w2*z(-log10(chi+1))",
+            "w": [
+              -0.54847,
+              14.59611
+            ],
+            "b": -6.97372,
+            "mu": [
+              7.51735,
+              -2.88575
+            ],
+            "sd": [
+              1.08136,
+              0.81249
+            ]
+          }
+        },
+        "combined_in_sample": {
+          "auc": 0.9363457236128708,
+          "n_pos": 3306,
+          "n_neg": 5724,
+          "basis": "all blocks, fitted on half of them: IN-SAMPLE, reported only for comparability with the two above",
+          "at_fpr_le_0.01": {
+            "threshold": 2.1693601367318616,
+            "tpr": {
+              "rate": 0.142771,
+              "lo": 0.13126,
+              "hi": 0.155111,
+              "k": 472,
+              "n": 3306
+            },
+            "fpr": {
+              "rate": 0.009783,
+              "lo": 0.007542,
+              "hi": 0.012682,
+              "k": 56,
+              "n": 5724
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 1.3605567871184663,
+            "tpr": {
+              "rate": 0.529341,
+              "lo": 0.512302,
+              "hi": 0.546311,
+              "k": 1750,
+              "n": 3306
+            },
+            "fpr": {
+              "rate": 0.049616,
+              "lo": 0.044286,
+              "hi": 0.055549,
+              "k": 284,
+              "n": 5724
+            }
+          }
+        }
+      },
+      "distributions": {
+        "encrypted": {
+          "entropy_bits": {
+            "n": 3306,
+            "median": 7.9547265,
+            "p25": 7.95204775,
+            "p75": 7.95747675,
+            "iqr": 0.005428999999999462,
+            "min": 7.94019,
+            "max": 7.967701,
+            "mean": 7.954655118572303
+          },
+          "chi_square": {
+            "n": 3306,
+            "median": 253.875,
+            "p25": 238.875,
+            "p75": 269.5,
+            "iqr": 30.625,
+            "min": 183.5,
+            "max": 342.875,
+            "mean": 254.61240925589837
+          }
+        },
+        "benign_high_entropy": {
+          "entropy_bits": {
+            "n": 5104,
+            "median": 7.928253,
+            "p25": 7.8520295,
+            "p75": 7.945856,
+            "iqr": 0.09382649999999959,
+            "min": 0.079235,
+            "max": 7.964901,
+            "mean": 7.6172914759012516
+          },
+          "chi_square": {
+            "n": 5104,
+            "median": 412.4375,
+            "p25": 305.375,
+            "p75": 1010.75,
+            "iqr": 705.375,
+            "min": 195.75,
+            "max": 1024200.0,
+            "mean": 13386.666413597179
+          }
+        },
+        "benign_control": {
+          "entropy_bits": {
+            "n": 620,
+            "median": 4.845067,
+            "p25": 4.63225,
+            "p75": 5.00904,
+            "iqr": 0.37678999999999974,
+            "min": 3.958735,
+            "max": 5.551941,
+            "mean": 4.829139629032258
+          },
+          "chi_square": {
+            "n": 620,
+            "median": 53275.875,
+            "p25": 43363.375,
+            "p75": 62411.21875,
+            "iqr": 19047.84375,
+            "min": 29122.875,
+            "max": 158459.875,
+            "mean": 56790.24818548387
+          }
+        },
+        "type:aes_cbc": {
+          "entropy_bits": {
+            "n": 1653,
+            "median": 7.954764,
+            "p25": 7.952032,
+            "p75": 7.95764,
+            "iqr": 0.005607999999999613,
+            "min": 7.94019,
+            "max": 7.967701,
+            "mean": 7.954661546884464
+          },
+          "chi_square": {
+            "n": 1653,
+            "median": 253.5,
+            "p25": 238.375,
+            "p75": 269.75,
+            "iqr": 31.375,
+            "min": 183.5,
+            "max": 342.875,
+            "mean": 254.58862673926194
+          }
+        },
+        "type:aes_ctr": {
+          "entropy_bits": {
+            "n": 1653,
+            "median": 7.954703,
+            "p25": 7.952079,
+            "p75": 7.957345,
+            "iqr": 0.005265999999999771,
+            "min": 7.941977,
+            "max": 7.96583,
+            "mean": 7.954648690260127
+          },
+          "chi_square": {
+            "n": 1653,
+            "median": 254.25,
+            "p25": 239.375,
+            "p75": 269.25,
+            "iqr": 29.875,
+            "min": 190.25,
+            "max": 325.0,
+            "mean": 254.63619177253477
+          }
+        },
+        "type:docx": {
+          "entropy_bits": {
+            "n": 13,
+            "median": 7.808956,
+            "p25": 7.365179,
+            "p75": 7.928903,
+            "iqr": 0.5637239999999997,
+            "min": 6.676429,
+            "max": 7.940355,
+            "mean": 7.604683153846154
+          },
+          "chi_square": {
+            "n": 13,
+            "median": 2225.75,
+            "p25": 433.25,
+            "p75": 15944.375,
+            "iqr": 15511.125,
+            "min": 329.625,
+            "max": 71203.25,
+            "mean": 14834.028846153846
+          }
+        },
+        "type:gif": {
+          "entropy_bits": {
+            "n": 76,
+            "median": 6.5386015,
+            "p25": 5.402778,
+            "p75": 7.841039,
+            "iqr": 2.4382610000000007,
+            "min": 4.840925,
+            "max": 7.935058,
+            "mean": 6.581297921052635
+          },
+          "chi_square": {
+            "n": 76,
+            "median": 17578.0625,
+            "p25": 988.0,
+            "p75": 29079.875,
+            "iqr": 28091.875,
+            "min": 386.0,
+            "max": 106808.875,
+            "mean": 19568.30592105263
+          }
+        },
+        "type:gzip": {
+          "entropy_bits": {
+            "n": 11,
+            "median": 7.930763,
+            "p25": 7.925212999999999,
+            "p75": 7.937858,
+            "iqr": 0.012645000000000906,
+            "min": 7.91185,
+            "max": 7.944292,
+            "mean": 7.930770272727272
+          },
+          "chi_square": {
+            "n": 11,
+            "median": 389.75,
+            "p25": 343.0625,
+            "p75": 421.8125,
+            "iqr": 78.75,
+            "min": 309.75,
+            "max": 506.125,
+            "mean": 392.67045454545456
+          }
+        },
+        "type:jpeg": {
+          "entropy_bits": {
+            "n": 715,
+            "median": 7.921225,
+            "p25": 7.892993499999999,
+            "p75": 7.93043,
+            "iqr": 0.03743650000000098,
+            "min": 3.687882,
+            "max": 7.954299,
+            "mean": 7.879158593007001
+          },
+          "chi_square": {
+            "n": 715,
+            "median": 448.875,
+            "p25": 395.125,
+            "p75": 648.125,
+            "iqr": 253.0,
+            "min": 260.625,
+            "max": 300024.5,
+            "mean": 1245.9463286713287
+          }
+        },
+        "type:pdf": {
+          "entropy_bits": {
+            "n": 2726,
+            "median": 7.924227,
+            "p25": 7.736689999999999,
+            "p75": 7.94605475,
+            "iqr": 0.20936475000000065,
+            "min": 0.079235,
+            "max": 7.964901,
+            "mean": 7.4688480205429375
+          },
+          "chi_square": {
+            "n": 2726,
+            "median": 439.375,
+            "p25": 303.75,
+            "p75": 2360.3125,
+            "iqr": 2056.5625,
+            "min": 195.75,
+            "max": 1024200.0,
+            "mean": 22510.169800073367
+          }
+        },
+        "type:png": {
+          "entropy_bits": {
+            "n": 361,
+            "median": 7.933278,
+            "p25": 7.920664,
+            "p75": 7.942399,
+            "iqr": 0.021734999999999616,
+            "min": 7.009587,
+            "max": 7.95688,
+            "mean": 7.9070897756232705
+          },
+          "chi_square": {
+            "n": 361,
+            "median": 382.0,
+            "p25": 329.25,
+            "p75": 471.125,
+            "iqr": 141.875,
+            "min": 242.75,
+            "max": 41361.625,
+            "mean": 792.7281855955679
+          }
+        },
+        "type:pptx": {
+          "entropy_bits": {
+            "n": 144,
+            "median": 7.927773999999999,
+            "p25": 7.8402565,
+            "p75": 7.944329,
+            "iqr": 0.10407250000000001,
+            "min": 5.014364,
+            "max": 7.959344,
+            "mean": 7.753774701388886
+          },
+          "chi_square": {
+            "n": 144,
+            "median": 427.9375,
+            "p25": 315.4375,
+            "p75": 1173.46875,
+            "iqr": 858.03125,
+            "min": 221.75,
+            "max": 112955.75,
+            "mean": 6471.951388888889
+          }
+        },
+        "type:source": {
+          "entropy_bits": {
+            "n": 124,
+            "median": 4.606324,
+            "p25": 4.4934225,
+            "p75": 4.747657,
+            "iqr": 0.2542344999999999,
+            "min": 3.958735,
+            "max": 5.18259,
+            "mean": 4.632082596774192
+          },
+          "chi_square": {
+            "n": 124,
+            "median": 82764.625,
+            "p25": 70113.5,
+            "p75": 97064.25,
+            "iqr": 26950.75,
+            "min": 46434.625,
+            "max": 158459.875,
+            "mean": 84546.4495967742
+          }
+        },
+        "type:text": {
+          "entropy_bits": {
+            "n": 496,
+            "median": 4.901662,
+            "p25": 4.7071435,
+            "p75": 5.035264,
+            "iqr": 0.3281204999999998,
+            "min": 4.036689,
+            "max": 5.551941,
+            "mean": 4.8784038870967725
+          },
+          "chi_square": {
+            "n": 496,
+            "median": 48898.625,
+            "p25": 41330.25,
+            "p75": 57350.09375,
+            "iqr": 16019.84375,
+            "min": 29122.875,
+            "max": 145388.25,
+            "mean": 49851.19783266129
+          }
+        },
+        "type:xlsx": {
+          "entropy_bits": {
+            "n": 96,
+            "median": 7.9069905,
+            "p25": 7.8512835,
+            "p75": 7.9474167499999995,
+            "iqr": 0.09613324999999939,
+            "min": 7.717185,
+            "max": 7.959406,
+            "mean": 7.89254464583333
+          },
+          "chi_square": {
+            "n": 96,
+            "median": 566.0625,
+            "p25": 294.28125,
+            "p75": 913.96875,
+            "iqr": 619.6875,
+            "min": 224.375,
+            "max": 3403.75,
+            "mean": 717.3098958333334
+          }
+        },
+        "type:zip": {
+          "entropy_bits": {
+            "n": 797,
+            "median": 7.943907,
+            "p25": 7.908793,
+            "p75": 7.951292,
+            "iqr": 0.0424989999999994,
+            "min": 3.970796,
+            "max": 7.964179,
+            "mean": 7.727487730238394
+          },
+          "chi_square": {
+            "n": 797,
+            "median": 318.125,
+            "p25": 274.375,
+            "p75": 564.375,
+            "iqr": 290.0,
+            "min": 201.125,
+            "max": 150679.625,
+            "mean": 3827.8324968632373
+          }
+        },
+        "type:zlib_text": {
+          "entropy_bits": {
+            "n": 165,
+            "median": 7.947504,
+            "p25": 7.943166,
+            "p75": 7.951505,
+            "iqr": 0.008339000000000318,
+            "min": 7.904216,
+            "max": 7.961084,
+            "mean": 7.946694703030307
+          },
+          "chi_square": {
+            "n": 165,
+            "median": 295.75,
+            "p25": 272.25,
+            "p75": 317.5,
+            "iqr": 45.25,
+            "min": 217.625,
+            "max": 727.125,
+            "mean": 302.0469696969697
+          }
+        }
+      },
+      "shipped_rule": {
+        "ent_min": 7.5,
+        "chi_max": 350.0,
+        "tpr": {
+          "rate": 1.0,
+          "lo": 0.998839,
+          "hi": 1.0,
+          "k": 3306,
+          "n": 3306
+        },
+        "fpr": {
+          "rate": 0.338924,
+          "lo": 0.326773,
+          "hi": 0.351291,
+          "k": 1940,
+          "n": 5724
+        },
+        "fpr_by_type": {
+          "docx": {
+            "rate": 0.076923,
+            "lo": 0.01371,
+            "hi": 0.33314,
+            "k": 1,
+            "n": 13
+          },
+          "gif": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.048114,
+            "k": 0,
+            "n": 76
+          },
+          "gzip": {
+            "rate": 0.363636,
+            "lo": 0.151665,
+            "hi": 0.646199,
+            "k": 4,
+            "n": 11
+          },
+          "jpeg": {
+            "rate": 0.068531,
+            "lo": 0.052224,
+            "hi": 0.08945,
+            "k": 49,
+            "n": 715
+          },
+          "pdf": {
+            "rate": 0.387381,
+            "lo": 0.369264,
+            "hi": 0.405814,
+            "k": 1056,
+            "n": 2726
+          },
+          "png": {
+            "rate": 0.34349,
+            "lo": 0.296383,
+            "hi": 0.393894,
+            "k": 124,
+            "n": 361
+          },
+          "pptx": {
+            "rate": 0.347222,
+            "lo": 0.274347,
+            "hi": 0.428037,
+            "k": 50,
+            "n": 144
+          },
+          "source": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.030049,
+            "k": 0,
+            "n": 124
+          },
+          "text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.007685,
+            "k": 0,
+            "n": 496
+          },
+          "xlsx": {
+            "rate": 0.458333,
+            "lo": 0.362188,
+            "hi": 0.557684,
+            "k": 44,
+            "n": 96
+          },
+          "zip": {
+            "rate": 0.577164,
+            "lo": 0.542578,
+            "hi": 0.611011,
+            "k": 460,
+            "n": 797
+          },
+          "zlib_text": {
+            "rate": 0.921212,
+            "lo": 0.869877,
+            "hi": 0.95338,
+            "k": 152,
+            "n": 165
+          }
+        }
+      },
+      "calibrated_rule": {
+        "ent_min": 6.0,
+        "chi_max": 225.0,
+        "tpr_cal": 0.08076358296622614,
+        "fpr_cal": 0.0040650406504065045,
+        "tpr_eval": {
+          "rate": 0.095165,
+          "lo": 0.082907,
+          "hi": 0.109019,
+          "k": 185,
+          "n": 1944
+        },
+        "fpr_eval": {
+          "rate": 0.008578,
+          "lo": 0.005942,
+          "hi": 0.01237,
+          "k": 28,
+          "n": 3264
+        }
+      },
+      "first_vs_interior": {
+        "first_block": {
+          "n_pos": 100,
+          "n_neg": 291,
+          "auc_entropy": 0.9979037800687285,
+          "auc_chi_square": 0.9983333333333333,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.963007,
+              "hi": 1.0,
+              "k": 100,
+              "n": 100
+            },
+            "fpr": {
+              "rate": 0.075601,
+              "lo": 0.050453,
+              "hi": 0.111808,
+              "k": 22,
+              "n": 291
+            },
+            "fpr_by_type": {
+              "docx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "gif": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.277533,
+                "k": 0,
+                "n": 10
+              },
+              "gzip": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.793451,
+                "k": 0,
+                "n": 1
+              },
+              "jpeg": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.065285,
+                "k": 0,
+                "n": 55
+              },
+              "pdf": {
+                "rate": 0.233333,
+                "lo": 0.144396,
+                "hi": 0.354363,
+                "k": 14,
+                "n": 60
+              },
+              "png": {
+                "rate": 0.028571,
+                "lo": 0.005061,
+                "hi": 0.145331,
+                "k": 1,
+                "n": 35
+              },
+              "pptx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "source": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.098901,
+                "k": 0,
+                "n": 35
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.066414,
+                "k": 0,
+                "n": 54
+              },
+              "xlsx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.65762,
+                "k": 0,
+                "n": 2
+              },
+              "zip": {
+                "rate": 0.172414,
+                "lo": 0.075979,
+                "hi": 0.345484,
+                "k": 5,
+                "n": 29
+              },
+              "zlib_text": {
+                "rate": 0.5,
+                "lo": 0.150039,
+                "hi": 0.849961,
+                "k": 2,
+                "n": 4
+              }
+            }
+          }
+        },
+        "interior_blocks": {
+          "n_pos": 3206,
+          "n_neg": 5433,
+          "auc_entropy": 0.9317058802523659,
+          "auc_chi_square": 0.9332175463845341,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.998803,
+              "hi": 1.0,
+              "k": 3206,
+              "n": 3206
+            },
+            "fpr": {
+              "rate": 0.353028,
+              "lo": 0.340428,
+              "hi": 0.365836,
+              "k": 1918,
+              "n": 5433
+            },
+            "fpr_by_type": {
+              "docx": {
+                "rate": 0.1,
+                "lo": 0.017876,
+                "hi": 0.40415,
+                "k": 1,
+                "n": 10
+              },
+              "gif": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.055003,
+                "k": 0,
+                "n": 66
+              },
+              "gzip": {
+                "rate": 0.4,
+                "lo": 0.16818,
+                "hi": 0.687326,
+                "k": 4,
+                "n": 10
+              },
+              "jpeg": {
+                "rate": 0.074242,
+                "lo": 0.056612,
+                "hi": 0.096801,
+                "k": 49,
+                "n": 660
+              },
+              "pdf": {
+                "rate": 0.390848,
+                "lo": 0.372496,
+                "hi": 0.409514,
+                "k": 1042,
+                "n": 2666
+              },
+              "png": {
+                "rate": 0.377301,
+                "lo": 0.326401,
+                "hi": 0.431058,
+                "k": 123,
+                "n": 326
+              },
+              "pptx": {
+                "rate": 0.35461,
+                "lo": 0.280461,
+                "hi": 0.43647,
+                "k": 50,
+                "n": 141
+              },
+              "source": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.041377,
+                "k": 0,
+                "n": 89
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.008616,
+                "k": 0,
+                "n": 442
+              },
+              "xlsx": {
+                "rate": 0.468085,
+                "lo": 0.370459,
+                "hi": 0.568217,
+                "k": 44,
+                "n": 94
+              },
+              "zip": {
+                "rate": 0.592448,
+                "lo": 0.557319,
+                "hi": 0.626657,
+                "k": 455,
+                "n": 768
+              },
+              "zlib_text": {
+                "rate": 0.931677,
+                "lo": 0.88181,
+                "hi": 0.961424,
+                "k": 150,
+                "n": 161
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "block_size": 16384,
+      "n_pos": 1956,
+      "n_neg": 3425,
+      "n_cal": 2236,
+      "n_eval": 3145,
+      "n_neg_high_entropy": 3262,
+      "n_neg_control": 163,
+      "features": {
+        "entropy_bits": {
+          "auc": 0.9687533772185154,
+          "n_pos": 1956,
+          "n_neg": 3425,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": 7.9894,
+            "tpr": {
+              "rate": 0.255112,
+              "lo": 0.236287,
+              "hi": 0.274898,
+              "k": 499,
+              "n": 1956
+            },
+            "fpr": {
+              "rate": 0.009927,
+              "lo": 0.007113,
+              "hi": 0.013839,
+              "k": 34,
+              "n": 3425
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 7.988004,
+            "tpr": {
+              "rate": 0.785276,
+              "lo": 0.766529,
+              "hi": 0.802905,
+              "k": 1536,
+              "n": 1956
+            },
+            "fpr": {
+              "rate": 0.049927,
+              "lo": 0.043124,
+              "hi": 0.057739,
+              "k": 171,
+              "n": 3425
+            }
+          }
+        },
+        "chi_square": {
+          "auc": 0.9687718866150195,
+          "n_pos": 1956,
+          "n_neg": 3425,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": -2.3821864024167922,
+            "tpr": {
+              "rate": 0.255112,
+              "lo": 0.236287,
+              "hi": 0.274898,
+              "k": 499,
+              "n": 1956
+            },
+            "fpr": {
+              "rate": 0.009927,
+              "lo": 0.007113,
+              "hi": 0.013839,
+              "k": 34,
+              "n": 3425
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": -2.436013083996194,
+            "tpr": {
+              "rate": 0.786299,
+              "lo": 0.76758,
+              "hi": 0.803894,
+              "k": 1538,
+              "n": 1956
+            },
+            "fpr": {
+              "rate": 0.049927,
+              "lo": 0.043124,
+              "hi": 0.057739,
+              "k": 171,
+              "n": 3425
+            }
+          }
+        },
+        "combined": {
+          "auc": 0.9775661810584763,
+          "n_pos": 1136,
+          "n_neg": 2009,
+          "basis": "held-out half; logistic weights fitted on the other half",
+          "at_fpr_le_0.01": {
+            "threshold": 1.7398506515621825,
+            "tpr": {
+              "rate": 0.474472,
+              "lo": 0.445569,
+              "hi": 0.503547,
+              "k": 539,
+              "n": 1136
+            },
+            "fpr": {
+              "rate": 0.009955,
+              "lo": 0.006454,
+              "hi": 0.015327,
+              "k": 20,
+              "n": 2009
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 1.1193675668388448,
+            "tpr": {
+              "rate": 0.866197,
+              "lo": 0.845161,
+              "hi": 0.884765,
+              "k": 984,
+              "n": 1136
+            },
+            "fpr": {
+              "rate": 0.049776,
+              "lo": 0.041096,
+              "hi": 0.060175,
+              "k": 100,
+              "n": 2009
+            }
+          },
+          "model": {
+            "form": "w0 + w1*z(entropy_bits) + w2*z(-log10(chi+1))",
+            "w": [
+              -1.42206,
+              14.19218
+            ],
+            "b": -7.29827,
+            "mu": [
+              7.65963,
+              -3.06099
+            ],
+            "sd": [
+              0.91965,
+              0.97833
+            ]
+          }
+        },
+        "combined_in_sample": {
+          "auc": 0.9687712895377129,
+          "n_pos": 1956,
+          "n_neg": 3425,
+          "basis": "all blocks, fitted on half of them: IN-SAMPLE, reported only for comparability with the two above",
+          "at_fpr_le_0.01": {
+            "threshold": 2.0388844712161776,
+            "tpr": {
+              "rate": 0.255112,
+              "lo": 0.236287,
+              "hi": 0.274898,
+              "k": 499,
+              "n": 1956
+            },
+            "fpr": {
+              "rate": 0.009927,
+              "lo": 0.007113,
+              "hi": 0.013839,
+              "k": 34,
+              "n": 3425
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 1.2595799224099409,
+            "tpr": {
+              "rate": 0.78681,
+              "lo": 0.768106,
+              "hi": 0.804389,
+              "k": 1539,
+              "n": 1956
+            },
+            "fpr": {
+              "rate": 0.049927,
+              "lo": 0.043124,
+              "hi": 0.057739,
+              "k": 171,
+              "n": 3425
+            }
+          }
+        }
+      },
+      "distributions": {
+        "encrypted": {
+          "entropy_bits": {
+            "n": 1956,
+            "median": 7.988777499999999,
+            "p25": 7.98809325,
+            "p75": 7.989411499999999,
+            "iqr": 0.001318249999998855,
+            "min": 7.985319,
+            "max": 7.991711,
+            "mean": 7.988755582822105
+          },
+          "chi_square": {
+            "n": 1956,
+            "median": 254.0155,
+            "p25": 239.85925,
+            "p75": 269.44575,
+            "iqr": 29.586499999999972,
+            "min": 189.625,
+            "max": 332.781,
+            "mean": 254.70469376278078
+          }
+        },
+        "benign_high_entropy": {
+          "entropy_bits": {
+            "n": 3262,
+            "median": 7.9594195,
+            "p25": 7.7939817499999995,
+            "p75": 7.98325025,
+            "iqr": 0.18926850000000073,
+            "min": 1.118299,
+            "max": 7.992455,
+            "mean": 7.630914388718554
+          },
+          "chi_square": {
+            "n": 3262,
+            "median": 1004.797,
+            "p25": 381.39025000000004,
+            "p75": 8240.539499999999,
+            "iqr": 7859.149249999999,
+            "min": 170.188,
+            "max": 3306499.531,
+            "mean": 54430.432240343376
+          }
+        },
+        "benign_control": {
+          "entropy_bits": {
+            "n": 163,
+            "median": 4.983369,
+            "p25": 4.780323,
+            "p75": 5.153888,
+            "iqr": 0.37356500000000015,
+            "min": 4.419603,
+            "max": 5.438182,
+            "mean": 4.958451460122698
+          },
+          "chi_square": {
+            "n": 163,
+            "median": 180153.875,
+            "p25": 144759.125,
+            "p75": 229444.73450000002,
+            "iqr": 84685.60950000002,
+            "min": 120656.125,
+            "max": 411327.844,
+            "mean": 195819.8253680982
+          }
+        },
+        "type:aes_cbc": {
+          "entropy_bits": {
+            "n": 978,
+            "median": 7.988749,
+            "p25": 7.98806975,
+            "p75": 7.98935675,
+            "iqr": 0.001286999999999594,
+            "min": 7.98582,
+            "max": 7.991711,
+            "mean": 7.988718391615544
+          },
+          "chi_square": {
+            "n": 978,
+            "median": 254.937,
+            "p25": 241.164,
+            "p75": 270.23425,
+            "iqr": 29.070249999999987,
+            "min": 189.625,
+            "max": 323.844,
+            "mean": 255.54100511247432
+          }
+        },
+        "type:aes_ctr": {
+          "entropy_bits": {
+            "n": 978,
+            "median": 7.988825,
+            "p25": 7.98814325,
+            "p75": 7.98946,
+            "iqr": 0.0013167499999999777,
+            "min": 7.985319,
+            "max": 7.991548,
+            "mean": 7.988792774028636
+          },
+          "chi_square": {
+            "n": 978,
+            "median": 253.078,
+            "p25": 238.664,
+            "p75": 268.875,
+            "iqr": 30.211000000000013,
+            "min": 190.594,
+            "max": 332.781,
+            "mean": 253.86838241308794
+          }
+        },
+        "type:docx": {
+          "entropy_bits": {
+            "n": 3,
+            "median": 7.630389,
+            "p25": 7.6265775,
+            "p75": 7.7949079999999995,
+            "iqr": 0.16833049999999972,
+            "min": 7.622766,
+            "max": 7.959427,
+            "mean": 7.7375273333333325
+          },
+          "chi_square": {
+            "n": 3,
+            "median": 38665.062,
+            "p25": 20022.0,
+            "p75": 40303.406,
+            "iqr": 20281.406000000003,
+            "min": 1378.938,
+            "max": 41941.75,
+            "mean": 27328.583333333332
+          }
+        },
+        "type:gif": {
+          "entropy_bits": {
+            "n": 14,
+            "median": 5.771627,
+            "p25": 5.61513175,
+            "p75": 7.88590275,
+            "iqr": 2.270771,
+            "min": 5.537045,
+            "max": 7.909543,
+            "mean": 6.6164247142857135
+          },
+          "chi_square": {
+            "n": 14,
+            "median": 93484.75,
+            "p25": 2935.9452499999998,
+            "p75": 104474.7265,
+            "iqr": 101538.78125,
+            "min": 2185.75,
+            "max": 162467.375,
+            "mean": 67072.00442857142
+          }
+        },
+        "type:gzip": {
+          "entropy_bits": {
+            "n": 2,
+            "median": 7.976436,
+            "p25": 7.976114,
+            "p75": 7.976758,
+            "iqr": 0.000644000000000311,
+            "min": 7.975792,
+            "max": 7.97708,
+            "mean": 7.976436
+          },
+          "chi_square": {
+            "n": 2,
+            "median": 535.2339999999999,
+            "p25": 526.648,
+            "p75": 543.8199999999999,
+            "iqr": 17.171999999999912,
+            "min": 518.062,
+            "max": 552.406,
+            "mean": 535.2339999999999
+          }
+        },
+        "type:jpeg": {
+          "entropy_bits": {
+            "n": 166,
+            "median": 7.960473,
+            "p25": 7.947668999999999,
+            "p75": 7.96755125,
+            "iqr": 0.019882250000000212,
+            "min": 7.136581,
+            "max": 7.981384,
+            "mean": 7.927183427710841
+          },
+          "chi_square": {
+            "n": 166,
+            "median": 918.3125,
+            "p25": 756.3515,
+            "p75": 1312.52325,
+            "iqr": 556.17175,
+            "min": 437.375,
+            "max": 84975.531,
+            "mean": 2415.871445783133
+          }
+        },
+        "type:pdf": {
+          "entropy_bits": {
+            "n": 2183,
+            "median": 7.937753,
+            "p25": 7.686899,
+            "p75": 7.9814895,
+            "iqr": 0.2945905,
+            "min": 1.118299,
+            "max": 7.992455,
+            "mean": 7.54362185295463
+          },
+          "chi_square": {
+            "n": 2183,
+            "median": 1713.219,
+            "p25": 424.625,
+            "p75": 15700.469000000001,
+            "iqr": 15275.844000000001,
+            "min": 170.188,
+            "max": 3306499.531,
+            "mean": 75990.42134951887
+          }
+        },
+        "type:png": {
+          "entropy_bits": {
+            "n": 98,
+            "median": 7.9731165,
+            "p25": 7.96076675,
+            "p75": 7.97835875,
+            "iqr": 0.017591999999999608,
+            "min": 7.747176,
+            "max": 7.986578,
+            "mean": 7.965211459183672
+          },
+          "chi_square": {
+            "n": 98,
+            "median": 649.0464999999999,
+            "p25": 502.1405,
+            "p75": 984.836,
+            "iqr": 482.69550000000004,
+            "min": 306.812,
+            "max": 19722.75,
+            "mean": 1029.0573979591834
+          }
+        },
+        "type:pptx": {
+          "entropy_bits": {
+            "n": 135,
+            "median": 7.96159,
+            "p25": 7.841461499999999,
+            "p75": 7.9832755,
+            "iqr": 0.141814000000001,
+            "min": 6.881615,
+            "max": 7.987385,
+            "mean": 7.847322074074075
+          },
+          "chi_square": {
+            "n": 135,
+            "median": 938.75,
+            "p25": 383.687,
+            "p75": 6175.9535,
+            "iqr": 5792.2665,
+            "min": 286.75,
+            "max": 194658.094,
+            "mean": 11624.721962962965
+          }
+        },
+        "type:source": {
+          "entropy_bits": {
+            "n": 16,
+            "median": 4.668092,
+            "p25": 4.579594500000001,
+            "p75": 4.7960080000000005,
+            "iqr": 0.21641349999999981,
+            "min": 4.419603,
+            "max": 5.061301,
+            "mean": 4.6894580625
+          },
+          "chi_square": {
+            "n": 16,
+            "median": 338006.3595,
+            "p25": 298644.40625,
+            "p75": 361953.14875000005,
+            "iqr": 63308.74250000005,
+            "min": 240940.219,
+            "max": 411327.844,
+            "mean": 332713.66412500007
+          }
+        },
+        "type:text": {
+          "entropy_bits": {
+            "n": 147,
+            "median": 5.003272,
+            "p25": 4.819681,
+            "p75": 5.179651,
+            "iqr": 0.3599699999999997,
+            "min": 4.425413,
+            "max": 5.438182,
+            "mean": 4.987729653061226
+          },
+          "chi_square": {
+            "n": 147,
+            "median": 176377.531,
+            "p25": 143840.1875,
+            "p75": 217357.172,
+            "iqr": 73516.98449999999,
+            "min": 120656.125,
+            "max": 267062.5,
+            "mean": 180919.81570748292
+          }
+        },
+        "type:xlsx": {
+          "entropy_bits": {
+            "n": 42,
+            "median": 7.962384,
+            "p25": 7.927032,
+            "p75": 7.983156,
+            "iqr": 0.05612400000000051,
+            "min": 7.897865,
+            "max": 7.987592,
+            "mean": 7.954511238095237
+          },
+          "chi_square": {
+            "n": 42,
+            "median": 1208.719,
+            "p25": 380.844,
+            "p75": 1699.938,
+            "iqr": 1319.094,
+            "min": 281.094,
+            "max": 2414.812,
+            "mean": 1131.4583333333333
+          }
+        },
+        "type:zip": {
+          "entropy_bits": {
+            "n": 562,
+            "median": 7.982051,
+            "p25": 7.95016275,
+            "p75": 7.98665325,
+            "iqr": 0.0364905000000002,
+            "min": 3.974365,
+            "max": 7.989975,
+            "mean": 7.735607222419926
+          },
+          "chi_square": {
+            "n": 562,
+            "median": 414.625,
+            "p25": 302.7735,
+            "p75": 1293.6095,
+            "iqr": 990.836,
+            "min": 227.531,
+            "max": 491269.781,
+            "mean": 15132.341151245551
+          }
+        },
+        "type:zlib_text": {
+          "entropy_bits": {
+            "n": 57,
+            "median": 7.984867,
+            "p25": 7.983499,
+            "p75": 7.986361,
+            "iqr": 0.002861999999999476,
+            "min": 7.976012,
+            "max": 7.988337,
+            "mean": 7.984709614035086
+          },
+          "chi_square": {
+            "n": 57,
+            "median": 345.031,
+            "p25": 308.094,
+            "p75": 374.719,
+            "iqr": 66.625,
+            "min": 264.625,
+            "max": 556.656,
+            "mean": 347.3535964912281
+          }
+        }
+      },
+      "shipped_rule": {
+        "ent_min": 7.5,
+        "chi_max": 350.0,
+        "tpr": {
+          "rate": 1.0,
+          "lo": 0.99804,
+          "hi": 1.0,
+          "k": 1956,
+          "n": 1956
+        },
+        "fpr": {
+          "rate": 0.19562,
+          "lo": 0.18268,
+          "hi": 0.209243,
+          "k": 670,
+          "n": 3425
+        },
+        "fpr_by_type": {
+          "docx": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.561497,
+            "k": 0,
+            "n": 3
+          },
+          "gif": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.215311,
+            "k": 0,
+            "n": 14
+          },
+          "gzip": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.65762,
+            "k": 0,
+            "n": 2
+          },
+          "jpeg": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.022618,
+            "k": 0,
+            "n": 166
+          },
+          "pdf": {
+            "rate": 0.173614,
+            "lo": 0.158302,
+            "hi": 0.190073,
+            "k": 379,
+            "n": 2183
+          },
+          "png": {
+            "rate": 0.040816,
+            "lo": 0.015985,
+            "hi": 0.100288,
+            "k": 4,
+            "n": 98
+          },
+          "pptx": {
+            "rate": 0.155556,
+            "lo": 0.104051,
+            "hi": 0.22612,
+            "k": 21,
+            "n": 135
+          },
+          "source": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.193608,
+            "k": 0,
+            "n": 16
+          },
+          "text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.025467,
+            "k": 0,
+            "n": 147
+          },
+          "xlsx": {
+            "rate": 0.142857,
+            "lo": 0.06716,
+            "hi": 0.278411,
+            "k": 6,
+            "n": 42
+          },
+          "zip": {
+            "rate": 0.405694,
+            "lo": 0.365871,
+            "hi": 0.446797,
+            "k": 228,
+            "n": 562
+          },
+          "zlib_text": {
+            "rate": 0.561404,
+            "lo": 0.43278,
+            "hi": 0.682273,
+            "k": 32,
+            "n": 57
+          }
+        }
+      },
+      "calibrated_rule": {
+        "ent_min": 6.0,
+        "chi_max": 225.0,
+        "tpr_cal": 0.08536585365853659,
+        "fpr_cal": 0.0049435028248587575,
+        "tpr_eval": {
+          "rate": 0.089789,
+          "lo": 0.074518,
+          "hi": 0.107825,
+          "k": 102,
+          "n": 1136
+        },
+        "fpr_eval": {
+          "rate": 0.000996,
+          "lo": 0.000273,
+          "hi": 0.003623,
+          "k": 2,
+          "n": 2009
+        }
+      },
+      "first_vs_interior": {
+        "first_block": {
+          "n_pos": 94,
+          "n_neg": 200,
+          "auc_entropy": 0.9976063829787234,
+          "auc_chi_square": 0.9975797872340425,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.960738,
+              "hi": 1.0,
+              "k": 94,
+              "n": 94
+            },
+            "fpr": {
+              "rate": 0.055,
+              "lo": 0.030985,
+              "hi": 0.095787,
+              "k": 11,
+              "n": 200
+            },
+            "fpr_by_type": {
+              "docx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "gif": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "gzip": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.793451,
+                "k": 0,
+                "n": 1
+              },
+              "jpeg": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.08201,
+                "k": 0,
+                "n": 43
+              },
+              "pdf": {
+                "rate": 0.066667,
+                "lo": 0.026229,
+                "hi": 0.159254,
+                "k": 4,
+                "n": 60
+              },
+              "png": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.193608,
+                "k": 0,
+                "n": 16
+              },
+              "pptx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "source": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.258833,
+                "k": 0,
+                "n": 11
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.11697,
+                "k": 0,
+                "n": 29
+              },
+              "xlsx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.65762,
+                "k": 0,
+                "n": 2
+              },
+              "zip": {
+                "rate": 0.2,
+                "lo": 0.088606,
+                "hi": 0.39131,
+                "k": 5,
+                "n": 25
+              },
+              "zlib_text": {
+                "rate": 0.5,
+                "lo": 0.150039,
+                "hi": 0.849961,
+                "k": 2,
+                "n": 4
+              }
+            }
+          }
+        },
+        "interior_blocks": {
+          "n_pos": 1862,
+          "n_neg": 3225,
+          "auc_entropy": 0.9671351967959767,
+          "auc_chi_square": 0.9671598431294183,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.997941,
+              "hi": 1.0,
+              "k": 1862,
+              "n": 1862
+            },
+            "fpr": {
+              "rate": 0.204341,
+              "lo": 0.19078,
+              "hi": 0.218605,
+              "k": 659,
+              "n": 3225
+            },
+            "fpr_by_type": {
+              "gif": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.258833,
+                "k": 0,
+                "n": 11
+              },
+              "gzip": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.793451,
+                "k": 0,
+                "n": 1
+              },
+              "jpeg": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.030286,
+                "k": 0,
+                "n": 123
+              },
+              "pdf": {
+                "rate": 0.176637,
+                "lo": 0.161003,
+                "hi": 0.193439,
+                "k": 375,
+                "n": 2123
+              },
+              "png": {
+                "rate": 0.04878,
+                "lo": 0.019131,
+                "hi": 0.118815,
+                "k": 4,
+                "n": 82
+              },
+              "pptx": {
+                "rate": 0.159091,
+                "lo": 0.106473,
+                "hi": 0.23099,
+                "k": 21,
+                "n": 132
+              },
+              "source": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.434482,
+                "k": 0,
+                "n": 5
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.031528,
+                "k": 0,
+                "n": 118
+              },
+              "xlsx": {
+                "rate": 0.15,
+                "lo": 0.070612,
+                "hi": 0.290723,
+                "k": 6,
+                "n": 40
+              },
+              "zip": {
+                "rate": 0.41527,
+                "lo": 0.374338,
+                "hi": 0.457406,
+                "k": 223,
+                "n": 537
+              },
+              "zlib_text": {
+                "rate": 0.566038,
+                "lo": 0.432654,
+                "hi": 0.690496,
+                "k": 30,
+                "n": 53
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "block_size": 65536,
+      "n_pos": 1250,
+      "n_neg": 1753,
+      "n_cal": 1368,
+      "n_eval": 1635,
+      "n_neg_high_entropy": 1725,
+      "n_neg_control": 28,
+      "features": {
+        "entropy_bits": {
+          "auc": 0.9867678265830006,
+          "n_pos": 1250,
+          "n_neg": 1753,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": 7.997265,
+            "tpr": {
+              "rate": 0.3912,
+              "lo": 0.364519,
+              "hi": 0.418548,
+              "k": 489,
+              "n": 1250
+            },
+            "fpr": {
+              "rate": 0.009698,
+              "lo": 0.006064,
+              "hi": 0.015476,
+              "k": 17,
+              "n": 1753
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 7.996491,
+            "tpr": {
+              "rate": 0.9992,
+              "lo": 0.995482,
+              "hi": 0.999859,
+              "k": 1249,
+              "n": 1250
+            },
+            "fpr": {
+              "rate": 0.048488,
+              "lo": 0.039383,
+              "hi": 0.059568,
+              "k": 85,
+              "n": 1753
+            }
+          }
+        },
+        "chi_square": {
+          "auc": 0.9867080433542499,
+          "n_pos": 1250,
+          "n_neg": 1753,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": -2.396595089816278,
+            "tpr": {
+              "rate": 0.3864,
+              "lo": 0.359794,
+              "hi": 0.413702,
+              "k": 483,
+              "n": 1250
+            },
+            "fpr": {
+              "rate": 0.009698,
+              "lo": 0.006064,
+              "hi": 0.015476,
+              "k": 17,
+              "n": 1753
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": -2.507877451009736,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.996936,
+              "hi": 1.0,
+              "k": 1250,
+              "n": 1250
+            },
+            "fpr": {
+              "rate": 0.049629,
+              "lo": 0.040411,
+              "hi": 0.060817,
+              "k": 87,
+              "n": 1753
+            }
+          }
+        },
+        "combined": {
+          "auc": 0.9944718086839953,
+          "n_pos": 684,
+          "n_neg": 951,
+          "basis": "held-out half; logistic weights fitted on the other half",
+          "at_fpr_le_0.01": {
+            "threshold": 1.6235998955124238,
+            "tpr": {
+              "rate": 0.888889,
+              "lo": 0.863131,
+              "hi": 0.910303,
+              "k": 608,
+              "n": 684
+            },
+            "fpr": {
+              "rate": 0.009464,
+              "lo": 0.004987,
+              "hi": 0.017888,
+              "k": 9,
+              "n": 951
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 0.9819553899574611,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.994415,
+              "hi": 1.0,
+              "k": 684,
+              "n": 684
+            },
+            "fpr": {
+              "rate": 0.0347,
+              "lo": 0.024814,
+              "hi": 0.048331,
+              "k": 33,
+              "n": 951
+            }
+          },
+          "model": {
+            "form": "w0 + w1*z(entropy_bits) + w2*z(-log10(chi+1))",
+            "w": [
+              -1.79157,
+              13.95589
+            ],
+            "b": -7.67454,
+            "mu": [
+              7.75511,
+              -3.30387
+            ],
+            "sd": [
+              0.71066,
+              1.19901
+            ]
+          }
+        },
+        "combined_in_sample": {
+          "auc": 0.9867084997147747,
+          "n_pos": 1250,
+          "n_neg": 1753,
+          "basis": "all blocks, fitted on half of them: IN-SAMPLE, reported only for comparability with the two above",
+          "at_fpr_le_0.01": {
+            "threshold": 2.2747443231170212,
+            "tpr": {
+              "rate": 0.3872,
+              "lo": 0.360581,
+              "hi": 0.41451,
+              "k": 484,
+              "n": 1250
+            },
+            "fpr": {
+              "rate": 0.009698,
+              "lo": 0.006064,
+              "hi": 0.015476,
+              "k": 17,
+              "n": 1753
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 0.9819553899574611,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.996936,
+              "hi": 1.0,
+              "k": 1250,
+              "n": 1250
+            },
+            "fpr": {
+              "rate": 0.049629,
+              "lo": 0.040411,
+              "hi": 0.060817,
+              "k": 87,
+              "n": 1753
+            }
+          }
+        }
+      },
+      "distributions": {
+        "encrypted": {
+          "entropy_bits": {
+            "n": 1250,
+            "median": 7.997191,
+            "p25": 7.99702425,
+            "p75": 7.99735875,
+            "iqr": 0.00033450000000012636,
+            "min": 7.996464,
+            "max": 7.997901,
+            "mean": 7.997187402400002
+          },
+          "chi_square": {
+            "n": 1250,
+            "median": 254.9065,
+            "p25": 239.91,
+            "p75": 270.1855,
+            "iqr": 30.275499999999994,
+            "min": 190.742,
+            "max": 321.016,
+            "mean": 255.36224239999973
+          }
+        },
+        "benign_high_entropy": {
+          "entropy_bits": {
+            "n": 1725,
+            "median": 7.960712,
+            "p25": 7.719674,
+            "p75": 7.99172,
+            "iqr": 0.27204599999999957,
+            "min": 3.064626,
+            "max": 7.997569,
+            "mean": 7.656593603478268
+          },
+          "chi_square": {
+            "n": 1725,
+            "median": 4471.188,
+            "p25": 778.492,
+            "p75": 59982.148,
+            "iqr": 59203.656,
+            "min": 220.406,
+            "max": 7877085.781,
+            "mean": 208006.80231710104
+          }
+        },
+        "benign_control": {
+          "entropy_bits": {
+            "n": 28,
+            "median": 5.03736,
+            "p25": 4.962653,
+            "p75": 5.255156749999999,
+            "iqr": 0.29250374999999895,
+            "min": 4.580421,
+            "max": 5.361767,
+            "mean": 5.070781892857142
+          },
+          "chi_square": {
+            "n": 28,
+            "median": 664217.617,
+            "p25": 539284.7635,
+            "p75": 749148.203,
+            "iqr": 209863.43949999998,
+            "min": 505265.68,
+            "max": 971943.648,
+            "mean": 666858.7719642859
+          }
+        },
+        "type:aes_cbc": {
+          "entropy_bits": {
+            "n": 625,
+            "median": 7.997193,
+            "p25": 7.997012,
+            "p75": 7.997342,
+            "iqr": 0.00032999999999994145,
+            "min": 7.996581,
+            "max": 7.9978,
+            "mean": 7.997180360000002
+          },
+          "chi_square": {
+            "n": 625,
+            "median": 255.008,
+            "p25": 241.109,
+            "p75": 271.039,
+            "iqr": 29.92999999999998,
+            "min": 199.844,
+            "max": 311.328,
+            "mean": 256.03443839999966
+          }
+        },
+        "type:aes_ctr": {
+          "entropy_bits": {
+            "n": 625,
+            "median": 7.997191,
+            "p25": 7.997036,
+            "p75": 7.997369,
+            "iqr": 0.0003330000000003608,
+            "min": 7.996464,
+            "max": 7.997901,
+            "mean": 7.997194444799998
+          },
+          "chi_square": {
+            "n": 625,
+            "median": 254.75,
+            "p25": 238.641,
+            "p75": 268.672,
+            "iqr": 30.031000000000034,
+            "min": 190.742,
+            "max": 321.016,
+            "mean": 254.69004639999997
+          }
+        },
+        "type:gif": {
+          "entropy_bits": {
+            "n": 3,
+            "median": 5.790081,
+            "p25": 5.790081,
+            "p75": 6.845078,
+            "iqr": 1.0549970000000002,
+            "min": 5.790081,
+            "max": 7.900075,
+            "mean": 6.493412333333333
+          },
+          "chi_square": {
+            "n": 3,
+            "median": 399489.453,
+            "p25": 205030.74999999997,
+            "p75": 399489.453,
+            "iqr": 194458.703,
+            "min": 10572.047,
+            "max": 399489.453,
+            "mean": 269850.31766666664
+          }
+        },
+        "type:jpeg": {
+          "entropy_bits": {
+            "n": 25,
+            "median": 7.972705,
+            "p25": 7.969134,
+            "p75": 7.977735,
+            "iqr": 0.008600999999999637,
+            "min": 7.638918,
+            "max": 7.985341,
+            "mean": 7.93717396
+          },
+          "chi_square": {
+            "n": 25,
+            "median": 2399.258,
+            "p25": 2173.695,
+            "p75": 2926.836,
+            "iqr": 753.1409999999996,
+            "min": 1506.773,
+            "max": 50781.305,
+            "mean": 7169.305559999999
+          }
+        },
+        "type:pdf": {
+          "entropy_bits": {
+            "n": 1268,
+            "median": 7.898341500000001,
+            "p25": 7.616086,
+            "p75": 7.98478325,
+            "iqr": 0.3686972500000003,
+            "min": 3.064626,
+            "max": 7.997569,
+            "mean": 7.580776511829656
+          },
+          "chi_square": {
+            "n": 1268,
+            "median": 15316.1175,
+            "p25": 1499.1385,
+            "p75": 108941.26575,
+            "iqr": 107442.12725,
+            "min": 220.406,
+            "max": 7877085.781,
+            "mean": 273061.053846214
+          }
+        },
+        "type:png": {
+          "entropy_bits": {
+            "n": 18,
+            "median": 7.987342,
+            "p25": 7.97802775,
+            "p75": 7.98976125,
+            "iqr": 0.011733500000000063,
+            "min": 7.907471,
+            "max": 7.995501,
+            "mean": 7.980901833333332
+          },
+          "chi_square": {
+            "n": 18,
+            "median": 1232.07,
+            "p25": 964.75825,
+            "p75": 2016.967,
+            "iqr": 1052.2087500000002,
+            "min": 409.43,
+            "max": 17481.789,
+            "mean": 2311.5937777777776
+          }
+        },
+        "type:pptx": {
+          "entropy_bits": {
+            "n": 42,
+            "median": 7.9651510000000005,
+            "p25": 7.82975625,
+            "p75": 7.9942025,
+            "iqr": 0.16444625000000013,
+            "min": 7.341671,
+            "max": 7.996162,
+            "mean": 7.897230738095239
+          },
+          "chi_square": {
+            "n": 42,
+            "median": 4373.9295,
+            "p25": 534.1447499999999,
+            "p75": 30397.72475,
+            "iqr": 29863.58,
+            "min": 347.852,
+            "max": 239708.391,
+            "mean": 27773.106928571426
+          }
+        },
+        "type:text": {
+          "entropy_bits": {
+            "n": 28,
+            "median": 5.03736,
+            "p25": 4.962653,
+            "p75": 5.255156749999999,
+            "iqr": 0.29250374999999895,
+            "min": 4.580421,
+            "max": 5.361767,
+            "mean": 5.070781892857142
+          },
+          "chi_square": {
+            "n": 28,
+            "median": 664217.617,
+            "p25": 539284.7635,
+            "p75": 749148.203,
+            "iqr": 209863.43949999998,
+            "min": 505265.68,
+            "max": 971943.648,
+            "mean": 666858.7719642859
+          }
+        },
+        "type:xlsx": {
+          "entropy_bits": {
+            "n": 10,
+            "median": 7.978143,
+            "p25": 7.962049,
+            "p75": 7.992999,
+            "iqr": 0.03094999999999981,
+            "min": 7.961845,
+            "max": 7.995492,
+            "mean": 7.978105600000001
+          },
+          "chi_square": {
+            "n": 10,
+            "median": 2268.898,
+            "p25": 634.203,
+            "p75": 3527.016,
+            "iqr": 2892.813,
+            "min": 407.711,
+            "max": 3717.758,
+            "mean": 2111.1171999999997
+          }
+        },
+        "type:zip": {
+          "entropy_bits": {
+            "n": 346,
+            "median": 7.99298,
+            "p25": 7.97551675,
+            "p75": 7.99582225,
+            "iqr": 0.020305500000000087,
+            "min": 5.18817,
+            "max": 7.997336,
+            "mean": 7.856174332369926
+          },
+          "chi_square": {
+            "n": 346,
+            "median": 654.453,
+            "p25": 378.64225,
+            "p75": 2591.2365,
+            "iqr": 2212.59425,
+            "min": 241.945,
+            "max": 951627.656,
+            "mean": 29902.356517341035
+          }
+        },
+        "type:zlib_text": {
+          "entropy_bits": {
+            "n": 13,
+            "median": 7.995103,
+            "p25": 7.994774,
+            "p75": 7.995245,
+            "iqr": 0.0004710000000001102,
+            "min": 7.992589,
+            "max": 7.996126,
+            "mean": 7.994804923076922
+          },
+          "chi_square": {
+            "n": 13,
+            "median": 443.281,
+            "p25": 434.781,
+            "p75": 474.414,
+            "iqr": 39.63299999999998,
+            "min": 353.562,
+            "max": 671.43,
+            "mean": 471.4170769230769
+          }
+        }
+      },
+      "shipped_rule": {
+        "ent_min": 7.5,
+        "chi_max": 350.0,
+        "tpr": {
+          "rate": 1.0,
+          "lo": 0.996936,
+          "hi": 1.0,
+          "k": 1250,
+          "n": 1250
+        },
+        "fpr": {
+          "rate": 0.069595,
+          "lo": 0.0586,
+          "hi": 0.082472,
+          "k": 122,
+          "n": 1753
+        },
+        "fpr_by_type": {
+          "gif": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.561497,
+            "k": 0,
+            "n": 3
+          },
+          "jpeg": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.133192,
+            "k": 0,
+            "n": 25
+          },
+          "pdf": {
+            "rate": 0.044953,
+            "lo": 0.034857,
+            "hi": 0.057797,
+            "k": 57,
+            "n": 1268
+          },
+          "png": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.175879,
+            "k": 0,
+            "n": 18
+          },
+          "pptx": {
+            "rate": 0.02381,
+            "lo": 0.004215,
+            "hi": 0.123212,
+            "k": 1,
+            "n": 42
+          },
+          "text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.120643,
+            "k": 0,
+            "n": 28
+          },
+          "xlsx": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.277533,
+            "k": 0,
+            "n": 10
+          },
+          "zip": {
+            "rate": 0.184971,
+            "lo": 0.147597,
+            "hi": 0.229264,
+            "k": 64,
+            "n": 346
+          },
+          "zlib_text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.228095,
+            "k": 0,
+            "n": 13
+          }
+        }
+      },
+      "calibrated_rule": {
+        "ent_min": 6.0,
+        "chi_max": 225.0,
+        "tpr_cal": 0.06713780918727916,
+        "fpr_cal": 0.0012468827930174563,
+        "tpr_eval": {
+          "rate": 0.090643,
+          "lo": 0.071352,
+          "hi": 0.114506,
+          "k": 62,
+          "n": 684
+        },
+        "fpr_eval": {
+          "rate": 0.001052,
+          "lo": 0.000186,
+          "hi": 0.005932,
+          "k": 1,
+          "n": 951
+        }
+      },
+      "first_vs_interior": {
+        "first_block": {
+          "n_pos": 74,
+          "n_neg": 122,
+          "auc_entropy": 0.9916925121843154,
+          "auc_chi_square": 0.991249446167479,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.95065,
+              "hi": 1.0,
+              "k": 74,
+              "n": 74
+            },
+            "fpr": {
+              "rate": 0.016393,
+              "lo": 0.004507,
+              "hi": 0.057805,
+              "k": 2,
+              "n": 122
+            },
+            "fpr_by_type": {
+              "gif": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "jpeg": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.168179,
+                "k": 0,
+                "n": 19
+              },
+              "pdf": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.062118,
+                "k": 0,
+                "n": 58
+              },
+              "png": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.390334,
+                "k": 0,
+                "n": 6
+              },
+              "pptx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.258833,
+                "k": 0,
+                "n": 11
+              },
+              "xlsx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.65762,
+                "k": 0,
+                "n": 2
+              },
+              "zip": {
+                "rate": 0.125,
+                "lo": 0.034977,
+                "hi": 0.360228,
+                "k": 2,
+                "n": 16
+              },
+              "zlib_text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.489891,
+                "k": 0,
+                "n": 4
+              }
+            }
+          }
+        },
+        "interior_blocks": {
+          "n_pos": 1176,
+          "n_neg": 1631,
+          "auc_entropy": 0.9863703145267917,
+          "auc_chi_square": 0.9863059264171641,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.996744,
+              "hi": 1.0,
+              "k": 1176,
+              "n": 1176
+            },
+            "fpr": {
+              "rate": 0.073574,
+              "lo": 0.061881,
+              "hi": 0.087272,
+              "k": 120,
+              "n": 1631
+            },
+            "fpr_by_type": {
+              "jpeg": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.390334,
+                "k": 0,
+                "n": 6
+              },
+              "pdf": {
+                "rate": 0.047107,
+                "lo": 0.036536,
+                "hi": 0.060545,
+                "k": 57,
+                "n": 1210
+              },
+              "png": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.242494,
+                "k": 0,
+                "n": 12
+              },
+              "pptx": {
+                "rate": 0.025641,
+                "lo": 0.004541,
+                "hi": 0.13181,
+                "k": 1,
+                "n": 39
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.184318,
+                "k": 0,
+                "n": 17
+              },
+              "xlsx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.324408,
+                "k": 0,
+                "n": 8
+              },
+              "zip": {
+                "rate": 0.187879,
+                "lo": 0.149415,
+                "hi": 0.233525,
+                "k": 62,
+                "n": 330
+              },
+              "zlib_text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.299145,
+                "k": 0,
+                "n": 9
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "block_size": 262144,
+      "n_pos": 546,
+      "n_neg": 522,
+      "n_cal": 551,
+      "n_eval": 517,
+      "n_neg_high_entropy": 517,
+      "n_neg_control": 5,
+      "features": {
+        "entropy_bits": {
+          "auc": 0.9956072025037542,
+          "n_pos": 546,
+          "n_neg": 522,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": 7.99908,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.993014,
+              "hi": 1.0,
+              "k": 546,
+              "n": 546
+            },
+            "fpr": {
+              "rate": 0.009579,
+              "lo": 0.004098,
+              "hi": 0.022224,
+              "k": 5,
+              "n": 522
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 7.99908,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.993014,
+              "hi": 1.0,
+              "k": 546,
+              "n": 546
+            },
+            "fpr": {
+              "rate": 0.009579,
+              "lo": 0.004098,
+              "hi": 0.022224,
+              "k": 5,
+              "n": 522
+            }
+          }
+        },
+        "chi_square": {
+          "auc": 0.9955931680069611,
+          "n_pos": 546,
+          "n_neg": 522,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": -2.525543635005594,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.993014,
+              "hi": 1.0,
+              "k": 546,
+              "n": 546
+            },
+            "fpr": {
+              "rate": 0.009579,
+              "lo": 0.004098,
+              "hi": 0.022224,
+              "k": 5,
+              "n": 522
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": -2.525543635005594,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.993014,
+              "hi": 1.0,
+              "k": 546,
+              "n": 546
+            },
+            "fpr": {
+              "rate": 0.009579,
+              "lo": 0.004098,
+              "hi": 0.022224,
+              "k": 5,
+              "n": 522
+            }
+          }
+        },
+        "combined": {
+          "auc": 1.0,
+          "n_pos": 256,
+          "n_neg": 261,
+          "basis": "held-out half; logistic weights fitted on the other half",
+          "at_fpr_le_0.01": {
+            "threshold": 1.7880828446111074,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.985216,
+              "hi": 1.0,
+              "k": 256,
+              "n": 256
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.014505,
+              "k": 0,
+              "n": 261
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 1.7880828446111074,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.985216,
+              "hi": 1.0,
+              "k": 256,
+              "n": 256
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.014505,
+              "k": 0,
+              "n": 261
+            }
+          },
+          "model": {
+            "form": "w0 + w1*z(entropy_bits) + w2*z(-log10(chi+1))",
+            "w": [
+              -1.33971,
+              13.00181
+            ],
+            "b": -6.30188,
+            "mu": [
+              7.85689,
+              -3.42903
+            ],
+            "sd": [
+              0.44112,
+              1.38975
+            ]
+          }
+        },
+        "combined_in_sample": {
+          "auc": 0.9955931680069611,
+          "n_pos": 546,
+          "n_neg": 522,
+          "basis": "all blocks, fitted on half of them: IN-SAMPLE, reported only for comparability with the two above",
+          "at_fpr_le_0.01": {
+            "threshold": 1.718875975990871,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.993014,
+              "hi": 1.0,
+              "k": 546,
+              "n": 546
+            },
+            "fpr": {
+              "rate": 0.009579,
+              "lo": 0.004098,
+              "hi": 0.022224,
+              "k": 5,
+              "n": 522
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 1.718875975990871,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.993014,
+              "hi": 1.0,
+              "k": 546,
+              "n": 546
+            },
+            "fpr": {
+              "rate": 0.009579,
+              "lo": 0.004098,
+              "hi": 0.022224,
+              "k": 5,
+              "n": 522
+            }
+          }
+        }
+      },
+      "distributions": {
+        "encrypted": {
+          "entropy_bits": {
+            "n": 546,
+            "median": 7.999301,
+            "p25": 7.99926,
+            "p75": 7.999342,
+            "iqr": 8.200000000080365e-05,
+            "min": 7.99908,
+            "max": 7.999439,
+            "mean": 7.99930057875458
+          },
+          "chi_square": {
+            "n": 546,
+            "median": 254.0575,
+            "p25": 239.04675,
+            "p75": 268.779,
+            "iqr": 29.732249999999993,
+            "min": 203.781,
+            "max": 334.385,
+            "mean": 254.12284798534773
+          }
+        },
+        "benign_high_entropy": {
+          "entropy_bits": {
+            "n": 517,
+            "median": 7.92893,
+            "p25": 7.689621,
+            "p75": 7.993858,
+            "iqr": 0.30423700000000053,
+            "min": 4.711718,
+            "max": 7.999355,
+            "mean": 7.705578346228236
+          },
+          "chi_square": {
+            "n": 517,
+            "median": 44943.887,
+            "p25": 2325.322,
+            "p75": 367561.75,
+            "iqr": 365236.428,
+            "min": 233.295,
+            "max": 18105198.576,
+            "mean": 669119.7587466149
+          }
+        },
+        "benign_control": {
+          "entropy_bits": {
+            "n": 5,
+            "median": 5.045338,
+            "p25": 5.045338,
+            "p75": 5.334372,
+            "iqr": 0.289034,
+            "min": 5.045338,
+            "max": 5.336191,
+            "mean": 5.161315399999999
+          },
+          "chi_square": {
+            "n": 5,
+            "median": 2707607.797,
+            "p25": 2097858.268,
+            "p75": 2707607.797,
+            "iqr": 609749.5289999996,
+            "min": 2059286.164,
+            "max": 2707607.797,
+            "mean": 2455993.5645999997
+          }
+        },
+        "type:aes_cbc": {
+          "entropy_bits": {
+            "n": 273,
+            "median": 7.999297,
+            "p25": 7.999261,
+            "p75": 7.999335,
+            "iqr": 7.400000000057361e-05,
+            "min": 7.999134,
+            "max": 7.999439,
+            "mean": 7.999298633699631
+          },
+          "chi_square": {
+            "n": 273,
+            "median": 255.584,
+            "p25": 241.557,
+            "p75": 268.617,
+            "iqr": 27.06000000000003,
+            "min": 203.781,
+            "max": 314.043,
+            "mean": 254.81543223443217
+          }
+        },
+        "type:aes_ctr": {
+          "entropy_bits": {
+            "n": 273,
+            "median": 7.999308,
+            "p25": 7.999259,
+            "p75": 7.999345,
+            "iqr": 8.599999999958641e-05,
+            "min": 7.99908,
+            "max": 7.999428,
+            "mean": 7.999302523809526
+          },
+          "chi_square": {
+            "n": 273,
+            "median": 251.576,
+            "p25": 238.031,
+            "p75": 269.217,
+            "iqr": 31.18599999999998,
+            "min": 207.549,
+            "max": 334.385,
+            "mean": 253.43026373626378
+          }
+        },
+        "type:pdf": {
+          "entropy_bits": {
+            "n": 375,
+            "median": 7.84839,
+            "p25": 7.577667,
+            "p75": 7.9729205,
+            "iqr": 0.3952534999999999,
+            "min": 4.711718,
+            "max": 7.999355,
+            "mean": 7.625803061333334
+          },
+          "chi_square": {
+            "n": 375,
+            "median": 122338.533,
+            "p25": 13134.625,
+            "p75": 594571.7675000001,
+            "iqr": 581437.1425000001,
+            "min": 233.295,
+            "max": 18105198.576,
+            "mean": 896402.5373333332
+          }
+        },
+        "type:png": {
+          "entropy_bits": {
+            "n": 1,
+            "median": 7.996705,
+            "p25": 7.996705,
+            "p75": 7.996705,
+            "iqr": 0.0,
+            "min": 7.996705,
+            "max": 7.996705,
+            "mean": 7.996705
+          },
+          "chi_square": {
+            "n": 1,
+            "median": 1229.711,
+            "p25": 1229.711,
+            "p75": 1229.711,
+            "iqr": 0.0,
+            "min": 1229.711,
+            "max": 1229.711,
+            "mean": 1229.711
+          }
+        },
+        "type:pptx": {
+          "entropy_bits": {
+            "n": 10,
+            "median": 7.97757,
+            "p25": 7.89501125,
+            "p75": 7.991454,
+            "iqr": 0.09644275000000047,
+            "min": 7.715463,
+            "max": 7.997542,
+            "mean": 7.9295829
+          },
+          "chi_square": {
+            "n": 10,
+            "median": 13165.2305,
+            "p25": 3931.1455,
+            "p75": 86518.77549999999,
+            "iqr": 82587.62999999999,
+            "min": 941.305,
+            "max": 371838.389,
+            "mean": 72142.85549999999
+          }
+        },
+        "type:text": {
+          "entropy_bits": {
+            "n": 5,
+            "median": 5.045338,
+            "p25": 5.045338,
+            "p75": 5.334372,
+            "iqr": 0.289034,
+            "min": 5.045338,
+            "max": 5.336191,
+            "mean": 5.161315399999999
+          },
+          "chi_square": {
+            "n": 5,
+            "median": 2707607.797,
+            "p25": 2097858.268,
+            "p75": 2707607.797,
+            "iqr": 609749.5289999996,
+            "min": 2059286.164,
+            "max": 2707607.797,
+            "mean": 2455993.5645999997
+          }
+        },
+        "type:xlsx": {
+          "entropy_bits": {
+            "n": 2,
+            "median": 7.991184,
+            "p25": 7.991184,
+            "p75": 7.991184,
+            "iqr": 0.0,
+            "min": 7.991184,
+            "max": 7.991184,
+            "mean": 7.991184
+          },
+          "chi_square": {
+            "n": 2,
+            "median": 3338.049,
+            "p25": 3338.049,
+            "p75": 3338.049,
+            "iqr": 0.0,
+            "min": 3338.049,
+            "max": 3338.049,
+            "mean": 3338.049
+          }
+        },
+        "type:zip": {
+          "entropy_bits": {
+            "n": 127,
+            "median": 7.996977,
+            "p25": 7.9826125,
+            "p75": 7.9985665,
+            "iqr": 0.0159539999999998,
+            "min": 5.808333,
+            "max": 7.999194,
+            "mean": 7.91210514173228
+          },
+          "chi_square": {
+            "n": 127,
+            "median": 1101.398,
+            "p25": 520.2755,
+            "p75": 8151.213,
+            "iqr": 7630.9375,
+            "min": 292.816,
+            "max": 1860197.482,
+            "mean": 71283.78362992128
+          }
+        },
+        "type:zlib_text": {
+          "entropy_bits": {
+            "n": 2,
+            "median": 7.997801,
+            "p25": 7.997766,
+            "p75": 7.9978359999999995,
+            "iqr": 6.999999999912632e-05,
+            "min": 7.997731,
+            "max": 7.997871,
+            "mean": 7.997801
+          },
+          "chi_square": {
+            "n": 2,
+            "median": 794.4435000000001,
+            "p25": 780.7112500000001,
+            "p75": 808.17575,
+            "iqr": 27.46449999999993,
+            "min": 766.979,
+            "max": 821.908,
+            "mean": 794.4435000000001
+          }
+        }
+      },
+      "shipped_rule": {
+        "ent_min": 7.5,
+        "chi_max": 350.0,
+        "tpr": {
+          "rate": 1.0,
+          "lo": 0.993014,
+          "hi": 1.0,
+          "k": 546,
+          "n": 546
+        },
+        "fpr": {
+          "rate": 0.011494,
+          "lo": 0.005278,
+          "hi": 0.024848,
+          "k": 6,
+          "n": 522
+        },
+        "fpr_by_type": {
+          "pdf": {
+            "rate": 0.010667,
+            "lo": 0.004156,
+            "hi": 0.027101,
+            "k": 4,
+            "n": 375
+          },
+          "png": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.793451,
+            "k": 0,
+            "n": 1
+          },
+          "pptx": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.277533,
+            "k": 0,
+            "n": 10
+          },
+          "text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.434482,
+            "k": 0,
+            "n": 5
+          },
+          "xlsx": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.65762,
+            "k": 0,
+            "n": 2
+          },
+          "zip": {
+            "rate": 0.015748,
+            "lo": 0.004329,
+            "hi": 0.055602,
+            "k": 2,
+            "n": 127
+          },
+          "zlib_text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.65762,
+            "k": 0,
+            "n": 2
+          }
+        }
+      },
+      "calibrated_rule": {
+        "ent_min": 6.0,
+        "chi_max": 250.0,
+        "tpr_cal": 0.4379310344827586,
+        "fpr_cal": 0.007662835249042145,
+        "tpr_eval": {
+          "rate": 0.414062,
+          "lo": 0.35543,
+          "hi": 0.475236,
+          "k": 106,
+          "n": 256
+        },
+        "fpr_eval": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.014505,
+          "k": 0,
+          "n": 261
+        }
+      },
+      "first_vs_interior": {
+        "first_block": {
+          "n_pos": 42,
+          "n_neg": 71,
+          "auc_entropy": 1.0,
+          "auc_chi_square": 1.0,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.916201,
+              "hi": 1.0,
+              "k": 42,
+              "n": 42
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.051328,
+              "k": 0,
+              "n": 71
+            },
+            "fpr_by_type": {
+              "pdf": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0741,
+                "k": 0,
+                "n": 48
+              },
+              "png": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.793451,
+                "k": 0,
+                "n": 1
+              },
+              "pptx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.561497,
+                "k": 0,
+                "n": 3
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.489891,
+                "k": 0,
+                "n": 4
+              },
+              "xlsx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.65762,
+                "k": 0,
+                "n": 2
+              },
+              "zip": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.258833,
+                "k": 0,
+                "n": 11
+              },
+              "zlib_text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.65762,
+                "k": 0,
+                "n": 2
+              }
+            }
+          }
+        },
+        "interior_blocks": {
+          "n_pos": 504,
+          "n_neg": 451,
+          "auc_entropy": 0.9949406961602083,
+          "auc_chi_square": 0.9949318973709218,
+          "shipped_rule": {
+            "ent_min": 7.5,
+            "chi_max": 350.0,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.992436,
+              "hi": 1.0,
+              "k": 504,
+              "n": 504
+            },
+            "fpr": {
+              "rate": 0.013304,
+              "lo": 0.006111,
+              "hi": 0.028717,
+              "k": 6,
+              "n": 451
+            },
+            "fpr_by_type": {
+              "pdf": {
+                "rate": 0.012232,
+                "lo": 0.004767,
+                "hi": 0.031025,
+                "k": 4,
+                "n": 327
+              },
+              "pptx": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.35433,
+                "k": 0,
+                "n": 7
+              },
+              "text": {
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.793451,
+                "k": 0,
+                "n": 1
+              },
+              "zip": {
+                "rate": 0.017241,
+                "lo": 0.004741,
+                "hi": 0.060691,
+                "k": 2,
+                "n": 116
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "block_size": "whole",
+      "n_pos": 100,
+      "n_neg": 357,
+      "n_cal": 208,
+      "n_eval": 249,
+      "n_neg_high_entropy": 255,
+      "n_neg_control": 102,
+      "features": {
+        "entropy_bits": {
+          "auc": 0.9761904761904762,
+          "n_pos": 100,
+          "n_neg": 357,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": 7.998682,
+            "tpr": {
+              "rate": 0.58,
+              "lo": 0.482065,
+              "hi": 0.672016,
+              "k": 58,
+              "n": 100
+            },
+            "fpr": {
+              "rate": 0.008403,
+              "lo": 0.002862,
+              "hi": 0.024412,
+              "k": 3,
+              "n": 357
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 7.996095,
+            "tpr": {
+              "rate": 0.8,
+              "lo": 0.711171,
+              "hi": 0.866633,
+              "k": 80,
+              "n": 100
+            },
+            "fpr": {
+              "rate": 0.039216,
+              "lo": 0.023501,
+              "hi": 0.064741,
+              "k": 14,
+              "n": 357
+            }
+          }
+        },
+        "chi_square": {
+          "auc": 1.0,
+          "n_pos": 100,
+          "n_neg": 357,
+          "basis": "all blocks; no fitting needed",
+          "at_fpr_le_0.01": {
+            "threshold": -2.4883095315016406,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.963007,
+              "hi": 1.0,
+              "k": 100,
+              "n": 100
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.010646,
+              "k": 0,
+              "n": 357
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": -2.4883095315016406,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.963007,
+              "hi": 1.0,
+              "k": 100,
+              "n": 100
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.010646,
+              "k": 0,
+              "n": 357
+            }
+          }
+        },
+        "combined": {
+          "auc": 1.0,
+          "n_pos": 60,
+          "n_neg": 189,
+          "basis": "held-out half; logistic weights fitted on the other half",
+          "at_fpr_le_0.01": {
+            "threshold": 2.186596773634699,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.939828,
+              "hi": 1.0,
+              "k": 60,
+              "n": 60
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.01992,
+              "k": 0,
+              "n": 189
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 2.186596773634699,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.939828,
+              "hi": 1.0,
+              "k": 60,
+              "n": 60
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.01992,
+              "k": 0,
+              "n": 189
+            }
+          },
+          "model": {
+            "form": "w0 + w1*z(entropy_bits) + w2*z(-log10(chi+1))",
+            "w": [
+              -2.5298,
+              12.66311
+            ],
+            "b": -10.25562,
+            "mu": [
+              7.08012,
+              -3.93221
+            ],
+            "sd": [
+              1.35888,
+              1.29174
+            ]
+          }
+        },
+        "combined_in_sample": {
+          "auc": 1.0,
+          "n_pos": 100,
+          "n_neg": 357,
+          "basis": "all blocks, fitted on half of them: IN-SAMPLE, reported only for comparability with the two above",
+          "at_fpr_le_0.01": {
+            "threshold": 2.186596773634699,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.963007,
+              "hi": 1.0,
+              "k": 100,
+              "n": 100
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.010646,
+              "k": 0,
+              "n": 357
+            }
+          },
+          "at_fpr_le_0.05": {
+            "threshold": 2.186596773634699,
+            "tpr": {
+              "rate": 1.0,
+              "lo": 0.963007,
+              "hi": 1.0,
+              "k": 100,
+              "n": 100
+            },
+            "fpr": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.010646,
+              "k": 0,
+              "n": 357
+            }
+          }
+        }
+      },
+      "distributions": {
+        "encrypted": {
+          "entropy_bits": {
+            "n": 100,
+            "median": 7.999137,
+            "p25": 7.9968675,
+            "p75": 7.9998255,
+            "iqr": 0.0029580000000004603,
+            "min": 7.978895,
+            "max": 7.999982,
+            "mean": 7.99720197
+          },
+          "chi_square": {
+            "n": 100,
+            "median": 251.924,
+            "p25": 241.33724999999998,
+            "p75": 269.47475000000003,
+            "iqr": 28.137500000000045,
+            "min": 175.545,
+            "max": 306.829,
+            "mean": 253.15171
+          }
+        },
+        "benign_high_entropy": {
+          "entropy_bits": {
+            "n": 255,
+            "median": 7.924054,
+            "p25": 7.6924785,
+            "p75": 7.976464,
+            "iqr": 0.2839855,
+            "min": 3.230927,
+            "max": 7.999665,
+            "mean": 7.651183156862743
+          },
+          "chi_square": {
+            "n": 255,
+            "median": 3976.918,
+            "p25": 1277.8310000000001,
+            "p75": 29640.492,
+            "iqr": 28362.661,
+            "min": 320.344,
+            "max": 110433826.731,
+            "mean": 996893.9654313739
+          }
+        },
+        "benign_control": {
+          "entropy_bits": {
+            "n": 102,
+            "median": 4.8349835,
+            "p25": 4.6665,
+            "p75": 5.005258250000001,
+            "iqr": 0.3387582500000006,
+            "min": 4.414561,
+            "max": 5.329234,
+            "mean": 4.845343333333333
+          },
+          "chi_square": {
+            "n": 102,
+            "median": 170477.74599999998,
+            "p25": 85929.415,
+            "p75": 422626.54625,
+            "iqr": 336697.13125000003,
+            "min": 22265.125,
+            "max": 4727242.588,
+            "mean": 419808.0900196078
+          }
+        },
+        "type:aes_cbc": {
+          "entropy_bits": {
+            "n": 50,
+            "median": 7.9991354999999995,
+            "p25": 7.997066,
+            "p75": 7.99980425,
+            "iqr": 0.002738250000000164,
+            "min": 7.978895,
+            "max": 7.999982,
+            "mean": 7.997180899999997
+          },
+          "chi_square": {
+            "n": 50,
+            "median": 254.517,
+            "p25": 243.32025,
+            "p75": 268.77775,
+            "iqr": 25.45750000000004,
+            "min": 205.747,
+            "max": 306.829,
+            "mean": 254.85593999999998
+          }
+        },
+        "type:aes_ctr": {
+          "entropy_bits": {
+            "n": 50,
+            "median": 7.999181500000001,
+            "p25": 7.99698175,
+            "p75": 7.999792,
+            "iqr": 0.002810250000000458,
+            "min": 7.979935,
+            "max": 7.999981,
+            "mean": 7.997223039999998
+          },
+          "chi_square": {
+            "n": 50,
+            "median": 248.09949999999998,
+            "p25": 237.27525,
+            "p75": 269.63775,
+            "iqr": 32.36249999999998,
+            "min": 175.545,
+            "max": 295.158,
+            "mean": 251.44748000000004
+          }
+        },
+        "type:docx": {
+          "entropy_bits": {
+            "n": 3,
+            "median": 7.538568,
+            "p25": 7.506882,
+            "p75": 7.691834,
+            "iqr": 0.184952,
+            "min": 7.475196,
+            "max": 7.8451,
+            "mean": 7.619621333333334
+          },
+          "chi_square": {
+            "n": 3,
+            "median": 72296.799,
+            "p25": 41772.8605,
+            "p75": 75678.9255,
+            "iqr": 33906.064999999995,
+            "min": 11248.922,
+            "max": 79061.052,
+            "mean": 54202.257666666665
+          }
+        },
+        "type:gif": {
+          "entropy_bits": {
+            "n": 32,
+            "median": 6.857194,
+            "p25": 5.898808,
+            "p75": 7.4840065,
+            "iqr": 1.5851984999999997,
+            "min": 3.230927,
+            "max": 7.949052,
+            "mean": 6.415714906249999
+          },
+          "chi_square": {
+            "n": 32,
+            "median": 12685.337,
+            "p25": 6835.17625,
+            "p75": 21680.152,
+            "iqr": 14844.975749999998,
+            "min": 979.862,
+            "max": 485139.219,
+            "mean": 48485.53584375
+          }
+        },
+        "type:gzip": {
+          "entropy_bits": {
+            "n": 1,
+            "median": 7.989228,
+            "p25": 7.989228,
+            "p75": 7.989228,
+            "iqr": 0.0,
+            "min": 7.989228,
+            "max": 7.989228,
+            "mean": 7.989228
+          },
+          "chi_square": {
+            "n": 1,
+            "median": 719.354,
+            "p25": 719.354,
+            "p75": 719.354,
+            "iqr": 0.0,
+            "min": 719.354,
+            "max": 719.354,
+            "mean": 719.354
+          }
+        },
+        "type:jpeg": {
+          "entropy_bits": {
+            "n": 60,
+            "median": 7.967607,
+            "p25": 7.87800625,
+            "p75": 7.97806925,
+            "iqr": 0.10006299999999957,
+            "min": 6.108938,
+            "max": 7.986028,
+            "mean": 7.885195499999998
+          },
+          "chi_square": {
+            "n": 60,
+            "median": 2464.4645,
+            "p25": 1430.61125,
+            "p75": 3585.5235000000002,
+            "iqr": 2154.9122500000003,
+            "min": 836.808,
+            "max": 105562.774,
+            "mean": 5321.036100000001
+          }
+        },
+        "type:pdf": {
+          "entropy_bits": {
+            "n": 60,
+            "median": 7.923089,
+            "p25": 7.79468975,
+            "p75": 7.97022775,
+            "iqr": 0.17553800000000042,
+            "min": 6.046715,
+            "max": 7.996845,
+            "mean": 7.797826550000001
+          },
+          "chi_square": {
+            "n": 60,
+            "median": 345583.45849999995,
+            "p25": 21304.199500000002,
+            "p75": 1167522.88375,
+            "iqr": 1146218.68425,
+            "min": 1102.132,
+            "max": 110433826.731,
+            "mean": 4045762.5872166688
+          }
+        },
+        "type:png": {
+          "entropy_bits": {
+            "n": 60,
+            "median": 7.920102,
+            "p25": 7.83378,
+            "p75": 7.9663385,
+            "iqr": 0.13255850000000002,
+            "min": 6.904419,
+            "max": 7.996594,
+            "mean": 7.8102770999999995
+          },
+          "chi_square": {
+            "n": 60,
+            "median": 890.038,
+            "p25": 550.9345000000001,
+            "p75": 3703.02475,
+            "iqr": 3152.09025,
+            "min": 320.344,
+            "max": 16327.397,
+            "mean": 3003.4795500000005
+          }
+        },
+        "type:pptx": {
+          "entropy_bits": {
+            "n": 3,
+            "median": 7.912386,
+            "p25": 7.912385499999999,
+            "p75": 7.943749,
+            "iqr": 0.03136350000000121,
+            "min": 7.912385,
+            "max": 7.975112,
+            "mean": 7.9332943333333334
+          },
+          "chi_square": {
+            "n": 3,
+            "median": 334561.3,
+            "p25": 184673.51899999997,
+            "p75": 344642.68649999995,
+            "iqr": 159969.16749999998,
+            "min": 34785.738,
+            "max": 354724.073,
+            "mean": 241357.037
+          }
+        },
+        "type:source": {
+          "entropy_bits": {
+            "n": 42,
+            "median": 4.729239,
+            "p25": 4.59136775,
+            "p75": 4.8399395,
+            "iqr": 0.24857174999999998,
+            "min": 4.414561,
+            "max": 5.104221,
+            "mean": 4.734944190476189
+          },
+          "chi_square": {
+            "n": 42,
+            "median": 169094.372,
+            "p25": 85565.15174999999,
+            "p75": 329364.96125,
+            "iqr": 243799.8095,
+            "min": 25782.803,
+            "max": 1313940.063,
+            "mean": 277258.58340476186
+          }
+        },
+        "type:text": {
+          "entropy_bits": {
+            "n": 60,
+            "median": 4.946963,
+            "p25": 4.748844999999999,
+            "p75": 5.0872145,
+            "iqr": 0.33836950000000066,
+            "min": 4.522643,
+            "max": 5.329234,
+            "mean": 4.922622733333335
+          },
+          "chi_square": {
+            "n": 60,
+            "median": 179132.5185,
+            "p25": 85929.415,
+            "p75": 514481.301,
+            "iqr": 428551.886,
+            "min": 22265.125,
+            "max": 4727242.588,
+            "mean": 519592.74464999995
+          }
+        },
+        "type:xlsx": {
+          "entropy_bits": {
+            "n": 2,
+            "median": 7.992693,
+            "p25": 7.992693,
+            "p75": 7.992693,
+            "iqr": 0.0,
+            "min": 7.992693,
+            "max": 7.992693,
+            "mean": 7.992693
+          },
+          "chi_square": {
+            "n": 2,
+            "median": 3907.536,
+            "p25": 3907.536,
+            "p75": 3907.536,
+            "iqr": 0.0,
+            "min": 3907.536,
+            "max": 3907.536,
+            "mean": 3907.536
+          }
+        },
+        "type:zip": {
+          "entropy_bits": {
+            "n": 30,
+            "median": 7.956866,
+            "p25": 7.82935325,
+            "p75": 7.99521225,
+            "iqr": 0.1658590000000002,
+            "min": 5.642767,
+            "max": 7.999665,
+            "mean": 7.784261700000002
+          },
+          "chi_square": {
+            "n": 30,
+            "median": 4324.897,
+            "p25": 1864.22275,
+            "p75": 50437.97025,
+            "iqr": 48573.7475,
+            "min": 327.038,
+            "max": 6623366.178,
+            "mean": 283767.9123333333
+          }
+        },
+        "type:zlib_text": {
+          "entropy_bits": {
+            "n": 4,
+            "median": 7.99771,
+            "p25": 7.997048250000001,
+            "p75": 7.9980785,
+            "iqr": 0.0010302499999994552,
+            "min": 7.995942,
+            "max": 7.998305,
+            "mean": 7.997416749999999
+          },
+          "chi_square": {
+            "n": 4,
+            "median": 793.02,
+            "p25": 709.63925,
+            "p75": 820.42725,
+            "iqr": 110.78800000000001,
+            "min": 501.992,
+            "max": 860.154,
+            "mean": 737.0465
+          }
+        }
+      },
+      "shipped_rule": {
+        "ent_min": 7.5,
+        "chi_max": 350.0,
+        "tpr": {
+          "rate": 1.0,
+          "lo": 0.963007,
+          "hi": 1.0,
+          "k": 100,
+          "n": 100
+        },
+        "fpr": {
+          "rate": 0.014006,
+          "lo": 0.005997,
+          "hi": 0.032362,
+          "k": 5,
+          "n": 357
+        },
+        "fpr_by_type": {
+          "docx": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.561497,
+            "k": 0,
+            "n": 3
+          },
+          "gif": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.107179,
+            "k": 0,
+            "n": 32
+          },
+          "gzip": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.793451,
+            "k": 0,
+            "n": 1
+          },
+          "jpeg": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.060172,
+            "k": 0,
+            "n": 60
+          },
+          "pdf": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.060172,
+            "k": 0,
+            "n": 60
+          },
+          "png": {
+            "rate": 0.05,
+            "lo": 0.01715,
+            "hi": 0.137005,
+            "k": 3,
+            "n": 60
+          },
+          "pptx": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.561497,
+            "k": 0,
+            "n": 3
+          },
+          "source": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.083799,
+            "k": 0,
+            "n": 42
+          },
+          "text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.060172,
+            "k": 0,
+            "n": 60
+          },
+          "xlsx": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.65762,
+            "k": 0,
+            "n": 2
+          },
+          "zip": {
+            "rate": 0.066667,
+            "lo": 0.018477,
+            "hi": 0.213235,
+            "k": 2,
+            "n": 30
+          },
+          "zlib_text": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.489891,
+            "k": 0,
+            "n": 4
+          }
+        }
+      },
+      "calibrated_rule": {
+        "ent_min": 6.0,
+        "chi_max": 300.0,
+        "tpr_cal": 1.0,
+        "fpr_cal": 0.0,
+        "tpr_eval": {
+          "rate": 0.983333,
+          "lo": 0.911449,
+          "hi": 0.997052,
+          "k": 59,
+          "n": 60
+        },
+        "fpr_eval": {
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.01992,
+          "k": 0,
+          "n": 189
+        }
+      }
+    }
+  ],
+  "runtime_seconds": 74.28
+}

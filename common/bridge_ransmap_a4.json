@@ -1,0 +1,22 @@
+{
+ "status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+ "why_this_file_exists": "Binds ONE measured T1486 anchor, emitted on a real RanSMAP ransomware trace by T1486_sessions/scripts/05_overwrite_detector.py, to the host the real-EVTX T1070 run analyses. RanSMAP and the EVTX corpus share no entity and no clock, so this identification is declared.",
+ "clock_note": "A4 window declared as [0, 3600], covering the whole consuming T1070 run; not a test.",
+ "ground_truth_leak_note": "1 binding, ground_truth_derived: the RanSMAP run was chosen BECAUSE it is ransomware (the lexicographically first Conti trace the detector alarmed on, held out by application). Any gain at stage 5 is a CEILING for the true-origin case. There is no cost arm: none of the 7 false-positive anchors is bound, because the stage-5 corpus has only one analysed host.",
+ "bindings": [
+  {
+   "link": "A4",
+   "from_kit": "T1486",
+   "from_subject_kind": "host",
+   "from_subject": "ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-00-53",
+   "to_kit": "T1070",
+   "to_subject_kind": "host",
+   "to_subject": "fs03vuln.offsec.lan",
+   "basis": "SYNTHETIC and ground_truth_derived: a real RanSMAP Windows guest on which the measured overwrite detector alarmed during a real Conti run, identified with the real EVTX corpus's modal host. The detection and its confidence are measured; the identification is an assumption. Ceiling, not finding.",
+   "to_valid_from": 0,
+   "to_ttl_seconds": 3600,
+   "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to the RanSMAP trace clock",
+   "note": "measured A4 anchor, 28 Oct"
+  }
+ ]
+}

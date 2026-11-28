@@ -1,0 +1,118 @@
+{
+ "source": "real",
+ "source_note": "RanSMAP dataset/original (1,439 runs) for the operating point; dataset/mix for recall under concurrent benign load",
+ "detector": "high-entropy in-place overwrite, R_winshare (SSD-Insider's signal, Baek et al. 2018), LOAO held out by application",
+ "operating_point_emitted": {
+  "caveats": [
+   "SSD-Insider's signal (Baek et al. 2018), not a new detector",
+   "out-of-place ransomware (new file + delete original) evades it by construction",
+   "RanSMAP has no benign in-place encryptor or database workload; SSD-Insider's own false alarms came from wiping and database updates",
+   "run level on one guest; no sessions, so per-session keying is untested",
+   "unit of generalisation: 6 ransomware families, 6 other applications",
+   "FPR measured (7/720 false alarms), not floored: LR+ and confidence are point estimates, not bounds"
+  ],
+  "confidence_is_lower_bound": false,
+  "detector": "T1486 high-entropy in-place overwrite R_winshare (SSD-Insider signal), LOAO held-out, real RanSMAP dataset/original",
+  "effective_fpr": 0.009722222222222222,
+  "eval_file": "results/overwrite_eval_original.json",
+  "features_sha256": "ec615182d562e1c2fbf1d2fd89736ca555e8abda9f4b15e67015155f268088de",
+  "fpr": 0.009722222222222222,
+  "fpr_is_floored": false,
+  "lr_plus": 83.8307172660441,
+  "lr_plus_refused": null,
+  "n_neg": 720,
+  "n_pos": 719,
+  "source": "measured on real RanSMAP traces, held-out by application",
+  "threshold": null,
+  "tpr": 0.8150208623087621
+ },
+ "summary": {
+  "original_held_out": {
+   "tp": 586,
+   "fn": 133,
+   "fp": 7,
+   "tn": 713,
+   "tpr": 0.8150208623087621,
+   "fpr": 0.009722222222222222,
+   "lr_plus": 83.8307172660441,
+   "per_app_flagged": {
+    "AESCrypt": "1/120",
+    "Conti": "120/120",
+    "Darkside": "120/120",
+    "Firefox": "0/120",
+    "Idle": "2/120",
+    "LockBit": "117/119",
+    "Office": "0/120",
+    "REvil": "119/120",
+    "Ryuk": "24/120",
+    "SDelete": "0/120",
+    "WannaCry": "86/120",
+    "Zip": "4/120"
+   }
+  },
+  "mix_frozen_threshold": {
+   "recall": 0.53,
+   "hits": 53,
+   "n": 100,
+   "recall_ci95": [
+    0.4328868313724773,
+    0.6248934801789626
+   ],
+   "by_combo": {
+    "AESCrypt_Conti": "2/10",
+    "AESCrypt_REvil": "0/10",
+    "Firefox_Conti": "10/10",
+    "Firefox_Office_REvil": "10/10",
+    "Firefox_REvil": "10/10",
+    "Office_REvil": "10/10",
+    "SDelete_Conti": "5/10",
+    "SDelete_REvil": "2/10",
+    "Zip_Conti": "3/10",
+    "Zip_REvil": "1/10"
+   },
+   "by_benign_app": {
+    "AESCrypt": "2/20",
+    "Firefox": "20/20",
+    "Firefox_Office": "10/10",
+    "Office": "10/10",
+    "SDelete": "7/20",
+    "Zip": "4/20"
+   },
+   "by_ransomware": {
+    "Conti": "20/40",
+    "REvil": "33/60"
+   },
+   "latency_s_from_first_overwrite": {
+    "median": 69,
+    "max": 172
+   }
+  }
+ },
+ "anchor_a3_consumed": {
+  "file": null,
+  "n_in_file": 0,
+  "used": false,
+  "why": "recorded, not consumed: no content gate for A3 to relax, and RanSMAP guests share no host or session with the LANL log. Stage 4 is identical in every ablation mode by construction."
+ },
+ "upstream_operating_point_received": null,
+ "anchor_a4_emitted": {
+  "raw_file": "T1486_sessions/results/anchors_a4_overwrite.jsonl",
+  "n_raw": 593,
+  "file": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl",
+  "n_passed_on": 1,
+  "bridge": "common/bridge_chain_real.json",
+  "no_bridge": false,
+  "rebind_returncode": 0,
+  "rebind_stdout_tail": "ct\": {\n    \"fs03vuln.offsec.lan <- ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-00-53\": 1\n  }\n}\nwrote T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl\nwrote T1486_sessions/results/anchors_a4_real28b_nobridge.rebind_report.json\nskipped 592: [('9722579fc86b4bdf9b0218479bdaad94', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-08-27' has no binding in common/bridge_chain_real.json\"), ('ef8c74093ef84be4ab1ad78ccdefba00', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-15-29' has no binding in common/bridge_chain_real.json\"), ('7590298a1b5d4db9aa0654678c04c8a9', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-33-26' has no binding in common/bridge_chain_real.json\"), ('3ce21bc4dd5f48d689c26c2e3619b00d', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-22-10' has no binding in common/bridge_chain_real.json\"), ('b6a9b2821a944407a75998518d70fbd9', \"group 'ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-42-34' has no binding in common/bridge_chain_real.json\")]\n",
+  "rebind_report": "T1486_sessions/results/anchors_a4_real28b_nobridge.jsonl.rebind_report.json"
+ },
+ "caveats": [
+  "SSD-Insider's signal (Baek et al. 2018), not a new detector",
+  "out-of-place ransomware (new file + delete original) evades it by construction",
+  "RanSMAP has no benign in-place encryptor or database workload; SSD-Insider's own false alarms came from wiping and database updates",
+  "run level on one guest; no sessions, so per-session keying is untested",
+  "unit of generalisation: 6 ransomware families, 6 other applications",
+  "FPR measured (7/720 false alarms), not floored: LR+ and confidence are point estimates, not bounds",
+  "share rules lose recall when an encryptor, archiver or wiper runs concurrently (mix: AESCrypt 2/20, Zip 4/20, SDelete 7/20); the operating point overstates recall there"
+ ]
+}

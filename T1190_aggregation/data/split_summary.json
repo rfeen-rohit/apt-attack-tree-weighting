@@ -1,0 +1,66 @@
+{
+  "train": {
+    "benign": 1820,
+    "malicious": 292,
+    "groups": [
+      "benign_wordpress",
+      "shell_tennc/asp",
+      "shell_tennc/aspx",
+      "shell_tennc/drag",
+      "shell_tennc/jsp",
+      "shell_tennc/jspx",
+      "shell_tennc/php",
+      "shell_tennc/webshell-free"
+    ]
+  },
+  "calib": {
+    "benign": 3232,
+    "malicious": 80,
+    "groups": [
+      "benign_joomla",
+      "shell_tennc/Backdoor Dev Shells",
+      "shell_tennc/fuzzdb-webshell",
+      "shell_tennc/upsi1on",
+      "shell_tennc/web-malware-collection-13-06-2012",
+      "shell_tennc/wsMemShell"
+    ]
+  },
+  "test": {
+    "benign": 5996,
+    "malicious": 174,
+    "groups": [
+      "benign_drupal",
+      "shell_johntroony",
+      "shell_tennc/Behinder",
+      "shell_tennc/Godzilla",
+      "shell_tennc/antSword-shells",
+      "shell_tennc/b4tm4n-toolz",
+      "shell_tennc/caidao-shell",
+      "shell_tennc/net-friend",
+      "shell_tennc/www-7jyewu-cn"
+    ]
+  },
+  "config": {
+    "min_bytes": 200,
+    "max_bytes": 300000,
+    "jaccard": 0.85,
+    "sample_cap": 6000,
+    "seed": 42,
+    "split_json": null
+  },
+  "path_style": "relative to the kit root",
+  "auto_assigned_groups": {
+    "shell_tennc/Backdoor Dev Shells": "calib",
+    "shell_tennc/_root": "test",
+    "shell_tennc/b4tm4n-toolz": "test",
+    "shell_tennc/drag": "train",
+    "shell_tennc/jspx": "train",
+    "shell_tennc/upsi1on": "calib",
+    "shell_tennc/webshell-free": "train",
+    "shell_tennc/wsMemShell": "calib"
+  },
+  "dropped_repeating_train": {
+    "test": 17,
+    "calib": 9
+  }
+}

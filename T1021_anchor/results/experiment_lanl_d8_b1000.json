@@ -1,0 +1,1026 @@
+{
+  "config": {
+    "budget": 1000,
+    "activity_window": 3600,
+    "seeds": 5,
+    "seed_base": 42,
+    "n_anchors": 5,
+    "anchor_ttl": 86400,
+    "anchor_confidence": 0.8239305502480224,
+    "emitter_operating_point": "../T1190_aggregation/results/operating_point_linear.json",
+    "prior": 0.01,
+    "route_at": 0.5,
+    "path_gap": 86400,
+    "allow_cold_window": false,
+    "tag": "lanl_d8_b1000",
+    "anchor_file": null,
+    "synthesise_anchors": false,
+    "anchors_out": null,
+    "no_anchors_out": false,
+    "progress_seconds": 180,
+    "progress_rows": 250000,
+    "heartbeat": 30,
+    "no_progress_file": false,
+    "bridge": null,
+    "no_bridge": false,
+    "from_time": null,
+    "to_time": null
+  },
+  "data": {
+    "source": "lanl",
+    "path": "../_shared_data/lanl/auth.txt.gz",
+    "n_rows": 61630712,
+    "redteam_events": 311,
+    "redteam_first_time": 150885,
+    "redteam_label_rows_in_file": 749,
+    "redteam_label_rows_matched": 311,
+    "redteam_label_rows_unmatched": 438,
+    "first_time": 120688,
+    "last_time": 796114,
+    "days_covered": 8,
+    "streamed": true,
+    "checkpointed": true,
+    "resumes": 0,
+    "checkpoint_file": ".lanl_progress.json",
+    "compressed_bytes_consumed": 1100480531,
+    "compressed_bytes_total": 7626505167,
+    "wall_clock_seconds": 179.6,
+    "lines_read": 155748683,
+    "malformed": 0,
+    "self_logons_dropped": 72000244,
+    "redteam_rows_dropped_self_logon": 0,
+    "failed_logons": 240066,
+    "successful_logons": 61390646,
+    "rows_before_window": 22117726,
+    "rows_after_window": 1,
+    "last_time_seen": 796115,
+    "window_applied": true,
+    "window_from_time": 120688,
+    "window_to_time": 796114,
+    "window_days": 7.8174,
+    "window_rows_before": 22117726,
+    "window_stopped_at_to_time": true,
+    "window_note": "every figure computed from this file is a figure FOR THIS WINDOW, not for the 58-day corpus"
+  },
+  "window": {
+    "applied": true,
+    "from_time": 120688,
+    "to_time": 796114,
+    "source": "01 --from-time/--to-time, recorded in auth_meta.json",
+    "rows_kept": 61630712,
+    "rows_dropped_here_before_window": 0,
+    "rows_dropped_here_after_window": 0,
+    "first_time": 120688,
+    "last_time": 796114,
+    "days_covered": 7,
+    "redteam_rows": 311,
+    "log_file": "auth.jsonl",
+    "auth_meta_window": {
+      "window_applied": true,
+      "window_from_time": 120688,
+      "window_to_time": 796114,
+      "window_days": 7.8174,
+      "window_rows_before": 22117726,
+      "window_stopped_at_to_time": true
+    },
+    "note": "Every figure in this file is a figure FOR THIS WINDOW. The LANL corpus is 58 days and 1.05e9 rows; the red-team labels start at t=150885, so a slice taken from day 0 contains none of them and every recall number on it is a recall over zero positives. scripts/redteam_window.py says which window to ask for.",
+    "days": 7.8174
+  },
+  "assumption_check": {
+    "server_like_hosts": 828,
+    "logons_initiated_by_them": 1026518,
+    "share_of_all_logons": 0.01666,
+    "per_day": 131311.43,
+    "by_class": {
+      "other": {
+        "hosts": 13861,
+        "in_server_like_class": 828,
+        "logons_initiated": 61630712,
+        "logons_received": 61630712,
+        "share_of_all_logons": 1.0,
+        "per_day": 7883755.61
+      }
+    },
+    "note": "This is the volume the anchor rule diverts from the budget to the rules. It does not depend on any attack label. Read the per-class split: the anchored host is a WEB host, and the pooled figure is dominated by SRV."
+  },
+  "anchor_setup": {
+    "module": "common/anchors.py",
+    "link": "A2",
+    "emitted_at": 150885,
+    "emitted_at_basis": "the first red-team event in the log",
+    "ttl_seconds": 86400,
+    "confidence": 0.8239305502480224,
+    "confidence_source": "derived from ../T1190_aggregation/results/operating_point_linear.json at prior 0.01",
+    "emitter_operating_point_path": "../T1190_aggregation/results/operating_point_linear.json",
+    "emitter_operating_point": {
+      "tpr": 0.41722846441947564,
+      "fpr": 0.0009006004002668445,
+      "effective_fpr": 0.0009006004002668445,
+      "lr_plus": 463.27812456651407,
+      "lr_plus_refused": null,
+      "fpr_is_floored": false,
+      "confidence_is_lower_bound": false,
+      "n_pos": 534,
+      "n_neg": 5996,
+      "threshold": 0.9586026700298541,
+      "detector": "T1190 max-rule @ budget 0.005"
+    },
+    "prior": 0.01,
+    "route_at": 0.5,
+    "routing_note": "A matched anchor no longer routes a path by itself. The graded relaxation from common/anchors.py (the link's max_drop times the confidence decayed to the logon's own time) is compared against --route-at, so an anchor that has aged out of usefulness stops diverting traffic even while it is still inside its validity window.",
+    "anchors_file": "anchors_lanl_d8_b1000.jsonl",
+    "window_note": "The validity window is now enforced at match time (at=logon time). The earlier code applied the anchor to the entire log, including logons before the foothold, which inflated the measured cost.",
+    "wrong_origin_note": "The wrong-origin control is emitted at the same moment with the same TTL, so the two settings differ only in which host is named."
+  },
+  "results": {
+    "none": {
+      "setting": "none",
+      "alerts": 8000,
+      "alerts_per_day": 1023.35,
+      "days": 7.8174,
+      "days_buckets": 8,
+      "days_denominator": "the window's length in days",
+      "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+      "anchor_hosts": [],
+      "anchor_hosts_n": 0,
+      "anchor_hosts_server_like": {},
+      "anchor_hosts_all_server_like": null,
+      "anchor_min_confidence": 0.0,
+      "anchor_route_at": 0.5,
+      "anchor_matched_logons": 0,
+      "anchor_relaxation_mean_over_matched": null,
+      "anchor_relaxation_max": null,
+      "anchored_paths": 0,
+      "anchored_alerts": 0,
+      "alerts_not_redteam": 7997,
+      "non_redteam_logons": 61630401,
+      "alert_fpr_over_logons": 0.00013,
+      "redteam_total_events": 311,
+      "redteam_detected_events": 3,
+      "redteam_recall_over_events": 0.0096,
+      "redteam_total_paths": 10,
+      "redteam_detected_paths": 1,
+      "redteam_recall_over_paths": 0.1,
+      "redteam_path_sizes": [
+        10,
+        3,
+        12,
+        8,
+        2,
+        11,
+        1,
+        1,
+        2,
+        261
+      ],
+      "stealthy_total": 0,
+      "stealthy_detected": 0,
+      "stealthy_recall": null,
+      "server_like_hosts": 828,
+      "redteam_recall": 0.0096,
+      "redteam_total": 311,
+      "redteam_detected": 3
+    },
+    "wrong_origin": {
+      "runs": [
+        {
+          "setting": "wrong_origin_0",
+          "alerts": 8000,
+          "alerts_per_day": 1023.35,
+          "days": 7.8174,
+          "days_buckets": 8,
+          "days_denominator": "the window's length in days",
+          "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+          "anchor_hosts": [
+            "C10734",
+            "C14932",
+            "C18452",
+            "C5769",
+            "C9485"
+          ],
+          "anchor_hosts_n": 5,
+          "anchor_hosts_server_like": {
+            "C10734": true,
+            "C14932": true,
+            "C18452": true,
+            "C5769": true,
+            "C9485": true
+          },
+          "anchor_hosts_all_server_like": true,
+          "anchor_min_confidence": 0.0,
+          "anchor_route_at": 0.5,
+          "anchor_matched_logons": 0,
+          "anchor_relaxation_mean_over_matched": null,
+          "anchor_relaxation_max": null,
+          "anchored_paths": 0,
+          "anchored_alerts": 0,
+          "alerts_not_redteam": 7997,
+          "non_redteam_logons": 61630401,
+          "alert_fpr_over_logons": 0.00013,
+          "redteam_total_events": 311,
+          "redteam_detected_events": 3,
+          "redteam_recall_over_events": 0.0096,
+          "redteam_total_paths": 10,
+          "redteam_detected_paths": 1,
+          "redteam_recall_over_paths": 0.1,
+          "redteam_path_sizes": [
+            10,
+            3,
+            12,
+            8,
+            2,
+            11,
+            1,
+            1,
+            2,
+            261
+          ],
+          "stealthy_total": 0,
+          "stealthy_detected": 0,
+          "stealthy_recall": null,
+          "server_like_hosts": 828,
+          "redteam_recall": 0.0096,
+          "redteam_total": 311,
+          "redteam_detected": 3
+        },
+        {
+          "setting": "wrong_origin_1",
+          "alerts": 8000,
+          "alerts_per_day": 1023.35,
+          "days": 7.8174,
+          "days_buckets": 8,
+          "days_denominator": "the window's length in days",
+          "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+          "anchor_hosts": [
+            "C14583",
+            "C15484",
+            "C17487",
+            "C17710",
+            "C9393"
+          ],
+          "anchor_hosts_n": 5,
+          "anchor_hosts_server_like": {
+            "C14583": true,
+            "C15484": true,
+            "C17487": true,
+            "C17710": true,
+            "C9393": true
+          },
+          "anchor_hosts_all_server_like": true,
+          "anchor_min_confidence": 0.0,
+          "anchor_route_at": 0.5,
+          "anchor_matched_logons": 0,
+          "anchor_relaxation_mean_over_matched": null,
+          "anchor_relaxation_max": null,
+          "anchored_paths": 0,
+          "anchored_alerts": 0,
+          "alerts_not_redteam": 7997,
+          "non_redteam_logons": 61630401,
+          "alert_fpr_over_logons": 0.00013,
+          "redteam_total_events": 311,
+          "redteam_detected_events": 3,
+          "redteam_recall_over_events": 0.0096,
+          "redteam_total_paths": 10,
+          "redteam_detected_paths": 1,
+          "redteam_recall_over_paths": 0.1,
+          "redteam_path_sizes": [
+            10,
+            3,
+            12,
+            8,
+            2,
+            11,
+            1,
+            1,
+            2,
+            261
+          ],
+          "stealthy_total": 0,
+          "stealthy_detected": 0,
+          "stealthy_recall": null,
+          "server_like_hosts": 828,
+          "redteam_recall": 0.0096,
+          "redteam_total": 311,
+          "redteam_detected": 3
+        },
+        {
+          "setting": "wrong_origin_2",
+          "alerts": 9098,
+          "alerts_per_day": 1163.81,
+          "days": 7.8174,
+          "days_buckets": 8,
+          "days_denominator": "the window's length in days",
+          "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+          "anchor_hosts": [
+            "C13987",
+            "C4990",
+            "C5606",
+            "C625",
+            "C9466"
+          ],
+          "anchor_hosts_n": 5,
+          "anchor_hosts_server_like": {
+            "C13987": true,
+            "C4990": true,
+            "C5606": true,
+            "C625": true,
+            "C9466": true
+          },
+          "anchor_hosts_all_server_like": true,
+          "anchor_min_confidence": 0.0,
+          "anchor_route_at": 0.5,
+          "anchor_matched_logons": 5997,
+          "anchor_relaxation_mean_over_matched": 0.2812,
+          "anchor_relaxation_max": 0.8239,
+          "anchored_paths": 1098,
+          "anchored_alerts": 1098,
+          "alerts_not_redteam": 9095,
+          "non_redteam_logons": 61630401,
+          "alert_fpr_over_logons": 0.000148,
+          "redteam_total_events": 311,
+          "redteam_detected_events": 3,
+          "redteam_recall_over_events": 0.0096,
+          "redteam_total_paths": 10,
+          "redteam_detected_paths": 1,
+          "redteam_recall_over_paths": 0.1,
+          "redteam_path_sizes": [
+            10,
+            3,
+            12,
+            8,
+            2,
+            11,
+            1,
+            1,
+            2,
+            261
+          ],
+          "stealthy_total": 0,
+          "stealthy_detected": 0,
+          "stealthy_recall": null,
+          "server_like_hosts": 828,
+          "redteam_recall": 0.0096,
+          "redteam_total": 311,
+          "redteam_detected": 3
+        },
+        {
+          "setting": "wrong_origin_3",
+          "alerts": 8000,
+          "alerts_per_day": 1023.35,
+          "days": 7.8174,
+          "days_buckets": 8,
+          "days_denominator": "the window's length in days",
+          "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+          "anchor_hosts": [
+            "C10918",
+            "C11042",
+            "C14276",
+            "C17414",
+            "C2310"
+          ],
+          "anchor_hosts_n": 5,
+          "anchor_hosts_server_like": {
+            "C10918": true,
+            "C11042": true,
+            "C14276": true,
+            "C17414": true,
+            "C2310": true
+          },
+          "anchor_hosts_all_server_like": true,
+          "anchor_min_confidence": 0.0,
+          "anchor_route_at": 0.5,
+          "anchor_matched_logons": 5,
+          "anchor_relaxation_mean_over_matched": 0.134,
+          "anchor_relaxation_max": 0.1344,
+          "anchored_paths": 0,
+          "anchored_alerts": 0,
+          "alerts_not_redteam": 7997,
+          "non_redteam_logons": 61630401,
+          "alert_fpr_over_logons": 0.00013,
+          "redteam_total_events": 311,
+          "redteam_detected_events": 3,
+          "redteam_recall_over_events": 0.0096,
+          "redteam_total_paths": 10,
+          "redteam_detected_paths": 1,
+          "redteam_recall_over_paths": 0.1,
+          "redteam_path_sizes": [
+            10,
+            3,
+            12,
+            8,
+            2,
+            11,
+            1,
+            1,
+            2,
+            261
+          ],
+          "stealthy_total": 0,
+          "stealthy_detected": 0,
+          "stealthy_recall": null,
+          "server_like_hosts": 828,
+          "redteam_recall": 0.0096,
+          "redteam_total": 311,
+          "redteam_detected": 3
+        },
+        {
+          "setting": "wrong_origin_4",
+          "alerts": 8000,
+          "alerts_per_day": 1023.35,
+          "days": 7.8174,
+          "days_buckets": 8,
+          "days_denominator": "the window's length in days",
+          "budget_basis": "the budget is enforced per day BUCKET; this rate is over the window's length, so the two differ when the window is not a whole number of buckets",
+          "anchor_hosts": [
+            "C10781",
+            "C17623",
+            "C4245",
+            "C5268",
+            "C5667"
+          ],
+          "anchor_hosts_n": 5,
+          "anchor_hosts_server_like": {
+            "C10781": true,
+            "C17623": true,
+            "C4245": true,
+            "C5268": true,
+            "C5667": true
+          },
+          "anchor_hosts_all_server_like": true,
+          "anchor_min_confidence": 0.0,
+          "anchor_route_at": 0.5,
+          "anchor_matched_logons": 0,
+          "anchor_relaxation_mean_over_matched": null,
+          "anchor_relaxation_max": null,
+          "anchored_paths": 0,
+          "anchored_alerts": 0,
+          "alerts_not_redteam": 7997,
+          "non_redteam_logons": 61630401,
+          "alert_fpr_over_logons": 0.00013,
+          "redteam_total_events": 311,
+          "redteam_detected_events": 3,
+          "redteam_recall_over_events": 0.0096,
+          "redteam_total_paths": 10,
+          "redteam_detected_paths": 1,
+          "redteam_recall_over_paths": 0.1,
+          "redteam_path_sizes": [
+            10,
+            3,
+            12,
+            8,
+            2,
+            11,
+            1,
+            1,
+            2,
+            261
+          ],
+          "stealthy_total": 0,
+          "stealthy_detected": 0,
+          "stealthy_recall": null,
+          "server_like_hosts": 828,
+          "redteam_recall": 0.0096,
+          "redteam_total": 311,
+          "redteam_detected": 3
+        }
+      ],
+      "alerts_per_day_mean": 1051.44,
+      "alerts_per_day_sd": 62.82,
+      "redteam_recall_over_events_mean": 0.0096,
+      "redteam_recall_over_paths_mean": 0.1,
+      "redteam_recall_mean": 0.0096
+    }
+  },
+  "anchor_cost_curve": {
+    "true_origin": [],
+    "wrong_origin": [
+      {
+        "n_anchors": 1,
+        "hosts": [
+          "C5779"
+        ],
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "all_server_like": true,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1,
+        "stealthy_detected": 0
+      },
+      {
+        "n_anchors": 2,
+        "hosts": [
+          "C5779",
+          "C5573"
+        ],
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "all_server_like": true,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1,
+        "stealthy_detected": 0
+      },
+      {
+        "n_anchors": 3,
+        "hosts": [
+          "C5779",
+          "C5573",
+          "C21875"
+        ],
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "all_server_like": true,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1,
+        "stealthy_detected": 0
+      },
+      {
+        "n_anchors": 4,
+        "hosts": [
+          "C5779",
+          "C5573",
+          "C21875",
+          "C15821"
+        ],
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "all_server_like": true,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1,
+        "stealthy_detected": 0
+      },
+      {
+        "n_anchors": 5,
+        "hosts": [
+          "C5779",
+          "C5573",
+          "C21875",
+          "C15821",
+          "C17204"
+        ],
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "all_server_like": true,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1,
+        "stealthy_detected": 0
+      }
+    ]
+  },
+  "confidence_sweep": {
+    "grid": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "anchor_confidence": 0.8239305502480224,
+    "true_origin": [],
+    "wrong_origin": [
+      {
+        "min_confidence": 0.0,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.1,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.2,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.3,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.4,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.5,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.6,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.7,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.8,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 0.9,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      },
+      {
+        "min_confidence": 1.0,
+        "alerts_per_day": 1023.35,
+        "extra_alerts_per_day": 0.0,
+        "anchored_paths": 0,
+        "redteam_recall_over_events": 0.0096,
+        "redteam_recall_over_paths": 0.1
+      }
+    ],
+    "note": "Anchors here all carry the same confidence, so the curve is a step at that value: above it the anchor is ignored and the setting collapses to the baseline. The step's position is the point - a consumer choosing a threshold above the emitter's confidence buys and pays nothing.",
+    "loaded_anchor_summary": {
+      "n": 40,
+      "by_link": {
+        "A2": 40
+      },
+      "subjects": [
+        [
+          "host",
+          "C10734"
+        ],
+        [
+          "host",
+          "C10781"
+        ],
+        [
+          "host",
+          "C10918"
+        ],
+        [
+          "host",
+          "C11042"
+        ],
+        [
+          "host",
+          "C13987"
+        ],
+        [
+          "host",
+          "C14276"
+        ],
+        [
+          "host",
+          "C14583"
+        ],
+        [
+          "host",
+          "C14932"
+        ],
+        [
+          "host",
+          "C15484"
+        ],
+        [
+          "host",
+          "C15821"
+        ],
+        [
+          "host",
+          "C17204"
+        ],
+        [
+          "host",
+          "C17414"
+        ],
+        [
+          "host",
+          "C17487"
+        ],
+        [
+          "host",
+          "C17623"
+        ],
+        [
+          "host",
+          "C17710"
+        ],
+        [
+          "host",
+          "C18452"
+        ],
+        [
+          "host",
+          "C21875"
+        ],
+        [
+          "host",
+          "C2310"
+        ],
+        [
+          "host",
+          "C4245"
+        ],
+        [
+          "host",
+          "C4990"
+        ],
+        [
+          "host",
+          "C5268"
+        ],
+        [
+          "host",
+          "C5573"
+        ],
+        [
+          "host",
+          "C5606"
+        ],
+        [
+          "host",
+          "C5667"
+        ],
+        [
+          "host",
+          "C5769"
+        ],
+        [
+          "host",
+          "C5779"
+        ],
+        [
+          "host",
+          "C625"
+        ],
+        [
+          "host",
+          "C9393"
+        ],
+        [
+          "host",
+          "C9466"
+        ],
+        [
+          "host",
+          "C9485"
+        ]
+      ],
+      "confidence_min": 0.8239305502480224,
+      "confidence_max": 0.8239305502480224,
+      "malformed_lines": 0
+    }
+  },
+  "anchor_a2_consumed": {
+    "link": "A2",
+    "anchor_file": null,
+    "mode": "synthesised",
+    "hosts": [],
+    "n_anchors": 0,
+    "n_malformed": 0,
+    "note": "no --anchor-file: the A2 anchors below were FABRICATED in this kit from meta['entry_host'], which is this kit's own ground truth. That is the defect the link exists to remove; it is the only behaviour available when stage 2 has not run.",
+    "matched_logons": null,
+    "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+    "bridge_used": true,
+    "bridge_file": "common/bridge.json",
+    "bridge_link": "A2",
+    "bridge_bindings_for_link": [
+      {
+        "from_kit": "T1190",
+        "from_subject_kind": "path",
+        "from_subject": "shell_johntroony",
+        "to_kit": "T1021",
+        "to_subject_kind": "host",
+        "to_subject": "WEB01",
+        "basis": "SYNTHETIC and ground_truth_derived: the corpus has no host, so each provenance group is treated as one web server. WEB01 is the host T1021's log says the red team really started from, so this binding is the one that lets link A2 carry a true-origin anchor at all. Choosing it used the consuming kit's answer. It is the ceiling, not a result.",
+        "link": "A2",
+        "to_valid_from": 399837,
+        "to_ttl_seconds": 86400,
+        "to_time_basis": "ground_truth_derived: the corpus has no clock, so the foothold moment is declared to be redteam_first_time from T1021's own metadata, with the kit's historical one-day TTL. T1021 then enforces the window genuinely, at each logon's real time, but the window's position came from the label.",
+        "note": "This entry and the A3 account entry are the two ground-truth leaks the chain still has."
+      },
+      {
+        "from_kit": "T1190",
+        "from_subject_kind": "path",
+        "from_subject": "shell_tennc/Godzilla",
+        "to_kit": "T1021",
+        "to_subject_kind": "host",
+        "to_subject": "WEB00",
+        "basis": "SYNTHETIC: one provenance group, one web server. WEB00 was never compromised in T1021's log, so an anchor arriving here is a wrong-origin anchor and measures the cost of acting on a foothold detection that is merely suspected.",
+        "link": "A2",
+        "to_valid_from": 399837,
+        "to_ttl_seconds": 86400,
+        "to_time_basis": "declared, same epoch as the WEB01 entry so the true and wrong origins differ only in which host is named.",
+        "note": "the honest cost control for link A2."
+      },
+      {
+        "from_kit": "T1190",
+        "from_subject_kind": "path",
+        "from_subject": "shell_tennc/Behinder",
+        "to_kit": "T1021",
+        "to_subject_kind": "host",
+        "to_subject": "WEB02",
+        "basis": "SYNTHETIC: one provenance group, one web server. WEB02 was never compromised, so this is a second wrong-origin anchor.",
+        "link": "A2",
+        "to_valid_from": 399837,
+        "to_ttl_seconds": 86400,
+        "to_time_basis": "declared, same epoch as the WEB01 entry.",
+        "note": "the honest cost control for link A2."
+      },
+      {
+        "from_kit": "T1190",
+        "from_subject_kind": "path",
+        "from_subject": "benign_drupal",
+        "to_kit": "T1021",
+        "to_subject_kind": "host",
+        "to_subject": "SRV000",
+        "basis": "SYNTHETIC: the benign test group stands in for an ordinary application server. A file T1190's detector flags here is a FALSE POSITIVE, so this entry is what carries a stage-2 false positive into stage 3, which is the thing the paper's wrong-origin control is trying to model and which the old fabricated anchors could never produce.",
+        "link": "A2",
+        "to_valid_from": 399837,
+        "to_ttl_seconds": 86400,
+        "to_time_basis": "declared, same epoch as the WEB01 entry.",
+        "note": "false positives reaching the next stage is the whole point of this one."
+      }
+    ],
+    "bridge_n_bindings": 14,
+    "anchors_matched": null,
+    "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+  },
+  "anchor_a3_emitted": {
+    "link": "A3",
+    "emitted": 0,
+    "alerting_logons": 8000,
+    "unbound": 8000,
+    "capped": 0,
+    "refused": null,
+    "anchors_file": "anchors_a3_lanl_d8_b1000.jsonl",
+    "by_subject": {},
+    "unbound_subjects": [
+      "C528->C625 as C528$@DOM1",
+      "C988->C457 as C988$@DOM1",
+      "C988->C599 as C988$@DOM1",
+      "C467->C625 as C467$@DOM1",
+      "C523->C612 as C523$@DOM1",
+      "C553->C523 as C553$@DOM1",
+      "C988->C457 as C988$@DOM1",
+      "C988->C528 as C988$@DOM1",
+      "C523->C612 as C523$@DOM1",
+      "C529->C528 as C529$@DOM1",
+      "C988->C528 as C988$@DOM1",
+      "C988->C586 as C988$@DOM1",
+      "C423->C612 as U6@DOM1",
+      "C457->C467 as C457$@DOM1",
+      "C988->C528 as C988$@DOM1",
+      "C988->C529 as C988$@DOM1",
+      "C988->C625 as C988$@DOM1",
+      "C423->C612 as U6@DOM1",
+      "C449->C625 as U6@DOM1",
+      "C612->C625 as C612$@DOM1"
+    ],
+    "note": "",
+    "candidate_order": [
+      "session dst\\user",
+      "session src\\user",
+      "host dst",
+      "host src"
+    ],
+    "loaded_anchor_summary": {
+      "n": 0,
+      "by_link": {},
+      "subjects": [],
+      "confidence_min": null,
+      "confidence_max": null,
+      "malformed_lines": 0
+    },
+    "bridge_status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+    "bridge_used": true,
+    "bridge_file": "common/bridge.json",
+    "bridge_link": "A3",
+    "bridge_bindings_for_link": [
+      {
+        "from_kit": "T1021",
+        "from_subject_kind": "session",
+        "from_subject": "WEB01\\u0116",
+        "to_kit": "T1486",
+        "to_subject_kind": "session",
+        "to_subject": "WKS-199\\svc_backup",
+        "basis": "SYNTHETIC and ground_truth_derived: T1021's subject is a host plus an account and T1486's is a client session on an unrelated file server, so nothing identifies them. u0116 is the account T1021's red-team path actually used, and WKS-199\\svc_backup is T1486's encrypting session, so this entry is what lets link A3 carry a true anchor. Chosen using both kits' labels.",
+        "link": "A3",
+        "to_valid_from": 0,
+        "to_ttl_seconds": 600,
+        "to_time_basis": "declared: T1486's run clock restarts at 0 every run and is unrelated to the LANL-derived timeline, so the window is declared to be the whole consuming run. The window is therefore NOT a test in this link.",
+        "note": "composite host+account subject; tried before the bare host, so a binding written for one account does not apply to every account on that host."
+      },
+      {
+        "from_kit": "T1021",
+        "from_subject_kind": "host",
+        "from_subject": "WEB01",
+        "to_kit": "T1486",
+        "to_subject_kind": "session",
+        "to_subject": "WKS-100\\user0",
+        "basis": "SYNTHETIC: the host-level fallback for WEB01, used when T1021 alerts on a path from WEB01 under some other account. Bound to a BENIGN office session, not to the encrypting one, so an alert that is right about the host but says nothing about the account cannot inherit the encrypting session for free.",
+        "link": "A3",
+        "to_valid_from": 0,
+        "to_ttl_seconds": 600,
+        "to_time_basis": "declared: the whole consuming run, as above.",
+        "note": "exists only when T1486 runs with at least one benign session."
+      },
+      {
+        "from_kit": "T1021",
+        "from_subject_kind": "host",
+        "from_subject": "SRV018",
+        "to_kit": "T1486",
+        "to_subject_kind": "session",
+        "to_subject": "WKS-101\\user1",
+        "basis": "SYNTHETIC: SRV018 is the first host the red-team path reached after the foothold, bound to the second benign session. An A3 anchor landing here is a wrong-session anchor and measures the cost of relaxing the content test on a client that is not encrypting.",
+        "link": "A3",
+        "to_valid_from": 0,
+        "to_ttl_seconds": 600,
+        "to_time_basis": "declared: the whole consuming run, as above.",
+        "note": "the honest cost control for link A3."
+      },
+      {
+        "from_kit": "T1021",
+        "from_subject_kind": "host",
+        "from_subject": "SRV000",
+        "to_kit": "T1486",
+        "to_subject_kind": "session",
+        "to_subject": "WKS-102\\user2",
+        "basis": "SYNTHETIC: an ordinary server bound to a third benign session, so a stage-3 false positive has somewhere to arrive.",
+        "link": "A3",
+        "to_valid_from": 0,
+        "to_ttl_seconds": 600,
+        "to_time_basis": "declared: the whole consuming run, as above.",
+        "note": "exists only when T1486 runs with at least three benign sessions."
+      }
+    ],
+    "bridge_n_bindings": 14,
+    "anchor_file": "anchors_a3_lanl_d8_b1000.jsonl",
+    "anchors_matched": 0,
+    "bridge_note": "The detections behind these anchors are real detector output from the emitting kit. The identification of the emitter's subject with the consumer's subject is an ASSUMPTION declared in common/bridge.json, not an observation, because the two datasets share no entity namespace. Run with --no-bridge for the ablation."
+  },
+  "anchor_source": "FABRICATED in this kit from meta['entry_host']",
+  "build_store_called": true,
+  "operating_point_emitted": {
+    "tpr": 0.1,
+    "fpr": 0.00013,
+    "effective_fpr": 0.00013,
+    "lr_plus": 769.2307692307694,
+    "lr_plus_refused": null,
+    "fpr_is_floored": false,
+    "confidence_is_lower_bound": false,
+    "n_pos": 10,
+    "n_neg": 61630401,
+    "threshold": 1000.0,
+    "detector": "T1021 budgeted anomaly @ 1000/day"
+  },
+  "operating_point_refused": null,
+  "operating_point_file": "operating_point_lanl_d8_b1000.json",
+  "operating_point_prior_for_report": 0.01,
+  "operating_point_note": "Measured on the BASELINE setting (budget only). tpr is path-level red-team recall; fpr is alerts that were not red team over all non-red-team logons. The next kit turns this into its anchor confidence, so stage 4 never has to assert a number.",
+  "per_logon_file": "logons_lanl_d8_b1000.jsonl",
+  "per_logon_rows_written": 123261424,
+  "per_logon_settings": [
+    "none",
+    "wrong_origin_0"
+  ]
+}

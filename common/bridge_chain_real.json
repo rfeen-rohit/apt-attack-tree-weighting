@@ -1,0 +1,78 @@
+{
+ "status": "SYNTHETIC BINDING \u2014 stands in for the shared entity namespace that only an emulated intrusion provides",
+ "why_this_file_exists": "common/bridge_real.json with its A4 entry replaced: A4 now binds a measured anchor emitted on a real RanSMAP Conti trace (T1486_sessions/scripts/05_overwrite_detector.py) to fs03vuln.offsec.lan, instead of the simulated workstation WKS-199. A2 bindings are unchanged. common/bridge.json binds T1190's provenance groups to T1021's SYNTHETIC host names (WEB01, WEB00, WEB02, SRV000). Those strings do not occur in the LANL authentication log, whose hosts are of the form C####, so with that file no anchor can ever match when T1021 runs on real data: every anchored result in the repository was therefore either on synthetic auth data or on real auth data with anchors synthesised inside the kit. This file is the same set of bindings re-pointed at REAL LANL hosts, so link A2 can be exercised on real data with the real red-team labels. It does not make the binding real - the corpora still share no entity and no clock - it makes it runnable, and keeps each binding's basis attached. The same defect holds at link A4: common/bridge.json binds T1486's workstations to 'SRV-APP02', a host invented by T1070's synthetic log generator, so when T1070 runs on the real EVTX corpus the analysed host is 'fs03vuln.offsec.lan' and the anchor matches nothing (n_matched 0, load multiplier left at its default). The A4 entries below re-point it at the host the real corpus actually contains.",
+ "clock_note": "The PHP corpus has no clock at all; LANL counts seconds from its own start; T1070's load seconds and T1486's run clock both restart at zero. So every validity window here is DECLARED, and in no link is it a measured property of an intrusion:\n  A2: declared as [725488, 796114] (19.6 h). That span was the whole consuming window of the earlier one-day chain run (T1021_anchor/results/PROGRESS_chain_lanl.md), itself picked for its red-team activity. In the 7.8-day real28/real28b runs (t = 120688 .. 796114) it is a sub-span, so it comes from the labels and every A2 gain in those runs is a CEILING. It neither rules an anchor in nor out within that span.\n  A4: declared as [0, 3600], covering the whole consuming run, because T1070's clock is unrelated to T1486's. Also not a test.\nA reviewer should read every window figure below as a declaration, not a finding.",
+ "ground_truth_leak_note": "This file declares 5 binding(s), of which 2 are ground_truth_derived (A2 shell_johntroony -> C17693; A4 the RanSMAP Conti trace -> fs03vuln.offsec.lan). Any gain attributed to either is a CEILING, not a result. A4 has no cost arm. See bridge_real.json and bridge_ransmap_a4.json for each binding's basis.",
+ "bindings": [
+  {
+   "link": "A2",
+   "from_kit": "T1190",
+   "from_subject_kind": "path",
+   "from_subject": "shell_johntroony",
+   "to_kit": "T1021",
+   "to_subject_kind": "host",
+   "to_subject": "C17693",
+   "basis": "SYNTHETIC and ground_truth_derived: the corpus has no host, so one provenance group is treated as one web server. C17693 is the host redteam.txt says the red team really operated from in this window (261 of its 523 logons here are labelled red-team), so this binding is the one that lets link A2 carry a TRUE-origin anchor. Choosing it used the consuming dataset's labels. It is the ceiling, not a finding. shell_johntroony is the group T1190's detector flagged most often (50 of its 70 real anchors) and its files are real web shells.",
+   "to_valid_from": 725488,
+   "to_ttl_seconds": 70626,
+   "to_time_basis": "declared from the consuming window's own boundary, not from any red-team timestamp; the window is vacuous in this link",
+   "note": "the single ground-truth leak in this file."
+  },
+  {
+   "link": "A2",
+   "from_kit": "T1190",
+   "from_subject_kind": "path",
+   "from_subject": "shell_tennc/Godzilla",
+   "to_kit": "T1021",
+   "to_subject_kind": "host",
+   "to_subject": "C1619",
+   "basis": "SYNTHETIC: one provenance group, one web server. C1619 is the busiest source host in this window and was never a red-team source, so an anchor arriving here is a WRONG-ORIGIN anchor: it measures what it costs to act on a foothold detection that names the wrong machine. Picked for logon volume, which is a property of the benign traffic, not of the labels.",
+   "to_valid_from": 725488,
+   "to_ttl_seconds": 70626,
+   "to_time_basis": "declared from the window boundary, as above",
+   "note": "cost control for link A2; not ground_truth_derived."
+  },
+  {
+   "link": "A2",
+   "from_kit": "T1190",
+   "from_subject_kind": "path",
+   "from_subject": "shell_tennc/Behinder",
+   "to_kit": "T1021",
+   "to_subject_kind": "host",
+   "to_subject": "C1115",
+   "basis": "SYNTHETIC: second busiest source host in this window, never a red-team source. A second wrong-origin anchor, so the cost control does not rest on one host.",
+   "to_valid_from": 725488,
+   "to_ttl_seconds": 70626,
+   "to_time_basis": "declared from the window boundary, as above",
+   "note": "cost control for link A2; not ground_truth_derived."
+  },
+  {
+   "link": "A2",
+   "from_kit": "T1190",
+   "from_subject_kind": "path",
+   "from_subject": "benign_drupal",
+   "to_kit": "T1021",
+   "to_subject_kind": "host",
+   "to_subject": "C1798",
+   "basis": "SYNTHETIC: benign_drupal is Drupal core, so every file T1190 flagged there is a FALSE POSITIVE of the stage-2 detector - 6 of its 70 real anchors. Binding it to C1798, an ordinary busy host that was never a red-team source, is what carries a genuine stage-2 false positive into stage 3. Without this entry only correct foothold detections could ever reach the next stage, which would make the cost of the real error rate unmeasurable.",
+   "to_valid_from": 725488,
+   "to_ttl_seconds": 70626,
+   "to_time_basis": "declared from the window boundary, as above",
+   "note": "carries a real stage-2 false positive; not ground_truth_derived."
+  },
+  {
+   "link": "A4",
+   "from_kit": "T1486",
+   "from_subject_kind": "host",
+   "from_subject": "ransmap:celeron-gen6/ddr4-1600-16g/Conti/Conti-20230510_14-00-53",
+   "to_kit": "T1070",
+   "to_subject_kind": "host",
+   "to_subject": "fs03vuln.offsec.lan",
+   "basis": "SYNTHETIC and ground_truth_derived: a real RanSMAP Windows guest on which the measured overwrite detector alarmed during a real Conti run, identified with the real EVTX corpus's modal host. The detection and its confidence are measured; the identification is an assumption. Ceiling, not finding.",
+   "to_valid_from": 0,
+   "to_ttl_seconds": 3600,
+   "to_time_basis": "declared: T1070's load seconds start at zero and are unrelated to the RanSMAP trace clock",
+   "note": "measured A4 anchor, 28 Oct"
+  }
+ ]
+}

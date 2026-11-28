@@ -1,0 +1,13 @@
+{
+  "confidence_is_lower_bound": true,
+  "detector": "T1593 decoy use",
+  "effective_fpr": 0.002061855670103093,
+  "fpr": 0.0,
+  "fpr_is_floored": true,
+  "lr_plus": 485.0,
+  "lr_plus_refused": null,
+  "n_neg": 1455,
+  "n_pos": 0,
+  "threshold": null,
+  "tpr": 1.0
+}

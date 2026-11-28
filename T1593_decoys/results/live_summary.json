@@ -1,0 +1,55 @@
+{
+  "what": "Aggregate summary of the live T1593 decoy deployment (Round 7b re-grade after merging laptop and server publication/outage records). The raw event log, the decoy hostname, tokens and planted credential are withheld so the decoys are not burned and third-party network prefixes are not republished.",
+  "channels_published": [
+    "ct (hostname published only through its Certificate Transparency precertificate)",
+    "repo (non-functional API key in a public repository)"
+  ],
+  "channels_not_published": [
+    "web",
+    "social"
+  ],
+  "first_external_request_after_ct_log_entry_seconds": 2.9,
+  "first_external_request_note": "first external request 2.9 s after the precertificate's SCT (a declared crawler); exact timestamps are withheld so the decoy hostname cannot be looked up in CT logs. Compared in the paper with Pletinckx et al., who saw a first HTTPS request after 84 s.",
+  "n_events": 1455,
+  "n_events_in_exposure_window": 1455,
+  "counts": {
+    "touch": 996,
+    "probe": 459
+  },
+  "counts_in_exposure_window": {
+    "touch": 996,
+    "probe": 459
+  },
+  "uses": 0,
+  "unique_client_networks": 99,
+  "client_granularity": "/24 for IPv4 and /48 for IPv6: addresses are truncated when recorded, so a 'client' here is a network, not a host",
+  "suppressed_probes": 124,
+  "suppressed_campaigns": 16,
+  "alerts": 0,
+  "exposure_hours_net": 128.77,
+  "exposure_hours_gross": 156.96,
+  "outage_hours": 28.19,
+  "n_events_inside_recorded_outage": 0,
+  "exposure_definition": "publication to cutoff minus the corrected TLS outage interval (28.19 h, bounded by the last pre-outage event and first post-outage event, yielding 128.77 h net — reported as 128.8 h in the paper — with all 1,455 graded events inside the net window). An earlier pre-merge record used a 28.22 h administrative outage interval that overlapped 34 post-recovery events (1,421 events in 128.74 h net); both conventions record 0 uses.",
+  "pre_merge_outage_sensitivity": {
+    "outage_hours": 28.22,
+    "exposure_hours_net": 128.74,
+    "n_events_in_exposure_window": 1421,
+    "n_events_inside_recorded_outage": 34,
+    "uses": 0
+  },
+  "operating_point": {
+    "confidence_is_lower_bound": true,
+    "detector": "T1593 decoy use",
+    "effective_fpr": 0.002061855670103093,
+    "fpr": 0.0,
+    "fpr_is_floored": true,
+    "lr_plus": 485.0,
+    "lr_plus_refused": null,
+    "n_neg": 1455,
+    "n_pos": 0,
+    "threshold": null,
+    "tpr": 1.0
+  },
+  "operating_point_note": "tpr is 1.0 by construction (a use is defined as a use) and n_pos is 0, so this is not a detector result and the paper reports no operating point for T1593; A1 emits nothing."
+}

@@ -1,0 +1,137 @@
+{
+ "frozen": {
+  "frozen_at": "2026-10-27 20:37:58 +0000",
+  "fitted_on": "all of dataset/original (no mix data present at freeze time)",
+  "features_sha256": "ec615182d562e1c2fbf1d2fd89736ca555e8abda9f4b15e67015155f268088de",
+  "R_share": {
+   "t": 0.4984932062743522
+  },
+  "R_win": {
+   "t": 2216.291158670268
+  },
+  "R_winshare": {
+   "t": 0.5118661040353162
+  },
+  "constants": {
+   "H_ENTROPY": 0.9375,
+   "READ_WINDOW_S": 10.0,
+   "ALARM_WINDOW_S": 10,
+   "MIN_HIGH_PER_WINDOW": 256,
+   "fixed": "2026-10-28"
+  },
+  "note": "R_win failed on original before freezing; R_winshare is post hoc, so mix is its only untainted test"
+ },
+ "n_runs": 100,
+ "skipped": [],
+ "what_this_measures": "recall under concurrent benign load; every mix run contains ransomware, so no FPR can be measured here",
+ "rules": {
+  "R_share": {
+   "recall": 0.5,
+   "hits": 50,
+   "n": 100,
+   "recall_ci95": [
+    0.40382982859014716,
+    0.5961701714098528
+   ],
+   "by_combo": {
+    "AESCrypt_Conti": "0/10",
+    "AESCrypt_REvil": "0/10",
+    "Firefox_Conti": "10/10",
+    "Firefox_Office_REvil": "10/10",
+    "Firefox_REvil": "10/10",
+    "Office_REvil": "10/10",
+    "SDelete_Conti": "2/10",
+    "SDelete_REvil": "0/10",
+    "Zip_Conti": "8/10",
+    "Zip_REvil": "0/10"
+   },
+   "by_benign_app": {
+    "AESCrypt": "0/20",
+    "Firefox": "20/20",
+    "Firefox_Office": "10/10",
+    "Office": "10/10",
+    "SDelete": "2/20",
+    "Zip": "8/20"
+   },
+   "by_ransomware": {
+    "Conti": "20/40",
+    "REvil": "30/60"
+   },
+   "latency_s_from_first_overwrite": null
+  },
+  "R_win": {
+   "recall": 0.97,
+   "hits": 97,
+   "n": 100,
+   "recall_ci95": [
+    0.915479219195973,
+    0.9897456617765851
+   ],
+   "by_combo": {
+    "AESCrypt_Conti": "9/10",
+    "AESCrypt_REvil": "10/10",
+    "Firefox_Conti": "10/10",
+    "Firefox_Office_REvil": "10/10",
+    "Firefox_REvil": "10/10",
+    "Office_REvil": "10/10",
+    "SDelete_Conti": "9/10",
+    "SDelete_REvil": "10/10",
+    "Zip_Conti": "10/10",
+    "Zip_REvil": "9/10"
+   },
+   "by_benign_app": {
+    "AESCrypt": "19/20",
+    "Firefox": "20/20",
+    "Firefox_Office": "10/10",
+    "Office": "10/10",
+    "SDelete": "19/20",
+    "Zip": "19/20"
+   },
+   "by_ransomware": {
+    "Conti": "38/40",
+    "REvil": "59/60"
+   },
+   "latency_s_from_first_overwrite": {
+    "median": 43,
+    "max": 188
+   }
+  },
+  "R_winshare": {
+   "recall": 0.53,
+   "hits": 53,
+   "n": 100,
+   "recall_ci95": [
+    0.4328868313724773,
+    0.6248934801789626
+   ],
+   "by_combo": {
+    "AESCrypt_Conti": "2/10",
+    "AESCrypt_REvil": "0/10",
+    "Firefox_Conti": "10/10",
+    "Firefox_Office_REvil": "10/10",
+    "Firefox_REvil": "10/10",
+    "Office_REvil": "10/10",
+    "SDelete_Conti": "5/10",
+    "SDelete_REvil": "2/10",
+    "Zip_Conti": "3/10",
+    "Zip_REvil": "1/10"
+   },
+   "by_benign_app": {
+    "AESCrypt": "2/20",
+    "Firefox": "20/20",
+    "Firefox_Office": "10/10",
+    "Office": "10/10",
+    "SDelete": "7/20",
+    "Zip": "4/20"
+   },
+   "by_ransomware": {
+    "Conti": "20/40",
+    "REvil": "33/60"
+   },
+   "latency_s_from_first_overwrite": {
+    "median": 69,
+    "max": 172
+   }
+  }
+ }
+}

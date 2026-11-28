@@ -1,0 +1,1466 @@
+{
+  "schema": "t1486/separability/1",
+  "question": "ROC-AUC of 4 KB-block write entropy alone as a ransomware/benign discriminator, on real RanSMAP traces",
+  "entropy_scale": "RanSMAP column 5 is NORMALISED 0-1, not 0-8 bits; x8 for bits. detect.py's ent_min=7.5 bits is 0.9375 here.",
+  "detector_thresholds": {
+    "ent_min_bits": 7.5,
+    "ent_min_normalised": 0.9375,
+    "chi_max": 350.0
+  },
+  "label_provenance": {
+    "label_source": "original_extract",
+    "what": "full-data per-run entropy histograms of dataset/original ata_write.csv",
+    "extract_file": "_shared_data/RanSMAP_original_entropy/ransmap_original_entropy.json.gz",
+    "extract_provenance": {
+      "dataset": "RanSMAP (Hirano et al.), https://github.com/manabu-hirano/RanSMAP",
+      "licence": "CC BY-ND 4.0 - cite, do not redistribute a processed copy",
+      "git_commit": "eb00bd644b714cbf54a62f0ca69217b54066240b",
+      "sparse_pattern": "dataset/original/i3-gen12/ddr4-2133-16g/**/ata_write.csv",
+      "tree_root": "dataset/original",
+      "what_this_is": "per-run histograms of the ata_write.csv entropy column over ALL rows of each file (no subsampling), 10000 bins of width 1e-4 over [0,1], plus exact n_blocks/sum/sumsq/min/max and the size-column tally. Built because dataset/original is ~1.8 GB for this hardware and only the entropy distribution is needed downstream.",
+      "label_semantics": "RUN-LEVEL labels. dataset/original runs have exactly one application under test on an otherwise idle host, so the run name is what was running. It is NOT a per-block process attribution: OS background writes are present in every run, which the Idle runs quantify.",
+      "built_at_utc": "2026-10-04T08:25:05.361575Z",
+      "n_runs": 110,
+      "n_blocks": 27052724
+    },
+    "n_runs": 110
+  },
+  "classes": {
+    "ransomware": [
+      "Conti",
+      "Darkside",
+      "LockBit",
+      "REvil",
+      "Ryuk",
+      "WannaCry"
+    ],
+    "benign": [
+      "AESCrypt",
+      "Firefox",
+      "Office",
+      "Zip"
+    ],
+    "idle_reported_separately": [
+      "Idle"
+    ]
+  },
+  "distributions": {
+    "AESCrypt": {
+      "label": "AESCrypt",
+      "n_runs": 10,
+      "n_blocks": 4146830,
+      "mean": 0.9396617897706234,
+      "sd": 0.1847516388679565,
+      "min": -0.0,
+      "max": 0.9965622812054177,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 0.42415,
+        "p25": 0.99385,
+        "p50": 0.99425,
+        "p75": 0.99465,
+        "p95": 0.99515,
+        "p99": 0.99545
+      },
+      "mean_bits": 7.517294318164987,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.9074538864626714,
+        "k": 3763057,
+        "n": 4146830
+      }
+    },
+    "Conti": {
+      "label": "Conti",
+      "n_runs": 10,
+      "n_blocks": 4096490,
+      "mean": 0.677340522227892,
+      "sd": 0.3402005717350397,
+      "min": -0.0,
+      "max": 0.9964733465491428,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 0.04225,
+        "p25": 0.40515,
+        "p50": 0.84365,
+        "p75": 0.99425,
+        "p95": 0.99495,
+        "p99": 0.99525
+      },
+      "mean_bits": 5.418724177823136,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.4841178667591035,
+        "k": 1983184,
+        "n": 4096490
+      }
+    },
+    "Darkside": {
+      "label": "Darkside",
+      "n_runs": 10,
+      "n_blocks": 2803690,
+      "mean": 0.5669743819064418,
+      "sd": 0.2731373164927677,
+      "min": -0.0,
+      "max": 0.9962989188658488,
+      "percentiles": {
+        "p01": 0.00625,
+        "p05": 0.23615,
+        "p25": 0.41835,
+        "p50": 0.43815,
+        "p75": 0.97115,
+        "p95": 0.99475,
+        "p99": 0.99515
+      },
+      "mean_bits": 4.535795055251534,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.2585599691834689,
+        "k": 724922,
+        "n": 2803690
+      }
+    },
+    "Firefox": {
+      "label": "Firefox",
+      "n_runs": 10,
+      "n_blocks": 785204,
+      "mean": 0.30756535978562494,
+      "sd": 0.3650078518665991,
+      "min": -0.0,
+      "max": 0.9956735889597451,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 5e-05,
+        "p25": 5e-05,
+        "p50": 0.05625,
+        "p75": 0.56645,
+        "p95": 0.99235,
+        "p99": 0.99435
+      },
+      "mean_bits": 2.4605228782849995,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.13598504337726247,
+        "k": 106776,
+        "n": 785204
+      }
+    },
+    "Idle": {
+      "label": "Idle",
+      "n_runs": 10,
+      "n_blocks": 117627,
+      "mean": 0.4177947072849585,
+      "sd": 0.24953565375423944,
+      "min": -0.0,
+      "max": 0.9957543838651902,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 5e-05,
+        "p25": 0.26675,
+        "p50": 0.50325,
+        "p75": 0.55895,
+        "p95": 0.72525,
+        "p99": 0.99445
+      },
+      "mean_bits": 3.342357658279668,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.038460557525058024,
+        "k": 4524,
+        "n": 117627
+      }
+    },
+    "LockBit": {
+      "label": "LockBit",
+      "n_runs": 10,
+      "n_blocks": 2689679,
+      "mean": 0.6738528212714787,
+      "sd": 0.3215871465554781,
+      "min": -0.0,
+      "max": 0.9964430122153093,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 0.17125,
+        "p25": 0.42305,
+        "p50": 0.66975,
+        "p75": 0.99425,
+        "p95": 0.99495,
+        "p99": 0.99525
+      },
+      "mean_bits": 5.39082257017183,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.4544750507402556,
+        "k": 1222392,
+        "n": 2689679
+      }
+    },
+    "Office": {
+      "label": "Office",
+      "n_runs": 10,
+      "n_blocks": 75383,
+      "mean": 0.41885922609736714,
+      "sd": 0.2653355805988139,
+      "min": -0.0,
+      "max": 0.9955855547916914,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 5e-05,
+        "p25": 0.25115,
+        "p50": 0.44005,
+        "p75": 0.56065,
+        "p95": 0.98585,
+        "p99": 0.99435
+      },
+      "mean_bits": 3.350873808778937,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.06408606715041854,
+        "k": 4831,
+        "n": 75383
+      }
+    },
+    "REvil": {
+      "label": "REvil",
+      "n_runs": 10,
+      "n_blocks": 2052616,
+      "mean": 0.7386091277030341,
+      "sd": 0.3304201578792492,
+      "min": -0.0,
+      "max": 0.9964781402592519,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 0.04835,
+        "p25": 0.44075,
+        "p50": 0.99375,
+        "p75": 0.99445,
+        "p95": 0.99495,
+        "p99": 0.99535
+      },
+      "mean_bits": 5.908873021624273,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.5838559184962019,
+        "k": 1198432,
+        "n": 2052616
+      }
+    },
+    "Ryuk": {
+      "label": "Ryuk",
+      "n_runs": 10,
+      "n_blocks": 803867,
+      "mean": 0.5797369813199715,
+      "sd": 0.3450002272299973,
+      "min": -0.0,
+      "max": 0.9964394850071078,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 5e-05,
+        "p25": 0.31795,
+        "p50": 0.51535,
+        "p75": 0.99395,
+        "p95": 0.99485,
+        "p99": 0.99525
+      },
+      "mean_bits": 4.637895850559772,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.33875628679868686,
+        "k": 272315,
+        "n": 803867
+      }
+    },
+    "WannaCry": {
+      "label": "WannaCry",
+      "n_runs": 10,
+      "n_blocks": 6794339,
+      "mean": 0.9191949008519544,
+      "sd": 0.20948219070173604,
+      "min": -0.0,
+      "max": 0.999849958272503,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 0.40725,
+        "p25": 0.99375,
+        "p50": 0.99425,
+        "p75": 0.99465,
+        "p95": 0.99505,
+        "p99": 0.99545
+      },
+      "mean_bits": 7.3535592068156355,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.8608599011618349,
+        "k": 5848974,
+        "n": 6794339
+      }
+    },
+    "Zip": {
+      "label": "Zip",
+      "n_runs": 10,
+      "n_blocks": 2686999,
+      "mean": 0.950157813389965,
+      "sd": 0.15878409864745766,
+      "min": -0.0,
+      "max": 0.999849958272503,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 0.57225,
+        "p25": 0.99095,
+        "p50": 0.99325,
+        "p75": 0.99405,
+        "p95": 0.99465,
+        "p99": 0.99505
+      },
+      "mean_bits": 7.60126250711972,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.9157547137159336,
+        "k": 2460632,
+        "n": 2686999
+      }
+    },
+    "ALL_ransomware": {
+      "label": "ALL_ransomware",
+      "n_runs": 60,
+      "n_blocks": 19240681,
+      "mean": 0.7486336355695964,
+      "sd": 0.31659610175969627,
+      "min": -0.0,
+      "max": 0.999849958272503,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 0.18735,
+        "p25": 0.43615,
+        "p50": 0.99375,
+        "p75": 0.99445,
+        "p95": 0.99495,
+        "p99": 0.99535
+      },
+      "mean_bits": 5.989069084556771,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.5847100214384304,
+        "k": 11250219,
+        "n": 19240681
+      }
+    },
+    "ALL_benign": {
+      "label": "ALL_benign",
+      "n_runs": 40,
+      "n_blocks": 7694416,
+      "mean": 0.8737202680361378,
+      "sd": 0.2839130072598031,
+      "min": -0.0,
+      "max": 0.999849958272503,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 5e-05,
+        "p25": 0.99115,
+        "p50": 0.99385,
+        "p75": 0.99445,
+        "p95": 0.99495,
+        "p99": 0.99535
+      },
+      "mean_bits": 6.989762144289102,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.8233628127202897,
+        "k": 6335296,
+        "n": 7694416
+      }
+    }
+  },
+  "pooling_note": "'pooled' weights every BLOCK equally, so the applications that write most decide the result: AESCrypt and Zip are 88% of the benign blocks. The equal_weight variants give each application the same total weight instead. Neither is a measured base rate; both are reported so the headline cannot be read as one.",
+  "headline": {
+    "positive": "ransomware (pooled, block-weighted)",
+    "negative": "benign (pooled, block-weighted)",
+    "auc": 0.4443545125156888,
+    "overlap_coefficient": 0.7194313706401472,
+    "ks_distance": 0.2386840460517966,
+    "operating_points": {
+      "n_pos_blocks": 19240681,
+      "n_neg_blocks": 7694416,
+      "best_youden": {
+        "threshold": 0.0766,
+        "threshold_bits": 0.6128,
+        "tpr": {
+          "rate": 0.966511,
+          "lo": 0.96643,
+          "hi": 0.966591,
+          "k": 18596325,
+          "n": 19240681
+        },
+        "fpr": {
+          "rate": 0.933259,
+          "lo": 0.933082,
+          "hi": 0.933435,
+          "k": 7180882,
+          "n": 7694416
+        },
+        "youden_j": 0.03325187635370874
+      },
+      "tpr_at_fpr_le_0.01": {
+        "threshold": 0.9954,
+        "tpr": {
+          "rate": 0.006845,
+          "lo": 0.006808,
+          "hi": 0.006882,
+          "k": 131706,
+          "n": 19240681
+        },
+        "fpr": {
+          "rate": 0.006206,
+          "lo": 0.006151,
+          "hi": 0.006262,
+          "k": 47750,
+          "n": 7694416
+        }
+      },
+      "tpr_at_fpr_le_0.05": {
+        "threshold": 0.995,
+        "tpr": {
+          "rate": 0.048704,
+          "lo": 0.048607,
+          "hi": 0.0488,
+          "k": 937090,
+          "n": 19240681
+        },
+        "fpr": {
+          "rate": 0.046172,
+          "lo": 0.046024,
+          "hi": 0.04632,
+          "k": 355266,
+          "n": 7694416
+        }
+      },
+      "at_detector_ent_min": {
+        "threshold": 0.9375,
+        "threshold_bits": 7.5,
+        "tpr": {
+          "rate": 0.58471,
+          "lo": 0.58449,
+          "hi": 0.58493,
+          "k": 11250219,
+          "n": 19240681
+        },
+        "fpr": {
+          "rate": 0.823363,
+          "lo": 0.823093,
+          "hi": 0.823632,
+          "k": 6335296,
+          "n": 7694416
+        }
+      }
+    },
+    "run_level": {
+      "auc": 0.5041666666666667,
+      "n_pos_runs": 60,
+      "n_neg_runs": 40,
+      "unit": "one run, scored by its mean block entropy"
+    }
+  },
+  "headline_equal_weight": {
+    "positive": "ransomware (equal weight per family)",
+    "negative": "benign (equal weight per application)",
+    "auc": 0.5558690186452144,
+    "overlap_coefficient": 0.6535185862596937,
+    "ks_distance": 0.14292165746910798,
+    "operating_points": {
+      "n_pos_blocks": 5999543,
+      "n_neg_blocks": 3999786,
+      "best_youden": {
+        "threshold": 0.1311,
+        "threshold_bits": 1.0488,
+        "tpr": {
+          "rate": 0.949022,
+          "lo": 0.948845,
+          "hi": 0.949197,
+          "k": 5693697,
+          "n": 5999543
+        },
+        "fpr": {
+          "rate": 0.8061,
+          "lo": 0.805712,
+          "hi": 0.806487,
+          "k": 3224228,
+          "n": 3999786
+        },
+        "youden_j": 0.142921657469108
+      },
+      "tpr_at_fpr_le_0.01": {
+        "threshold": 0.9952,
+        "tpr": {
+          "rate": 0.01694,
+          "lo": 0.016837,
+          "hi": 0.017043,
+          "k": 101631,
+          "n": 5999543
+        },
+        "fpr": {
+          "rate": 0.009353,
+          "lo": 0.009259,
+          "hi": 0.009448,
+          "k": 37411,
+          "n": 3999786
+        }
+      },
+      "tpr_at_fpr_le_0.05": {
+        "threshold": 0.9948,
+        "tpr": {
+          "rate": 0.083082,
+          "lo": 0.082861,
+          "hi": 0.083303,
+          "k": 498454,
+          "n": 5999543
+        },
+        "fpr": {
+          "rate": 0.048279,
+          "lo": 0.048069,
+          "hi": 0.04849,
+          "k": 193106,
+          "n": 3999786
+        }
+      },
+      "at_detector_ent_min": {
+        "threshold": 0.9375,
+        "threshold_bits": 7.5,
+        "tpr": {
+          "rate": 0.496808,
+          "lo": 0.496408,
+          "hi": 0.497208,
+          "k": 2980620,
+          "n": 5999543
+        },
+        "fpr": {
+          "rate": 0.505841,
+          "lo": 0.505351,
+          "hi": 0.506331,
+          "k": 2023255,
+          "n": 3999786
+        }
+      }
+    },
+    "weighting": "each application rescaled to the same total weight; see pooling_note"
+  },
+  "ransomware_vs_each_benign_app": {
+    "AESCrypt": {
+      "positive": "ransomware (pooled)",
+      "negative": "AESCrypt",
+      "auc": 0.3349913034620155,
+      "overlap_coefficient": 0.6661231261502695,
+      "ks_distance": 0.3290476660383196,
+      "operating_points": {
+        "n_pos_blocks": 19240681,
+        "n_neg_blocks": 4146830,
+        "best_youden": {
+          "threshold": 0.9991,
+          "threshold_bits": 7.9928,
+          "tpr": {
+            "rate": 4e-06,
+            "lo": 3e-06,
+            "hi": 5e-06,
+            "k": 74,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 1e-06,
+            "k": 0,
+            "n": 4146830
+          },
+          "youden_j": 3.8460177163167975e-06
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9955,
+          "tpr": {
+            "rate": 0.003684,
+            "lo": 0.003657,
+            "hi": 0.003711,
+            "k": 70876,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.005689,
+            "lo": 0.005617,
+            "hi": 0.005762,
+            "k": 23590,
+            "n": 4146830
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.9952,
+          "tpr": {
+            "rate": 0.020134,
+            "lo": 0.020071,
+            "hi": 0.020197,
+            "k": 387390,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.031468,
+            "lo": 0.031301,
+            "hi": 0.031637,
+            "k": 130494,
+            "n": 4146830
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.58471,
+            "lo": 0.58449,
+            "hi": 0.58493,
+            "k": 11250219,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.907454,
+            "lo": 0.907175,
+            "hi": 0.907732,
+            "k": 3763057,
+            "n": 4146830
+          }
+        }
+      }
+    },
+    "Firefox": {
+      "positive": "ransomware (pooled)",
+      "negative": "Firefox",
+      "auc": 0.8318670261194306,
+      "overlap_coefficient": 0.3027556504168576,
+      "ks_distance": 0.5256727193522135,
+      "operating_points": {
+        "n_pos_blocks": 19240681,
+        "n_neg_blocks": 785204,
+        "best_youden": {
+          "threshold": 0.9929,
+          "threshold_bits": 7.9432,
+          "tpr": {
+            "rate": 0.570252,
+            "lo": 0.570031,
+            "hi": 0.570473,
+            "k": 10972041,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.044579,
+            "lo": 0.044125,
+            "hi": 0.045038,
+            "k": 35004,
+            "n": 785204
+          },
+          "youden_j": 0.5256727193522134
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9944,
+          "tpr": {
+            "rate": 0.258017,
+            "lo": 0.257821,
+            "hi": 0.258212,
+            "k": 4964421,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.009851,
+            "lo": 0.009635,
+            "hi": 0.010072,
+            "k": 7735,
+            "n": 785204
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.9924,
+          "tpr": {
+            "rate": 0.572867,
+            "lo": 0.572646,
+            "hi": 0.573088,
+            "k": 11022353,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.049758,
+            "lo": 0.049279,
+            "hi": 0.050241,
+            "k": 39070,
+            "n": 785204
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.58471,
+            "lo": 0.58449,
+            "hi": 0.58493,
+            "k": 11250219,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.135985,
+            "lo": 0.135229,
+            "hi": 0.136745,
+            "k": 106776,
+            "n": 785204
+          }
+        }
+      }
+    },
+    "Office": {
+      "positive": "ransomware (pooled)",
+      "negative": "Office",
+      "auc": 0.7695852793483164,
+      "overlap_coefficient": 0.3823131099491995,
+      "ks_distance": 0.5464041949947185,
+      "operating_points": {
+        "n_pos_blocks": 19240681,
+        "n_neg_blocks": 75383,
+        "best_youden": {
+          "threshold": 0.9926,
+          "threshold_bits": 7.9408,
+          "tpr": {
+            "rate": 0.572391,
+            "lo": 0.57217,
+            "hi": 0.572613,
+            "k": 11013202,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.025987,
+            "lo": 0.024875,
+            "hi": 0.027147,
+            "k": 1959,
+            "n": 75383
+          },
+          "youden_j": 0.5464041949947186
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9944,
+          "tpr": {
+            "rate": 0.258017,
+            "lo": 0.257821,
+            "hi": 0.258212,
+            "k": 4964421,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.008702,
+            "lo": 0.008064,
+            "hi": 0.009391,
+            "k": 656,
+            "n": 75383
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.9859,
+          "tpr": {
+            "rate": 0.576301,
+            "lo": 0.57608,
+            "hi": 0.576521,
+            "k": 11088417,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.049852,
+            "lo": 0.048321,
+            "hi": 0.051429,
+            "k": 3758,
+            "n": 75383
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.58471,
+            "lo": 0.58449,
+            "hi": 0.58493,
+            "k": 11250219,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.064086,
+            "lo": 0.06236,
+            "hi": 0.065857,
+            "k": 4831,
+            "n": 75383
+          }
+        }
+      }
+    },
+    "Zip": {
+      "positive": "ransomware (pooled)",
+      "negative": "Zip",
+      "auc": 0.49076963569667525,
+      "overlap_coefficient": 0.4893461682562733,
+      "ks_distance": 0.3325197195559002,
+      "operating_points": {
+        "n_pos_blocks": 19240681,
+        "n_neg_blocks": 2686999,
+        "best_youden": {
+          "threshold": 0.9941,
+          "threshold_bits": 7.9528,
+          "tpr": {
+            "rate": 0.388741,
+            "lo": 0.388523,
+            "hi": 0.388959,
+            "k": 7479636,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.212552,
+            "lo": 0.212063,
+            "hi": 0.213042,
+            "k": 571127,
+            "n": 2686999
+          },
+          "youden_j": 0.17618871463350042
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9951,
+          "tpr": {
+            "rate": 0.032001,
+            "lo": 0.031922,
+            "hi": 0.03208,
+            "k": 615720,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.008404,
+            "lo": 0.008296,
+            "hi": 0.008514,
+            "k": 22582,
+            "n": 2686999
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.9947,
+          "tpr": {
+            "rate": 0.132387,
+            "lo": 0.132236,
+            "hi": 0.132539,
+            "k": 2547223,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.046655,
+            "lo": 0.046404,
+            "hi": 0.046908,
+            "k": 125363,
+            "n": 2686999
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.58471,
+            "lo": 0.58449,
+            "hi": 0.58493,
+            "k": 11250219,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.915755,
+            "lo": 0.915422,
+            "hi": 0.916086,
+            "k": 2460632,
+            "n": 2686999
+          }
+        }
+      }
+    }
+  },
+  "each_family_vs_pooled_benign": {
+    "Conti": {
+      "positive": "Conti",
+      "negative": "benign (pooled)",
+      "auc": 0.37986891201551776,
+      "overlap_coefficient": 0.6429181143980341,
+      "ks_distance": 0.3394104127393329,
+      "operating_points": {
+        "n_pos_blocks": 4096490,
+        "n_neg_blocks": 7694416,
+        "best_youden": {
+          "threshold": 0.0464,
+          "threshold_bits": 0.3712,
+          "tpr": {
+            "rate": 0.94944,
+            "lo": 0.949228,
+            "hi": 0.949652,
+            "k": 3889372,
+            "n": 4096490
+          },
+          "fpr": {
+            "rate": 0.93647,
+            "lo": 0.936297,
+            "hi": 0.936642,
+            "k": 7205590,
+            "n": 7694416
+          },
+          "youden_j": 0.012970098159595045
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9954,
+          "tpr": {
+            "rate": 0.0055,
+            "lo": 0.005429,
+            "hi": 0.005572,
+            "k": 22532,
+            "n": 4096490
+          },
+          "fpr": {
+            "rate": 0.006206,
+            "lo": 0.006151,
+            "hi": 0.006262,
+            "k": 47750,
+            "n": 7694416
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.995,
+          "tpr": {
+            "rate": 0.039388,
+            "lo": 0.0392,
+            "hi": 0.039577,
+            "k": 161353,
+            "n": 4096490
+          },
+          "fpr": {
+            "rate": 0.046172,
+            "lo": 0.046024,
+            "hi": 0.04632,
+            "k": 355266,
+            "n": 7694416
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.484118,
+            "lo": 0.483634,
+            "hi": 0.484602,
+            "k": 1983184,
+            "n": 4096490
+          },
+          "fpr": {
+            "rate": 0.823363,
+            "lo": 0.823093,
+            "hi": 0.823632,
+            "k": 6335296,
+            "n": 7694416
+          }
+        }
+      }
+    },
+    "Darkside": {
+      "positive": "Darkside",
+      "negative": "benign (pooled)",
+      "auc": 0.24951843224729806,
+      "overlap_coefficient": 0.3651510423183694,
+      "ks_distance": 0.5662751410363402,
+      "operating_points": {
+        "n_pos_blocks": 2803690,
+        "n_neg_blocks": 7694416,
+        "best_youden": {
+          "threshold": 0.1251,
+          "threshold_bits": 1.0008,
+          "tpr": {
+            "rate": 0.98307,
+            "lo": 0.982918,
+            "hi": 0.983221,
+            "k": 2756224,
+            "n": 2803690
+          },
+          "fpr": {
+            "rate": 0.929948,
+            "lo": 0.929767,
+            "hi": 0.930128,
+            "k": 7155403,
+            "n": 7694416
+          },
+          "youden_j": 0.053122658256103183
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9954,
+          "tpr": {
+            "rate": 0.002848,
+            "lo": 0.002786,
+            "hi": 0.002911,
+            "k": 7985,
+            "n": 2803690
+          },
+          "fpr": {
+            "rate": 0.006206,
+            "lo": 0.006151,
+            "hi": 0.006262,
+            "k": 47750,
+            "n": 7694416
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.995,
+          "tpr": {
+            "rate": 0.020504,
+            "lo": 0.020339,
+            "hi": 0.020671,
+            "k": 57487,
+            "n": 2803690
+          },
+          "fpr": {
+            "rate": 0.046172,
+            "lo": 0.046024,
+            "hi": 0.04632,
+            "k": 355266,
+            "n": 7694416
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.25856,
+            "lo": 0.258048,
+            "hi": 0.259073,
+            "k": 724922,
+            "n": 2803690
+          },
+          "fpr": {
+            "rate": 0.823363,
+            "lo": 0.823093,
+            "hi": 0.823632,
+            "k": 6335296,
+            "n": 7694416
+          }
+        }
+      }
+    },
+    "LockBit": {
+      "positive": "LockBit",
+      "negative": "benign (pooled)",
+      "auc": 0.36422701221593695,
+      "overlap_coefficient": 0.5815688724848979,
+      "ks_distance": 0.36998313375281344,
+      "operating_points": {
+        "n_pos_blocks": 2689679,
+        "n_neg_blocks": 7694416,
+        "best_youden": {
+          "threshold": 0.0064,
+          "threshold_bits": 0.0512,
+          "tpr": {
+            "rate": 0.982467,
+            "lo": 0.98231,
+            "hi": 0.982624,
+            "k": 2642522,
+            "n": 2689679
+          },
+          "fpr": {
+            "rate": 0.943572,
+            "lo": 0.943409,
+            "hi": 0.943735,
+            "k": 7260238,
+            "n": 7694416
+          },
+          "youden_j": 0.03889509885443254
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9954,
+          "tpr": {
+            "rate": 0.005085,
+            "lo": 0.005,
+            "hi": 0.00517,
+            "k": 13676,
+            "n": 2689679
+          },
+          "fpr": {
+            "rate": 0.006206,
+            "lo": 0.006151,
+            "hi": 0.006262,
+            "k": 47750,
+            "n": 7694416
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.995,
+          "tpr": {
+            "rate": 0.037042,
+            "lo": 0.036817,
+            "hi": 0.037268,
+            "k": 99631,
+            "n": 2689679
+          },
+          "fpr": {
+            "rate": 0.046172,
+            "lo": 0.046024,
+            "hi": 0.04632,
+            "k": 355266,
+            "n": 7694416
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.454475,
+            "lo": 0.45388,
+            "hi": 0.45507,
+            "k": 1222392,
+            "n": 2689679
+          },
+          "fpr": {
+            "rate": 0.823363,
+            "lo": 0.823093,
+            "hi": 0.823632,
+            "k": 6335296,
+            "n": 7694416
+          }
+        }
+      }
+    },
+    "REvil": {
+      "positive": "REvil",
+      "negative": "benign (pooled)",
+      "auc": 0.44094027892072973,
+      "overlap_coefficient": 0.7361401250135814,
+      "ks_distance": 0.2396297787665701,
+      "operating_points": {
+        "n_pos_blocks": 2052616,
+        "n_neg_blocks": 7694416,
+        "best_youden": {
+          "threshold": 0.0471,
+          "threshold_bits": 0.3768,
+          "tpr": {
+            "rate": 0.950163,
+            "lo": 0.949865,
+            "hi": 0.95046,
+            "k": 1950320,
+            "n": 2052616
+          },
+          "fpr": {
+            "rate": 0.936401,
+            "lo": 0.936228,
+            "hi": 0.936573,
+            "k": 7205055,
+            "n": 7694416
+          },
+          "youden_j": 0.013762607579672848
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9954,
+          "tpr": {
+            "rate": 0.006708,
+            "lo": 0.006597,
+            "hi": 0.006821,
+            "k": 13769,
+            "n": 2052616
+          },
+          "fpr": {
+            "rate": 0.006206,
+            "lo": 0.006151,
+            "hi": 0.006262,
+            "k": 47750,
+            "n": 7694416
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.995,
+          "tpr": {
+            "rate": 0.048242,
+            "lo": 0.04795,
+            "hi": 0.048536,
+            "k": 99022,
+            "n": 2052616
+          },
+          "fpr": {
+            "rate": 0.046172,
+            "lo": 0.046024,
+            "hi": 0.04632,
+            "k": 355266,
+            "n": 7694416
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.583856,
+            "lo": 0.583181,
+            "hi": 0.58453,
+            "k": 1198432,
+            "n": 2052616
+          },
+          "fpr": {
+            "rate": 0.823363,
+            "lo": 0.823093,
+            "hi": 0.823632,
+            "k": 6335296,
+            "n": 7694416
+          }
+        }
+      }
+    },
+    "Ryuk": {
+      "positive": "Ryuk",
+      "negative": "benign (pooled)",
+      "auc": 0.29451422986493236,
+      "overlap_coefficient": 0.5094087327733287,
+      "ks_distance": 0.48465836954251634,
+      "operating_points": {
+        "n_pos_blocks": 803867,
+        "n_neg_blocks": 7694416,
+        "best_youden": {
+          "threshold": 0.0,
+          "threshold_bits": 0.0,
+          "tpr": {
+            "rate": 1.0,
+            "lo": 0.999995,
+            "hi": 1.0,
+            "k": 803867,
+            "n": 803867
+          },
+          "fpr": {
+            "rate": 1.0,
+            "lo": 1.0,
+            "hi": 1.0,
+            "k": 7694416,
+            "n": 7694416
+          },
+          "youden_j": 0.0
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9954,
+          "tpr": {
+            "rate": 0.003863,
+            "lo": 0.003729,
+            "hi": 0.004001,
+            "k": 3105,
+            "n": 803867
+          },
+          "fpr": {
+            "rate": 0.006206,
+            "lo": 0.006151,
+            "hi": 0.006262,
+            "k": 47750,
+            "n": 7694416
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.995,
+          "tpr": {
+            "rate": 0.027717,
+            "lo": 0.027361,
+            "hi": 0.028078,
+            "k": 22281,
+            "n": 803867
+          },
+          "fpr": {
+            "rate": 0.046172,
+            "lo": 0.046024,
+            "hi": 0.04632,
+            "k": 355266,
+            "n": 7694416
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.338756,
+            "lo": 0.337722,
+            "hi": 0.339792,
+            "k": 272315,
+            "n": 803867
+          },
+          "fpr": {
+            "rate": 0.823363,
+            "lo": 0.823093,
+            "hi": 0.823632,
+            "k": 6335296,
+            "n": 7694416
+          }
+        }
+      }
+    },
+    "WannaCry": {
+      "positive": "WannaCry",
+      "negative": "benign (pooled)",
+      "auc": 0.6141137210800145,
+      "overlap_coefficient": 0.7620948277890551,
+      "ks_distance": 0.1987644942872214,
+      "operating_points": {
+        "n_pos_blocks": 6794339,
+        "n_neg_blocks": 7694416,
+        "best_youden": {
+          "threshold": 0.9937,
+          "threshold_bits": 7.9496,
+          "tpr": {
+            "rate": 0.760593,
+            "lo": 0.760272,
+            "hi": 0.760914,
+            "k": 5167730,
+            "n": 6794339
+          },
+          "fpr": {
+            "rate": 0.561829,
+            "lo": 0.561478,
+            "hi": 0.56218,
+            "k": 4322946,
+            "n": 7694416
+          },
+          "youden_j": 0.19876449428722132
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9954,
+          "tpr": {
+            "rate": 0.010397,
+            "lo": 0.010321,
+            "hi": 0.010473,
+            "k": 70639,
+            "n": 6794339
+          },
+          "fpr": {
+            "rate": 0.006206,
+            "lo": 0.006151,
+            "hi": 0.006262,
+            "k": 47750,
+            "n": 7694416
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.995,
+          "tpr": {
+            "rate": 0.073196,
+            "lo": 0.073,
+            "hi": 0.073392,
+            "k": 497316,
+            "n": 6794339
+          },
+          "fpr": {
+            "rate": 0.046172,
+            "lo": 0.046024,
+            "hi": 0.04632,
+            "k": 355266,
+            "n": 7694416
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.86086,
+            "lo": 0.860599,
+            "hi": 0.86112,
+            "k": 5848974,
+            "n": 6794339
+          },
+          "fpr": {
+            "rate": 0.823363,
+            "lo": 0.823093,
+            "hi": 0.823632,
+            "k": 6335296,
+            "n": 7694416
+          }
+        }
+      }
+    }
+  },
+  "os_background_only": {
+    "note": "Idle runs have no application under test, so this is the OS background write distribution that contaminates every other run and sets a floor on how clean any run-level label can be.",
+    "distribution": {
+      "label": "Idle",
+      "n_runs": 10,
+      "n_blocks": 117627,
+      "mean": 0.4177947072849585,
+      "sd": 0.24953565375423944,
+      "min": -0.0,
+      "max": 0.9957543838651902,
+      "percentiles": {
+        "p01": 5e-05,
+        "p05": 5e-05,
+        "p25": 0.26675,
+        "p50": 0.50325,
+        "p75": 0.55895,
+        "p95": 0.72525,
+        "p99": 0.99445
+      },
+      "mean_bits": 3.342357658279668,
+      "frac_at_or_above_detector_ent_min": {
+        "rate": 0.038460557525058024,
+        "k": 4524,
+        "n": 117627
+      }
+    },
+    "ransomware_vs_idle": {
+      "positive": "ransomware (pooled)",
+      "negative": "Idle",
+      "auc": 0.7478070629937469,
+      "overlap_coefficient": 0.3028265403887511,
+      "ks_distance": 0.5608829772619104,
+      "operating_points": {
+        "n_pos_blocks": 19240681,
+        "n_neg_blocks": 117627,
+        "best_youden": {
+          "threshold": 0.7139,
+          "threshold_bits": 5.7112,
+          "tpr": {
+            "rate": 0.612121,
+            "lo": 0.611903,
+            "hi": 0.612339,
+            "k": 11777629,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.051238,
+            "lo": 0.049993,
+            "hi": 0.052513,
+            "k": 6027,
+            "n": 117627
+          },
+          "youden_j": 0.5608829772619104
+        },
+        "tpr_at_fpr_le_0.01": {
+          "threshold": 0.9945,
+          "tpr": {
+            "rate": 0.213222,
+            "lo": 0.213039,
+            "hi": 0.213405,
+            "k": 4102530,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.008646,
+            "lo": 0.008133,
+            "hi": 0.009191,
+            "k": 1017,
+            "n": 117627
+          }
+        },
+        "tpr_at_fpr_le_0.05": {
+          "threshold": 0.7253,
+          "tpr": {
+            "rate": 0.610594,
+            "lo": 0.610376,
+            "hi": 0.610812,
+            "k": 11748246,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.049997,
+            "lo": 0.048766,
+            "hi": 0.051257,
+            "k": 5881,
+            "n": 117627
+          }
+        },
+        "at_detector_ent_min": {
+          "threshold": 0.9375,
+          "threshold_bits": 7.5,
+          "tpr": {
+            "rate": 0.58471,
+            "lo": 0.58449,
+            "hi": 0.58493,
+            "k": 11250219,
+            "n": 19240681
+          },
+          "fpr": {
+            "rate": 0.038461,
+            "lo": 0.037377,
+            "hi": 0.039575,
+            "k": 4524,
+            "n": 117627
+          }
+        }
+      }
+    }
+  }
+}
